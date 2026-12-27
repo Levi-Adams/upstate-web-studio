@@ -261,56 +261,26 @@
           <div class="map-card">
             <svg
               class="map-svg"
-              viewBox="0 0 480 340"
+              id="service-area-map"
+              viewBox="0 0 480 344"
               role="img"
               aria-labelledby="map-svg-title map-svg-desc"
             >
-              <title id="map-svg-title">Greenwood County and Lakelands Service Coverage Map</title>
+              <title id="map-svg-title">Local Service Coverage Map</title>
               <desc id="map-svg-desc">
-                Hub-and-spoke service coverage centered on Greenwood, South Carolina reaching Hodges, Ware Shoals, Laurens, Ninety Six, Coronaca, Troy, and Abbeville.
+                Hub-and-spoke local service area coverage map dynamically populated from site-config.js.
               </desc>
-              <rect width="480" height="340" fill="#173325" rx="10"/>
-              <!-- Subtle coverage rings -->
-              <circle cx="235" cy="175" r="142" fill="rgba(245, 183, 49, 0.08)" stroke="rgba(245, 183, 49, 0.35)" stroke-dasharray="6 6" stroke-width="1.5"/>
-              <circle cx="235" cy="175" r="88" fill="rgba(245, 183, 49, 0.1)" stroke="rgba(245, 183, 49, 0.35)" stroke-width="1.2"/>
-              <!-- Upstate highway corridors -->
-              <path d="M185 28 L235 175 L258 318" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2.5"/>
-              <path d="M48 205 L235 175 L425 142" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2.5"/>
-              <path d="M235 175 L358 64" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
-              <path d="M235 175 L370 218" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
-              <path d="M235 175 L138 286" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
-
-              <!-- Highway labels -->
-              <text x="196" y="88" fill="#c5d4cb" font-size="11" font-family="system-ui, sans-serif" font-weight="700">US-25</text>
-              <text x="318" y="150" fill="#c5d4cb" font-size="11" font-family="system-ui, sans-serif" font-weight="700">SC-34</text>
-              <text x="128" y="185" fill="#c5d4cb" font-size="11" font-family="system-ui, sans-serif" font-weight="700">SC-72</text>
-
-              <!-- Neighbor town pins -->
-              <g fill="#f5b731" stroke="#11261c" stroke-width="2">
-                <circle cx="204" cy="112" r="6"/>
-                <circle cx="190" cy="48" r="6"/>
-                <circle cx="352" cy="72" r="6"/>
-                <circle cx="315" cy="135" r="6"/>
-                <circle cx="358" cy="208" r="6"/>
-                <circle cx="102" cy="198" r="6"/>
-                <circle cx="152" cy="276" r="6"/>
+              <rect id="map-bg" width="480" height="344" fill="#173325" rx="10"/>
+              <circle cx="240" cy="172" r="132" fill="rgba(245, 183, 49, 0.07)" stroke="rgba(245, 183, 49, 0.35)" stroke-dasharray="6 6" stroke-width="1.5"/>
+              <circle cx="240" cy="172" r="76" fill="rgba(245, 183, 49, 0.09)" stroke="rgba(245, 183, 49, 0.3)" stroke-width="1.2"/>
+              <g id="map-spokes"></g>
+              <g id="map-pins"></g>
+              <g id="map-labels"></g>
+              <g id="map-hub">
+                <circle cx="240" cy="172" r="10" fill="#a84a07" stroke="#ffffff" stroke-width="3"/>
+                <rect x="180" y="188" width="120" height="24" rx="5" fill="#11261c" stroke="#f5b731" stroke-width="1.2"/>
+                <text x="240" y="204" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="800">Greenwood, SC</text>
               </g>
-
-              <!-- Town labels -->
-              <g fill="#ffffff" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">
-                <text x="142" y="114">Hodges</text>
-                <text x="204" y="52">Ware Shoals</text>
-                <text x="364" y="76">Laurens</text>
-                <text x="328" y="139">Coronaca</text>
-                <text x="370" y="212">Ninety Six</text>
-                <text x="46" y="220">Abbeville</text>
-                <text x="165" y="281">Troy</text>
-              </g>
-
-              <!-- Greenwood Hub -->
-              <circle cx="235" cy="175" r="11" fill="#a84a07" stroke="#ffffff" stroke-width="3"/>
-              <rect x="180" y="191" width="110" height="24" rx="5" fill="#11261c" stroke="#f5b731" stroke-width="1.2"/>
-              <text x="235" y="207" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12.5" font-weight="800">Greenwood, SC</text>
             </svg>
             <div class="map-caption">
               <span data-bind="serviceRadiusBadge">Up to 35-Mile Local Dispatch Radius</span>
@@ -782,6 +752,177 @@
           townSelect.appendChild(otherTown);
         }
       }
+
+      /* 8b. Render Dynamic Hub-and-Spoke SVG Service-Area Map (4–8 Towns) */
+      (function renderServiceAreaMap() {
+        const svgEl = document.getElementById("service-area-map");
+        const spokesGroup = document.getElementById("map-spokes");
+        const pinsGroup = document.getElementById("map-pins");
+        const labelsGroup = document.getElementById("map-labels");
+        const hubGroup = document.getElementById("map-hub");
+        if (!svgEl || !spokesGroup || !pinsGroup || !labelsGroup || !hubGroup) return;
+
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const createSvg = (tag, attrs) => {
+          const node = document.createElementNS(SVG_NS, tag);
+          Object.keys(attrs).forEach((k) => node.setAttribute(k, String(attrs[k])));
+          return node;
+        };
+
+        const colors = cfg.brandColors || {};
+        const bgColor = colors.primary || "#173325";
+        const darkColor = colors.primaryDark || "#11261c";
+        const accentColor = colors.accent || "#a84a07";
+        const goldColor = colors.goldHighlight || "#f5b731";
+
+        const bgRect = document.getElementById("map-bg");
+        if (bgRect) bgRect.setAttribute("fill", bgColor);
+
+        const primaryLabel = cfg.primaryCity || `${cfg.address.city}, ${cfg.address.state}`;
+        const primaryBare = primaryLabel.split(",")[0].trim().toLowerCase();
+
+        const rawTowns = Array.isArray(cfg.serviceTowns) ? cfg.serviceTowns : [];
+        const outerTowns = rawTowns
+          .map((t) => String(t).trim())
+          .filter((t) => t && t.split(",")[0].trim().toLowerCase() !== primaryBare)
+          .slice(0, 8);
+
+        const titleEl = document.getElementById("map-svg-title");
+        const descEl = document.getElementById("map-svg-desc");
+        if (titleEl) {
+          titleEl.textContent = `${primaryLabel} Service Coverage Map`;
+        }
+        if (descEl) {
+          descEl.textContent = `Hub-and-spoke local service area centered on ${primaryLabel} reaching ${outerTowns.join(", ")}.`;
+        }
+
+        spokesGroup.innerHTML = "";
+        pinsGroup.innerHTML = "";
+        labelsGroup.innerHTML = "";
+        hubGroup.innerHTML = "";
+
+        const cx = 240;
+        const cy = 172;
+        const rx = 104;
+        const ry = 104;
+        const count = outerTowns.length;
+
+        outerTowns.forEach((town, index) => {
+          const angle = -Math.PI / 2 + (index * 2 * Math.PI) / Math.max(1, count);
+          const cos = Math.cos(angle);
+          const sin = Math.sin(angle);
+          const px = Math.round(cx + rx * cos);
+          const py = Math.round(cy + ry * sin);
+
+          spokesGroup.appendChild(
+            createSvg("line", {
+              x1: cx,
+              y1: cy,
+              x2: px,
+              y2: py,
+              stroke: "rgba(255, 255, 255, 0.24)",
+              "stroke-width": "2"
+            })
+          );
+
+          pinsGroup.appendChild(
+            createSvg("circle", {
+              cx: px,
+              cy: py,
+              r: "6",
+              fill: goldColor,
+              stroke: darkColor,
+              "stroke-width": "2"
+            })
+          );
+
+          const labelWidth = Math.max(68, Math.min(136, Math.round(town.length * 7.2 + 20)));
+          const labelHeight = 22;
+          let rectX;
+          let rectY;
+
+          if (Math.abs(cos) < 0.28) {
+            rectX = Math.round(px - labelWidth / 2);
+            rectY = sin < 0 ? py - 32 : py + 11;
+          } else if (cos >= 0.28) {
+            rectX = px + 11;
+            rectY = Math.round(py - labelHeight / 2);
+          } else {
+            rectX = px - 11 - labelWidth;
+            rectY = Math.round(py - labelHeight / 2);
+          }
+
+          rectX = Math.max(10, Math.min(470 - labelWidth, rectX));
+          rectY = Math.max(10, Math.min(334 - labelHeight, rectY));
+
+          labelsGroup.appendChild(
+            createSvg("rect", {
+              x: rectX,
+              y: rectY,
+              width: labelWidth,
+              height: labelHeight,
+              rx: "5",
+              fill: darkColor,
+              "fill-opacity": "0.92",
+              stroke: "rgba(245, 183, 49, 0.42)",
+              "stroke-width": "1"
+            })
+          );
+
+          const textNode = createSvg("text", {
+            x: Math.round(rectX + labelWidth / 2),
+            y: rectY + 15,
+            "text-anchor": "middle",
+            fill: "#ffffff",
+            "font-family": "system-ui, -apple-system, sans-serif",
+            "font-size": "11.5",
+            "font-weight": "700"
+          });
+          textNode.textContent = town;
+          labelsGroup.appendChild(textNode);
+        });
+
+        /* Center Hub Pin & Auto-Sized Primary City Pill */
+        hubGroup.appendChild(
+          createSvg("circle", {
+            cx: cx,
+            cy: cy,
+            r: "10",
+            fill: accentColor,
+            stroke: "#ffffff",
+            "stroke-width": "3"
+          })
+        );
+
+        const hubWidth = Math.max(118, Math.min(210, Math.round(primaryLabel.length * 7.8 + 26)));
+        const hubX = Math.round(cx - hubWidth / 2);
+        const hubY = cy + 16;
+
+        hubGroup.appendChild(
+          createSvg("rect", {
+            x: hubX,
+            y: hubY,
+            width: hubWidth,
+            height: "24",
+            rx: "5",
+            fill: darkColor,
+            stroke: goldColor,
+            "stroke-width": "1.3"
+          })
+        );
+
+        const hubText = createSvg("text", {
+          x: cx,
+          y: hubY + 16,
+          "text-anchor": "middle",
+          fill: "#ffffff",
+          "font-family": "system-ui, -apple-system, sans-serif",
+          "font-size": "12",
+          "font-weight": "800"
+        });
+        hubText.textContent = primaryLabel;
+        hubGroup.appendChild(hubText);
+      })();
 
       /* 9. Render Customer Reviews */
       const reviewsGrid = document.getElementById("reviews-grid");
