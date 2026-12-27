@@ -454,6 +454,9 @@
           const frame = document.createElement("div");
           frame.className = "work-photo";
 
+          const inner = document.createElement("div");
+          inner.className = "work-photo-inner";
+
           if (proj.image) {
             const img = document.createElement("img");
             img.src = proj.image;
@@ -462,7 +465,7 @@
             img.height = 600;
             img.loading = "lazy";
             img.decoding = "async";
-            frame.appendChild(img);
+            inner.appendChild(img);
           } else {
             const tag = document.createElement("span");
             tag.className = "work-placeholder-tag";
@@ -470,9 +473,11 @@
             const title = document.createElement("span");
             title.className = "work-placeholder-title";
             title.textContent = proj.placeholderTitle || proj.town;
-            frame.appendChild(tag);
-            frame.appendChild(title);
+            inner.appendChild(tag);
+            inner.appendChild(title);
           }
+
+          frame.appendChild(inner);
 
           const cap = document.createElement("figcaption");
           cap.className = "work-caption";
@@ -696,5 +701,8 @@
       }
     })();
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="./trades-motion.js" defer></script>
 </body>
 </html>

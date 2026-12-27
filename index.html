@@ -122,15 +122,24 @@
     </section>
 
     <!-- =====================================================================
-         HOW IT WORKS (3-STEP EXPLANATION)
+         HOW IT WORKS (3-STEP EXPLANATION + DESKTOP EDITORIAL STAGE)
          ===================================================================== -->
     <section class="section" id="how-it-works" aria-labelledby="process-heading">
-      <div class="container">
-        <div class="section-intro">
-          <h2 class="section-title" id="process-heading" data-bind="processHeadline">How It Works</h2>
-          <p class="section-subcopy" data-bind="processSubcopy">
-            No long questionnaires, no logins to remember, and no drag-and-drop builders to fight.
-          </p>
+      <div class="container process-layout" id="process-layout">
+        <div class="process-pin-col" id="process-pin-col">
+          <div class="section-intro">
+            <h2 class="section-title" id="process-heading" data-bind="processHeadline">How It Works</h2>
+            <p class="section-subcopy" data-bind="processSubcopy">
+              No long questionnaires, no logins to remember, and no drag-and-drop builders to fight.
+            </p>
+          </div>
+
+          <div class="process-stage-readout" aria-hidden="true">
+            <span class="process-stage-num" id="process-stage-num">01</span>
+            <p class="process-stage-takeaway" id="process-stage-takeaway">
+              See your real business live on your phone before spending a dime.
+            </p>
+          </div>
         </div>
 
         <div class="steps-grid" id="steps-grid">
@@ -423,9 +432,11 @@
       const stepsGrid = document.getElementById("steps-grid");
       if (stepsGrid && Array.isArray(cfg.howItWorks)) {
         stepsGrid.innerHTML = "";
-        cfg.howItWorks.forEach((st) => {
+        cfg.howItWorks.forEach((st, idx) => {
           const item = document.createElement("article");
-          item.className = "step-item";
+          item.className = `step-item${idx === 0 ? " is-active" : ""}`;
+          item.dataset.stageNum = st.stageNum || `0${idx + 1}`;
+          item.dataset.takeaway = st.takeaway || st.title;
           const h3 = document.createElement("h3");
           h3.className = "step-title";
           h3.textContent = `${st.step} ${st.title}`;
@@ -436,6 +447,14 @@
           item.appendChild(p);
           stepsGrid.appendChild(item);
         });
+        const stageNumEl = document.getElementById("process-stage-num");
+        const stageTakeawayEl = document.getElementById("process-stage-takeaway");
+        if (cfg.howItWorks[0]) {
+          if (stageNumEl) stageNumEl.textContent = cfg.howItWorks[0].stageNum || "01";
+          if (stageTakeawayEl && cfg.howItWorks[0].takeaway) {
+            stageTakeawayEl.textContent = cfg.howItWorks[0].takeaway;
+          }
+        }
       }
 
       /* 6. Pricing Grid & Plan Selection */
@@ -638,5 +657,8 @@
       }
     })();
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="./studio-motion.js" defer></script>
 </body>
 </html>

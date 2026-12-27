@@ -7,16 +7,22 @@ We build high-converting, mobile-first websites and 48-hour live spec previews f
 - `templates/` — Reusable master starter templates by niche (`trades/`, `retail-dining/`, `professional/`).
 - `previews/<business-slug>/` — Rapid 60-minute spec demos built from Google Maps listings for outreach.
 - `clients/<business-slug>/` — Production client sites ready for Cloudflare Pages or GitHub Pages deployment.
-- `.agents/skills/` & `.agent/skills/` — Installed workspace design & production skills (`frontend-design`, `impeccable`, `web-design-guidelines`, `spec-site`).
+- `.agents/skills/` & `.agent/skills/` — Installed workspace design, motion & production skills (`frontend-design`, `impeccable`, `web-design-guidelines`, `apple-design`, `gsap-scrolltrigger`, `gsap-core`, `spec-site`).
 
 ## Mandatory Design Skill Pipeline
-Every page design, template build, or visual update MUST follow this 3-step pipeline:
+Every page design, template build, or visual update MUST follow this 4-step pipeline:
 1. **Before Designing (`frontend-design`):** Read `.agents/skills/frontend-design/SKILL.md` to establish an intentional, subject-grounded visual direction (palette, typography, layout rhythm) that never reads as a generic SaaS template.
 2. **Ruthless Simplification (`impeccable`):** Apply `.agent/skills/impeccable/SKILL.md` (`reference/distill.md`, `reference/clarify.md`, `reference/polish.md`, and `reference/craft-floor.md`) to strip visual clutter, card nesting, redundant buttons, and filler copy.
 3. **Final Quality Audit (`web-design-guidelines`):** Check all markup, forms, focus states, and typography against `.agents/skills/web-design-guidelines/references/command.md` before finishing.
+4. **Fluid Scroll & Tactile Motion — Subtraction First (`apple-design` + `gsap-scrolltrigger`):** Read `.agents/skills/apple-design/SKILL.md` and `.agents/skills/gsap-scrolltrigger/SKILL.md` (plus `.agents/skills/gsap-core/SKILL.md`) to layer calm, physical motion without re-introducing clutter:
+   - Motion MUST amplify calm editorial hierarchy—never add decorative widgets, fake phone wireframes, or nested cards.
+   - Animate ONLY GPU-composited properties (`transform`, `opacity`) plus coordinated section surface transitions via lightweight deferred GSAP + ScrollTrigger CDN scripts with zero build step.
+   - Always include a progressive-enhancement guard (`document.documentElement.classList.add('js-motion')` gated on GSAP load and `prefers-reduced-motion: no-preference`) so 100% of elements remain visible if scripts haven't loaded or `prefers-reduced-motion: reduce` is active.
+   - Use critically damped Apple-style easing (`cubic-bezier(0.22, 1, 0.36, 1)` / GSAP `power3.out`, zero elastic bounce), instant `:active` / `pointerdown` tactile button feedback (`transform: scale(0.97)`), and translucent frosted sticky headers on scroll (`backdrop-filter: blur(18px)` with `prefers-reduced-transparency` solid fallback).
+   - Wrap all scroll pinning and scrubbing in `gsap.matchMedia()` so desktop (`>= 900px`) gets editorial scroll choreography while mobile thumb scrolling stays effortless and never scroll-traps a visitor trying to tap Call or Estimate.
 
 ## Architecture & "5-Second Local Clarity" Conversion Flow
-- Default to ultra-fast static builds (clean semantic HTML5 + CSS + single-file JS config) with zero build step, zero server maintenance, and sub-second mobile load times.
+- Default to ultra-fast static builds (clean semantic HTML5 + CSS + single-file JS config + deferred motion layer) with zero build step, zero server maintenance, and sub-second mobile load times.
 - Never introduce heavy backend databases, WordPress dependencies, or paid client-side scripts unless explicitly requested.
 - Every client or preview site MUST follow this calm, high-clarity structure in order:
   1. **Sticky Mobile Click-to-Call & SMS Bar:** Prominent `tel:` and `sms:` links fixed at thumb reach on mobile (`< 768px`, `>= 44px` height) with generous bottom page clearance.

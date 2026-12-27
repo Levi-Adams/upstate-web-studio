@@ -1,5 +1,6 @@
 /* ==========================================================================
-   UPSTATE WEB STUDIO — AGENCY STOREFRONT STYLESHEET (5-SECOND LOCAL CLARITY)
+   UPSTATE WEB STUDIO — AGENCY STOREFRONT STYLESHEET
+   5-Second Local Clarity + Apple-Caliber Tactile & Scroll Choreography
    Blue-Ridge Editorial Studio • Fraunces + Source Sans 3 • WCAG AA+
    ========================================================================== */
 
@@ -22,6 +23,7 @@
   --font-heading: "Fraunces", Georgia, Cambria, serif;
   --font-body: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
   --container-max: 1060px;
   --radius-sm: 5px;
   --radius-md: 8px;
@@ -98,7 +100,8 @@ button {
 }
 
 .site-footer :focus-visible,
-.mobile-sticky-bar :focus-visible {
+.mobile-sticky-bar :focus-visible,
+#demo.is-dark-stage :focus-visible {
   outline-color: #f4cb6e;
 }
 
@@ -142,15 +145,37 @@ h3 {
 }
 
 /* ==========================================================================
-   CALM EDITORIAL HEADER
+   FROSTED TRANSLUCENT STICKY HEADER
    ========================================================================== */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(245, 247, 248, 0.96);
-  border-bottom: 1px solid var(--color-border);
+  background-color: rgba(245, 247, 248, 0.02);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.28s var(--ease-apple),
+    border-color 0.28s var(--ease-apple),
+    box-shadow 0.28s var(--ease-apple);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(245, 247, 248, 0.76);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border-bottom-color: rgba(18, 26, 34, 0.11);
+  box-shadow: 0 2px 16px rgba(18, 26, 34, 0.04);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .site-header,
+  .site-header.is-scrolled {
+    background-color: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom-color: var(--color-border);
+  }
 }
 
 .header-inner {
@@ -205,7 +230,7 @@ h3 {
   font-size: 0.96rem;
   font-weight: 600;
   color: var(--color-ink-muted);
-  transition: color 0.15s ease;
+  transition: color 0.16s ease;
 }
 
 .header-nav a:hover {
@@ -217,7 +242,7 @@ h3 {
 }
 
 /* ==========================================================================
-   BUTTONS (>= 44PX TAP TARGETS • ACCENT RESERVED STRICTLY FOR PRIMARY CTAS)
+   BUTTONS (>= 44PX TAP TARGETS • INSTANT POINTER-DOWN TACTILE SCALE)
    ========================================================================== */
 
 .btn {
@@ -235,7 +260,22 @@ h3 {
   text-decoration: none;
   cursor: pointer;
   font-variant-numeric: tabular-nums;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.14s var(--ease-apple),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
+  }
 }
 
 .btn-sm {
@@ -282,9 +322,19 @@ h3 {
   grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
   padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom));
-  background-color: var(--color-structural-dark);
+  background-color: rgba(18, 28, 38, 0.9);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 -6px 18px rgba(10, 18, 26, 0.22);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .mobile-sticky-bar {
+    background-color: var(--color-structural-dark);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .mobile-sticky-bar .btn {
@@ -380,8 +430,56 @@ h3 {
 }
 
 /* ==========================================================================
-   LIVE SAMPLE SHOWCASE (OPEN EDITORIAL SPLIT • ZERO FAKE-PHONE TOY)
+   LIVE SAMPLE SHOWCASE + APPLE DARK-SLATE SURFACE MORPH
    ========================================================================== */
+
+#demo {
+  transition:
+    background-color 0.58s var(--ease-apple),
+    border-color 0.58s var(--ease-apple),
+    color 0.58s var(--ease-apple);
+}
+
+#demo .section-title,
+#demo .demo-sample-name,
+#demo .section-subcopy,
+#demo .demo-points li {
+  transition:
+    color 0.58s var(--ease-apple),
+    border-color 0.58s var(--ease-apple);
+}
+
+#demo.is-dark-stage {
+  background-color: var(--color-structural-dark);
+  border-top-color: rgba(255, 255, 255, 0.12);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  color: #f5f7f8;
+}
+
+#demo.is-dark-stage .section-title,
+#demo.is-dark-stage .demo-sample-name {
+  color: #f5f7f8;
+}
+
+#demo.is-dark-stage .section-subcopy {
+  color: #c9d6e2;
+}
+
+#demo.is-dark-stage .demo-points li {
+  color: #eef3f7;
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+
+#demo.is-dark-stage .btn-secondary {
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  border-color: var(--color-white);
+}
+
+#demo.is-dark-stage .btn-secondary:hover {
+  background-color: #e6edf2;
+  border-color: #e6edf2;
+}
 
 .demo-layout {
   display: grid;
@@ -412,8 +510,12 @@ h3 {
 }
 
 /* ==========================================================================
-   HOW IT WORKS (3-STEP SEQUENCE • OPEN TYPOGRAPHIC COLUMNS)
+   HOW IT WORKS (3-STEP SEQUENCE + DESKTOP PINNED FRAUNCES STAGE)
    ========================================================================== */
+
+.process-stage-readout {
+  display: none;
+}
 
 .steps-grid {
   display: grid;
@@ -424,6 +526,7 @@ h3 {
 .step-item {
   padding-top: 1.15rem;
   border-top: 1px solid var(--color-border);
+  transition: opacity 0.35s var(--ease-apple);
 }
 
 .step-title {
@@ -568,10 +671,15 @@ h3 {
   text-decoration: underline;
   text-underline-offset: 0.2em;
   cursor: pointer;
+  transition: transform 0.14s var(--ease-apple), color 0.16s ease;
 }
 
 .founding-link:hover {
   color: var(--color-accent);
+}
+
+.founding-link:active {
+  transform: scale(0.97);
 }
 
 /* ==========================================================================
@@ -747,7 +855,7 @@ h3 {
 }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS
+   RESPONSIVE BREAKPOINTS & DESKTOP EDITORIAL STAGE
    ========================================================================== */
 
 @media (min-width: 560px) {
@@ -809,6 +917,70 @@ h3 {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Desktop Pinned Editorial "How It Works" Stage (Progressive Enhancement) */
+  html.js-motion .process-layout {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  html.js-motion .process-pin-col .section-intro {
+    margin-bottom: 2.25rem;
+  }
+
+  html.js-motion .process-stage-readout {
+    display: block;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+    max-width: 24rem;
+  }
+
+  html.js-motion .process-stage-num {
+    display: block;
+    font-family: var(--font-heading);
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+    font-size: 3.4rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0.75rem;
+  }
+
+  html.js-motion .process-stage-takeaway {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+    font-size: 1.28rem;
+    line-height: 1.32;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    text-wrap: balance;
+  }
+
+  html.js-motion .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  html.js-motion .step-item {
+    padding-block: 4rem;
+    opacity: 0.38;
+  }
+
+  html.js-motion .step-item:first-child {
+    padding-top: 1.15rem;
+    padding-bottom: 4rem;
+  }
+
+  html.js-motion .step-item.is-active {
+    opacity: 1;
   }
 }
 

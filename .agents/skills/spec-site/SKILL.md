@@ -5,23 +5,24 @@ description: >-
   whenever the user invokes `/spec-site` or provides a local Upstate SC business's name,
   town, niche, phone, services, or Google Maps notes for sales outreach. Clones the
   matching `templates/<niche>/` folder, tailors `site-config.js` following our 5-Second
-  Local Clarity design rules, logs the prospect and live GitHub Pages preview URL in
-  `STATUS.md` Section 6, and outputs a ready-to-send walk-in/SMS outreach script.
-  Do NOT use this skill to edit master starter templates in `templates/`, update the
-  root agency storefront (`index.html`, `studio-config.js`), or deploy production
-  client builds into `clients/`.
+  Local Clarity and Apple-caliber fluid motion standards, logs the prospect and live
+  GitHub Pages preview URL in `STATUS.md` Section 6, and outputs a ready-to-send
+  walk-in/SMS outreach script. Do NOT use this skill to edit master starter templates
+  in `templates/`, update the root agency storefront (`index.html`, `studio-config.js`),
+  or deploy production client builds into `clients/`.
 ---
 
 # Spec Site Preview Factory (`/spec-site`)
 
 Use this runbook to turn a local Upstate SC Google Maps listing or prospect note into a calm, high-clarity mobile spec preview in under 15 minutes with zero build tooling.
 
-## 0. Mandatory Design Skill Pipeline
+## 0. Mandatory 4-Step Design & Motion Pipeline
 
-Before customizing copy, palette, or layout adjustments for any preview:
-1. Read `.agents/skills/frontend-design/SKILL.md` so palette and typographic choices feel grounded in the prospect's real trade and town—never a generic SaaS template.
-2. Apply `.agent/skills/impeccable/SKILL.md` (`reference/distill.md`, `reference/clarify.md`, and `reference/polish.md`): enforce the **5-Second Hero Rule**, zero nested cards, zero eyebrow pill badges, generous vertical whitespace (`88px–112px` desktop / `56px–72px` mobile), and primary accent color reserved strictly for primary CTAs.
-3. Verify compliance with `.agents/skills/web-design-guidelines/references/command.md` (`>= 44px` tap targets, WCAG AA+ contrast, persistent form labels, `0px` overflow at `375px`).
+Before customizing copy, palette, or motion adjustments for any preview:
+1. **Visual Direction (`frontend-design`):** Read `.agents/skills/frontend-design/SKILL.md` so palette and typographic choices feel grounded in the prospect's real trade and town—never a generic SaaS template.
+2. **Ruthless Subtraction (`impeccable`):** Apply `.agent/skills/impeccable/SKILL.md` (`reference/distill.md`, `reference/clarify.md`, and `reference/polish.md`): enforce the **5-Second Hero Rule**, zero nested cards, zero eyebrow pill badges, generous vertical whitespace (`88px–112px` desktop / `56px–72px` mobile), and primary accent color reserved strictly for primary CTAs.
+3. **Accessibility & Markup Floor (`web-design-guidelines`):** Verify compliance with `.agents/skills/web-design-guidelines/references/command.md` (`>= 44px` tap targets, WCAG AA+ contrast, persistent form labels, `0px` overflow at `375px`).
+4. **Fluid Scroll & Tactile Motion — Subtraction First (`apple-design` + `gsap-scrolltrigger`):** Keep the template's progressive-enhancement motion layer (`trades-motion.js` / `gsap.matchMedia()`) intact: GPU-only `transform`/`opacity` animations, critically damped easing (`cubic-bezier(0.22, 1, 0.36, 1)` / `power3.out`, zero bounce), tactile `scale(0.97)` button press feedback, frosted translucent sticky top bar (`backdrop-filter: blur(18px)` with `prefers-reduced-transparency` fallback), and `100%` visibility when `prefers-reduced-motion: reduce` is enabled or CDN scripts are offline. Never add scroll-trapping pins on mobile viewports.
 
 ## 1. Gather Inputs & Normalize Slug
 
@@ -41,13 +42,13 @@ Extract the following details from the user's prompt (filling realistic local pl
 
 ## 2. Clone the Matching Template
 
-Copy the entire matching `templates/<niche>/` directory into `previews/<business-slug>/` without modifying anything inside `templates/`:
+Copy the entire matching `templates/<niche>/` directory (including `index.html`, `styles.css`, `site-config.js`, and `trades-motion.js`) into `previews/<business-slug>/` without modifying anything inside `templates/`:
 
 ```bash
 cp -R templates/trades previews/<business-slug>
 ```
 
-Keep all asset references relative (`./styles.css`, `./site-config.js`) so the folder deploys directly to `https://levi-adams.github.io/upstate-web-studio/previews/<business-slug>/` or Cloudflare Pages with zero build step.
+Keep all asset references relative (`./styles.css`, `./site-config.js`, `./trades-motion.js`) so the folder deploys directly to `https://levi-adams.github.io/upstate-web-studio/previews/<business-slug>/` or Cloudflare Pages with zero build step.
 
 ## 3. Customize `previews/<business-slug>/site-config.js`
 
@@ -74,8 +75,8 @@ Edit **only** `previews/<business-slug>/site-config.js` (and drop any real clien
 ## 4. Validate the Spec Preview
 
 Before logging the preview:
-1. Verify `previews/<business-slug>/site-config.js` loads cleanly with `0` console errors.
-2. Check against `GEMINI.md` and `web-design-guidelines`: single-focus hero, zero nested cards, zero eyebrow pill badges, generous vertical spacing, `0px` horizontal overflow at `375px`, `>= 44px` tap targets, and valid `LocalBusiness` JSON-LD in `<head>`.
+1. Verify `previews/<business-slug>/site-config.js` and `trades-motion.js` load cleanly with `0` console errors.
+2. Check against `GEMINI.md` and `web-design-guidelines`: single-focus hero, zero nested cards, zero eyebrow pill badges, generous vertical spacing, `0` elements stuck at `opacity: 0` on scroll or under `prefers-reduced-motion: reduce`, `0px` horizontal overflow at `375px`, `>= 44px` tap targets, and valid `LocalBusiness` JSON-LD in `<head>`.
 
 ## 5. Log Prospect in `STATUS.md` Section 6
 

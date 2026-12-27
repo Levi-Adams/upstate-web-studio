@@ -81,19 +81,25 @@ window.STUDIO_CONFIG = {
   howItWorks: [
     {
       step: "1.",
+      stageNum: "01",
       title: "48-Hour Live Preview",
+      takeaway: "See your real business live on your phone before spending a dime.",
       description:
         "Tell us your business name, town, and trade. Within 48 hours we text you a live link tailored to your services and local towns so you can try it on your own phone."
     },
     {
       step: "2.",
+      stageNum: "02",
       title: "Custom Launch",
+      takeaway: "Launch on your .com with estimate leads wired straight to your phone.",
       description:
         "Approve the preview and we add your real job photos, wire estimate requests straight to your phone and email, and connect your .com domain."
     },
     {
       step: "3.",
+      stageNum: "03",
       title: "Hands-Off Monthly Care",
+      takeaway: "Text us job photos anytime—hosting and updates are handled for you.",
       description:
         "Hosting, security, new project photos, and copy updates are handled for you. Text us a photo from the job site and we put it live."
     }
