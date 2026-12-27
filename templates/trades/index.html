@@ -6,11 +6,16 @@
   <title>Lakelands Grading &amp; Land Clearing | Greenwood, SC</title>
   <meta
     name="description"
-    content="Local grading, forestry mulching, house pads, gravel driveways, and lot clearing serving Greenwood, Hodges, Ninety Six, Abbeville, and Laurens, SC. Licensed, insured, and free on-site estimates."
+    content="Local land clearing, forestry mulching, house pads, and gravel driveway grading serving Greenwood, Hodges, Ninety Six, Abbeville, and Laurens, SC. Licensed, insured, and free on-site estimates."
   >
-  <meta name="theme-color" content="#11261C">
+  <meta name="theme-color" content="#F5F3EC">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  >
   <link rel="stylesheet" href="./styles.css">
-  <!-- Dynamically populated with valid schema.org/LocalBusiness JSON-LD from site-config.js -->
   <script type="application/ld+json" id="local-business-schema">{}</script>
   <script src="./site-config.js"></script>
 </head>
@@ -18,231 +23,98 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- =======================================================================
-       TOP NAVIGATION HEADER
+       CALM TOP HEADER
        ======================================================================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-link" href="#top" aria-label="Home">
-        <span class="brand-mark" data-bind="brandInitials" aria-hidden="true">LG</span>
-        <span class="brand-text">
-          <span class="brand-name" data-bind="businessName">Lakelands Grading &amp; Land Clearing</span>
-          <span class="brand-city" data-bind="primaryCity">Greenwood, SC</span>
-        </span>
+      <a class="brand-link" href="#top">
+        <span class="brand-name" data-bind="businessName">Lakelands Grading &amp; Land Clearing</span>
+        <span class="brand-city" data-bind="primaryCity">Greenwood, SC</span>
       </a>
 
       <nav class="header-nav" aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
         <a href="#services">Services</a>
-        <a href="#service-area">Service Area</a>
+        <a href="#work">Recent Work</a>
+        <a href="#towns">Towns Served</a>
         <a href="#reviews">Reviews</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-accent btn-sm header-quote-mobile" href="#quote-card">Free Quote</a>
-        <a
-          class="btn btn-accent btn-sm header-phone-desktop"
-          href="tel:+18645550192"
-          data-bind-href="phoneHref"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          <span data-bind="phoneDisplay">(864) 555-0192</span>
-        </a>
+        <a class="btn btn-secondary btn-sm" href="#quote">Free Estimate</a>
       </div>
     </div>
   </header>
 
   <!-- =======================================================================
-       CONVERSION BLOCK 1: STICKY MOBILE CLICK-TO-CALL & SMS BAR
+       BLOCK 1: STICKY MOBILE CLICK-TO-CALL & SMS BAR
        ======================================================================= -->
-  <nav class="mobile-sticky-bar" aria-label="Quick call and text actions">
-    <a class="btn btn-accent" href="tel:+18645550192" data-bind-href="phoneHref">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-      </svg>
-      <span>Call Now</span>
+  <nav class="mobile-sticky-bar" aria-label="Call or text for an estimate">
+    <a class="btn btn-primary" href="tel:+18645550192" data-bind-href="phoneHref">
+      Call Now
     </a>
-    <a class="btn btn-sms" href="sms:+18645550192" data-bind-href="smsHref">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-      </svg>
-      <span>Text for Quote</span>
+    <a class="btn btn-sms-dark" href="sms:+18645550192" data-bind-href="smsHref">
+      Text for Quote
     </a>
   </nav>
 
   <main id="main-content">
     <!-- =====================================================================
-         CONVERSION BLOCK 2: HERO + ABOVE-THE-FOLD INSTANT QUOTE FORM
+         BLOCK 2: 5-SECOND SINGLE-FOCUS HERO
          ===================================================================== -->
     <section class="hero" id="top" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-eyebrow" data-bind="heroEyebrow">
-            Serving Greenwood, Hodges, Ninety Six, Abbeville &amp; Laurens
-          </div>
+      <div class="container">
+        <div class="hero-inner">
           <h1 class="hero-title" id="hero-heading" data-bind="heroHeadline">
             Land Clearing, Grading &amp; Forestry Mulching in Greenwood, SC
           </h1>
-          <p class="hero-subheadline" data-bind="heroSubheadline">
-            We turn overgrown lots, rough red-clay driveways, and drainage headaches into clean, build-ready ground—with straightforward pricing and zero burn piles left behind.
+          <p class="hero-lead" data-bind="heroSubheadline">
+            We clear overgrown acreage, crown red-clay driveways, and laser-grade house pads across Greenwood County—with written pricing and zero burn piles left behind.
           </p>
 
-          <div class="hero-cta-row">
-            <a class="btn btn-accent" href="tel:+18645550192" data-bind-href="phoneHref">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-              <span data-bind="heroPrimaryCta">Call (864) 555-0192</span>
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              href="tel:+18645550192"
+              data-bind-href="phoneHref"
+              data-bind="heroPrimaryCta"
+            >
+              Call (864) 555-0192
             </a>
-            <a class="btn btn-outline-light" href="sms:+18645550192" data-bind-href="smsHref">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              </svg>
-              <span data-bind="heroSecondaryCta">Text Photos for Fast Quote</span>
+            <a class="btn btn-secondary" href="#quote" data-bind="heroSecondaryCta">
+              Get a Free Estimate
             </a>
           </div>
 
-          <ul class="hero-bullets" id="hero-bullets" aria-label="Key service guarantees">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
-              <span>Free on-site walkarounds across Greenwood County</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="quote-card" id="quote-card">
-          <h2 class="quote-card-title" data-bind="formTitle">Get Your Free On-Site Estimate</h2>
-          <p class="quote-card-subtitle" data-bind="formSubtitle">
-            Tell us what you need cleared or graded. We call or text back the same day.
-          </p>
-
-          <form
-            class="quote-form"
-            id="quote-form"
-            action="https://formspree.io/f/YOUR_FORM_ID"
-            method="POST"
-            novalidate
-          >
-            <input type="hidden" name="_subject" id="form-subject" value="New Quote Request">
-            <input
-              type="text"
-              name="_gotcha"
-              class="form-honeypot"
-              tabindex="-1"
-              autocomplete="off"
-              aria-hidden="true"
-            >
-
-            <div class="form-row-2">
-              <div class="form-field">
-                <label for="lead-name">Your Name *</label>
-                <input
-                  id="lead-name"
-                  name="name"
-                  type="text"
-                  autocomplete="name"
-                  placeholder="e.g., Mark Jenkins"
-                  required
-                >
-              </div>
-              <div class="form-field">
-                <label for="lead-phone">Phone Number *</label>
-                <input
-                  id="lead-phone"
-                  name="phone"
-                  type="tel"
-                  inputmode="tel"
-                  autocomplete="tel"
-                  placeholder="(864) 555-0148"
-                  required
-                >
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-field">
-                <label for="lead-town">Town / Area *</label>
-                <select id="lead-town" name="town" required>
-                  <option value="">Select your town…</option>
-                </select>
-              </div>
-              <div class="form-field">
-                <label for="lead-service">Service Needed *</label>
-                <select id="lead-service" name="service" required>
-                  <option value="">Select a service…</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label for="lead-details">Project Details (Optional)</label>
-              <textarea
-                id="lead-details"
-                name="details"
-                placeholder="Approx. acreage, driveway length, drainage issue, or target timeline…"
-              ></textarea>
-            </div>
-
-            <button class="btn btn-accent btn-block" type="submit" id="quote-submit">
-              <span data-bind="formSubmitLabel">Request My Free Estimate</span>
-            </button>
-            <p class="form-privacy" data-bind="formPrivacyNote">
-              No spam, no call centers—goes straight to our Greenwood crew.
-            </p>
-          </form>
-
-          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         CONVERSION BLOCK 3: LOCAL TRUST STRIP
-         ===================================================================== -->
-    <section class="trust-strip" aria-label="Local credentials and trust badges">
-      <div class="container">
-        <div class="trust-grid" id="trust-grid">
-          <!-- Populated from site-config.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         CONVERSION BLOCK 4: BEFORE/AFTER & PROJECT PHOTO GRID
-         ===================================================================== -->
-    <section class="section" id="projects" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-eyebrow" data-bind="projectsEyebrow">Recent Upstate Dirt Work</p>
-          <h2 class="section-title" id="projects-heading" data-bind="projectsHeadline">
-            Before &amp; After Results Across the Lakelands
-          </h2>
-          <p class="section-subcopy" data-bind="projectsSubcopy">
-            Every yard and piece of acreage is different. Here is how our crew clears heavy brush, fixes red-clay washouts, and preps build-ready pads around Greenwood County.
+          <p class="hero-trust-line" data-bind="heroTrustLine">
+            4.9★ on Google (47 local reviews) · SC Licensed &amp; $2M Insured · Local since 2012
           </p>
         </div>
-
-        <div class="projects-grid" id="projects-grid">
-          <!-- Populated from site-config.js -->
-        </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         CORE SERVICES (6 SERVICES WITH QUOTE PRE-FILL)
+         BLOCK 3A: CALM SINGLE-LINE TRUST BAR
          ===================================================================== -->
-    <section class="section section-alt" id="services" aria-labelledby="services-heading">
+    <section class="trust-bar" aria-label="Local credentials">
       <div class="container">
-        <div class="section-header">
-          <p class="section-eyebrow" data-bind="servicesEyebrow">What We Do Best</p>
-          <h2 class="section-title" id="services-heading" data-bind="servicesHeadline">
-            Six Core Land &amp; Grading Services
-          </h2>
+        <ul class="trust-list" id="trust-list">
+          <li>Family-owned in Greenwood since 2012</li>
+          <li>SC Licensed &amp; $2M Liability Insured</li>
+          <li>Free On-Site Walkarounds</li>
+          <li>Same-Day Callbacks, Mon–Sat</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BLOCK 3B: CLEAN 6-SERVICE GRID
+         ===================================================================== -->
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-title" id="services-heading" data-bind="servicesHeadline">What We Do</h2>
           <p class="section-subcopy" data-bind="servicesSubcopy">
-            Built for Upstate SC red clay, heavy summer brush, and rural driveways. Tap any service to pre-fill your free quote.
+            Practical equipment work tailored to Upstate red clay, heavy summer brush, and rural lots.
           </p>
         </div>
 
@@ -253,123 +125,169 @@
     </section>
 
     <!-- =====================================================================
-         CONVERSION BLOCK 5: SERVICE-AREA COVERAGE, REVIEWS & FOOTER
+         BLOCK 3C: AIRY 3-CARD RECENT WORK GALLERY
          ===================================================================== -->
-    <section class="section section-white" id="service-area" aria-labelledby="service-area-heading">
+    <section class="section section-alt" id="work" aria-labelledby="work-heading">
       <div class="container">
-        <div class="service-area-grid">
-          <div class="map-card">
-            <svg
-              class="map-svg"
-              id="service-area-map"
-              viewBox="0 0 480 344"
-              role="img"
-              aria-labelledby="map-svg-title map-svg-desc"
-            >
-              <title id="map-svg-title">Local Service Coverage Map</title>
-              <desc id="map-svg-desc">
-                Hub-and-spoke local service area coverage map dynamically populated from site-config.js.
-              </desc>
-              <rect id="map-bg" width="480" height="344" fill="#173325" rx="10"/>
-              <circle cx="240" cy="172" r="132" fill="rgba(245, 183, 49, 0.07)" stroke="rgba(245, 183, 49, 0.35)" stroke-dasharray="6 6" stroke-width="1.5"/>
-              <circle cx="240" cy="172" r="76" fill="rgba(245, 183, 49, 0.09)" stroke="rgba(245, 183, 49, 0.3)" stroke-width="1.2"/>
-              <g id="map-spokes"></g>
-              <g id="map-pins"></g>
-              <g id="map-labels"></g>
-              <g id="map-hub">
-                <circle cx="240" cy="172" r="10" fill="#a84a07" stroke="#ffffff" stroke-width="3"/>
-                <rect x="180" y="188" width="120" height="24" rx="5" fill="#11261c" stroke="#f5b731" stroke-width="1.2"/>
-                <text x="240" y="204" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12" font-weight="800">Greenwood, SC</text>
-              </g>
-            </svg>
-            <div class="map-caption">
-              <span data-bind="serviceRadiusBadge">Up to 35-Mile Local Dispatch Radius</span>
-              <span data-bind="hoursDisplay">Mon–Sat: 7:00 AM – 6:00 PM</span>
-            </div>
-          </div>
+        <div class="section-intro">
+          <h2 class="section-title" id="work-heading" data-bind="projectsHeadline">
+            Recent Work Around Greenwood
+          </h2>
+          <p class="section-subcopy" data-bind="projectsSubcopy">
+            A look at typical residential and acreage jobs completed by our local crew.
+          </p>
+        </div>
 
-          <div>
-            <p class="section-eyebrow">Local Service Area</p>
-            <h2 class="section-title" id="service-area-heading" data-bind="serviceAreaHeadline">
-              Serving Greenwood County &amp; Surrounding Lakelands Towns
-            </h2>
-            <p class="section-subcopy" data-bind="serviceAreaSubcopy">
-              Based right here in Greenwood, we haul our own skid steers, mulchers, and dump trailers within roughly 35 miles—so you are not paying out-of-town mobilization fees.
-            </p>
-
-            <ul class="town-list" id="town-list" aria-label="Towns served">
-              <!-- Populated from site-config.js -->
-            </ul>
-
-            <div class="area-info-box">
-              <p><strong>Dispatch Base:</strong> <span data-bind="addressLine">1420 Montague Ave Ext, Greenwood, SC 29649</span></p>
-              <p><strong>Working Hours:</strong> <span data-bind="hoursDisplay">Mon–Sat: 7:00 AM – 6:00 PM</span></p>
-              <p><strong>Urgent Work:</strong> <span data-bind="hoursEmergency">Storm cleanup &amp; urgent washouts available</span></p>
-            </div>
-
-            <a class="btn btn-primary" href="sms:+18645550192" data-bind-href="smsHref">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              </svg>
-              <span>Not Sure If You're in Range? Text Your Address</span>
-            </a>
-          </div>
+        <div class="work-grid" id="work-grid">
+          <!-- Populated from site-config.js -->
         </div>
       </div>
     </section>
 
-    <!-- CUSTOMER REVIEWS -->
+    <!-- =====================================================================
+         BLOCK 4A: PLAINSPOKEN "TOWNS WE SERVE"
+         ===================================================================== -->
+    <section class="section" id="towns" aria-labelledby="towns-heading">
+      <div class="container towns-layout">
+        <div>
+          <h2 class="section-title" id="towns-heading" data-bind="serviceAreaHeadline">
+            Towns We Serve
+          </h2>
+          <p class="section-subcopy" data-bind="serviceAreaSubcopy">
+            We haul our own skid steers, forestry mulchers, and dump trailers within roughly 35 miles of Greenwood—so you never pay out-of-town mobilization fees.
+          </p>
+          <p class="towns-note">
+            <strong data-bind="hoursDisplay">Mon–Sat, 7:00 AM – 6:00 PM</strong><br>
+            <span data-bind="addressLine">1420 Montague Ave Ext, Greenwood, SC 29649</span>
+          </p>
+        </div>
+
+        <ul class="towns-list" id="towns-list" aria-label="Service towns">
+          <!-- Populated from site-config.js -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BLOCK 4B: CUSTOMER QUOTES
+         ===================================================================== -->
     <section class="section section-alt" id="reviews" aria-labelledby="reviews-heading">
       <div class="container">
-        <div class="section-header">
-          <p class="section-eyebrow" data-bind="reviewsEyebrow">Verified Local Reputation</p>
+        <div class="section-intro">
           <h2 class="section-title" id="reviews-heading" data-bind="reviewsHeadline">
-            What Greenwood &amp; Lakelands Homeowners Say
+            What Neighbors Say
           </h2>
-          <p class="section-subcopy" data-bind="reviewsSubcopy">
-            Most of our work comes from neighbors referring neighbors. Here is what local property owners say after we wrap up.
-          </p>
         </div>
 
         <div class="reviews-grid" id="reviews-grid">
           <!-- Populated from site-config.js -->
         </div>
+      </div>
+    </section>
 
-        <div class="final-cta">
-          <div>
-            <h3>Ready to walk your property and get a firm price?</h3>
-            <p>
-              Call or text photos of your lot, driveway, or brush line—we give straight answers and written estimates with zero pressure.
+    <!-- =====================================================================
+         BLOCK 5: DEDICATED 3-FIELD "GET A FAST QUOTE" SECTION
+         ===================================================================== -->
+    <section class="section" id="quote" aria-labelledby="quote-heading">
+      <div class="container">
+        <div class="quote-wrap">
+          <h2 class="section-title" id="quote-heading" data-bind="formHeadline">
+            Get a Free On-Site Estimate
+          </h2>
+          <p class="section-subcopy" data-bind="formSubcopy">
+            Leave your name and number below and we will call or text you back the same day.
+          </p>
+          <p class="quote-direct-call">
+            Prefer to talk right now? Call
+            <a href="tel:+18645550192" data-bind-href="phoneHref" data-bind="phoneDisplay">(864) 555-0192</a>.
+          </p>
+
+          <form
+            class="quote-form"
+            id="quote-form"
+            action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST"
+            novalidate
+          >
+            <input type="hidden" name="_subject" id="form-subject" value="New Estimate Request">
+            <input
+              type="text"
+              name="_gotcha"
+              class="form-honeypot"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            >
+
+            <div class="form-field">
+              <label for="lead-name">Your Name</label>
+              <input
+                id="lead-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Mark Jenkins…"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="lead-phone">Phone Number</label>
+              <input
+                id="lead-phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="(864) 555-0148…"
+                required
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="lead-note">Town &amp; What You Need</label>
+              <textarea
+                id="lead-note"
+                name="project_note"
+                rows="3"
+                autocomplete="off"
+                placeholder="Hodges — about 3 acres of thick brush behind our house…"
+                required
+              ></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" id="quote-submit">
+              <span data-bind="formSubmitLabel">Send Estimate Request</span>
+            </button>
+
+            <p class="form-privacy" data-bind="formPrivacyNote">
+              Goes straight to our Greenwood crew—never a call center or spam list.
             </p>
-          </div>
-          <div class="final-cta-actions">
-            <a class="btn btn-accent" href="tel:+18645550192" data-bind-href="phoneHref">
-              <span data-bind="heroPrimaryCta">Call (864) 555-0192</span>
-            </a>
-            <a class="btn btn-outline-light" href="#quote-card">
-              <span>Jump to Quote Form</span>
-            </a>
-          </div>
+          </form>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
         </div>
       </div>
     </section>
   </main>
 
   <!-- =======================================================================
-       FOOTER CONTACT DETAILS
+       QUIET FOOTER
        ======================================================================= -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h2 class="footer-heading" data-bind="businessName">Lakelands Grading &amp; Land Clearing</h2>
-          <p data-bind="tagline">Honest Dirt Work, Land Clearing &amp; Forestry Mulching Across Greenwood County</p>
-          <p><strong data-bind="licenseSummary">SC Licensed &amp; Insured • $2M General Liability Coverage</strong></p>
+          <p class="footer-title" data-bind="businessName">Lakelands Grading &amp; Land Clearing</p>
+          <p class="footer-copy" data-bind="tagline">
+            Honest dirt work, land clearing, and forestry mulching across Greenwood County.
+          </p>
+          <p class="footer-copy" data-bind="hoursDisplay">Mon–Sat, 7:00 AM – 6:00 PM</p>
         </div>
 
         <div>
-          <h3 class="footer-heading">Direct Contact</h3>
-          <ul class="footer-list">
+          <p class="footer-title">Call or Text</p>
+          <ul class="footer-links">
             <li>
               <a href="tel:+18645550192" data-bind-href="phoneHref">
                 Phone: <span data-bind="phoneDisplay">(864) 555-0192</span>
@@ -383,82 +301,73 @@
                 <span data-bind="email">estimates@lakelandsgrading.example</span>
               </a>
             </li>
-            <li data-bind="hoursDisplay">Mon–Sat: 7:00 AM – 6:00 PM</li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">Quick Links</h3>
-          <ul class="footer-list">
-            <li><a href="#quote-card">Request a Free Quote</a></li>
-            <li><a href="#projects">Before &amp; After Projects</a></li>
-            <li><a href="#services">Services Offered</a></li>
-            <li><a href="#service-area">Greenwood County Service Area</a></li>
-            <li><a href="#reviews">Customer Reviews</a></li>
+          <p class="footer-title">Sections</p>
+          <ul class="footer-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Recent Work</a></li>
+            <li><a href="#towns">Towns We Serve</a></li>
+            <li><a href="#quote">Free Estimate</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span id="footer-copyright">&copy; 2026 Lakelands Grading &amp; Land Clearing. All rights reserved.</span>
+        <span id="footer-copyright">&copy; 2026 Lakelands Grading &amp; Land Clearing</span>
         <span data-bind="addressLine">1420 Montague Ave Ext, Greenwood, SC 29649</span>
       </div>
     </div>
   </footer>
 
   <!-- =======================================================================
-       ZERO-DEPENDENCY HYDRATION, FORM HANDLER & JSON-LD INJECTION
+       ZERO-DEPENDENCY CONFIG HYDRATION & LOCALBUSINESS JSON-LD
        ======================================================================= -->
   <script>
     (function () {
       const cfg = window.SITE_CONFIG;
       if (!cfg) return;
 
-      /* 1. Apply Brand Palette CSS Custom Properties */
+      /* 1. Brand Palette Tokens */
       const root = document.documentElement;
       if (cfg.brandColors) {
-        const map = {
-          primary: "--color-primary",
-          primaryDark: "--color-primary-dark",
-          accent: "--color-accent",
-          accentHover: "--color-accent-hover",
-          goldHighlight: "--color-gold",
+        const tokenMap = {
           surface: "--color-surface",
           surfaceAlt: "--color-surface-alt",
           ink: "--color-ink",
-          inkMuted: "--color-ink-muted"
+          inkMuted: "--color-ink-muted",
+          structuralDark: "--color-structural-dark",
+          accent: "--color-accent",
+          accentHover: "--color-accent-hover",
+          border: "--color-border"
         };
-        Object.keys(map).forEach((key) => {
+        Object.keys(tokenMap).forEach((key) => {
           if (cfg.brandColors[key]) {
-            root.style.setProperty(map[key], cfg.brandColors[key]);
+            root.style.setProperty(tokenMap[key], cfg.brandColors[key]);
           }
         });
         const themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta && cfg.brandColors.primaryDark) {
-          themeMeta.setAttribute("content", cfg.brandColors.primaryDark);
+        if (themeMeta && cfg.brandColors.surface) {
+          themeMeta.setAttribute("content", cfg.brandColors.surface);
         }
       }
 
-      /* 2. Update Document Title & Meta Description */
+      /* 2. Document Title & Meta Description */
       document.title = `${cfg.businessName} | ${cfg.primaryCity}`;
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc && cfg.description) {
         metaDesc.setAttribute("content", cfg.description);
       }
 
-      /* 3. Compute Derived Values */
+      /* 3. Derived Links & Text Bindings */
       const phoneHref = `tel:${cfg.phoneE164}`;
       const smsHref = `sms:${cfg.phoneE164}?&body=${encodeURIComponent(cfg.smsPrefill || "")}`;
       const emailHref = `mailto:${cfg.email}`;
       const addressLine = `${cfg.address.streetAddress}, ${cfg.address.city}, ${cfg.address.state} ${cfg.address.postalCode}`;
-      const initials = (cfg.shortName || cfg.businessName)
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((w) => w.charAt(0).toUpperCase())
-        .join("");
 
       const textBindings = {
-        brandInitials: initials,
         businessName: cfg.businessName,
         primaryCity: cfg.primaryCity,
         tagline: cfg.tagline,
@@ -466,29 +375,22 @@
         email: cfg.email,
         addressLine: addressLine,
         hoursDisplay: cfg.hours.display,
-        hoursEmergency: cfg.hours.emergencyNote,
-        serviceRadiusBadge: cfg.serviceRadiusBadge,
-        serviceAreaHeadline: cfg.serviceAreaHeadline,
-        serviceAreaSubcopy: cfg.serviceAreaSubcopy,
-        heroEyebrow: cfg.hero.eyebrow,
         heroHeadline: cfg.hero.headline,
         heroSubheadline: cfg.hero.subheadline,
         heroPrimaryCta: cfg.hero.primaryCtaLabel,
         heroSecondaryCta: cfg.hero.secondaryCtaLabel,
-        formTitle: cfg.form.title,
-        formSubtitle: cfg.form.subtitle,
-        formSubmitLabel: cfg.form.submitLabel,
-        formPrivacyNote: cfg.form.privacyNote,
-        projectsEyebrow: cfg.projectsSection.eyebrow,
-        projectsHeadline: cfg.projectsSection.headline,
-        projectsSubcopy: cfg.projectsSection.subcopy,
-        servicesEyebrow: cfg.servicesSection.eyebrow,
+        heroTrustLine: cfg.hero.trustLine,
         servicesHeadline: cfg.servicesSection.headline,
         servicesSubcopy: cfg.servicesSection.subcopy,
-        reviewsEyebrow: cfg.reviewsSection.eyebrow,
+        projectsHeadline: cfg.projectsSection.headline,
+        projectsSubcopy: cfg.projectsSection.subcopy,
+        serviceAreaHeadline: cfg.serviceArea.headline,
+        serviceAreaSubcopy: cfg.serviceArea.subcopy,
         reviewsHeadline: cfg.reviewsSection.headline,
-        reviewsSubcopy: cfg.reviewsSection.subcopy,
-        licenseSummary: `${cfg.trust.licenseTitle} • ${cfg.trust.licenseDetail}`
+        formHeadline: cfg.form.headline,
+        formSubcopy: cfg.form.subcopy,
+        formSubmitLabel: cfg.form.submitLabel,
+        formPrivacyNote: cfg.form.privacyNote
       };
 
       document.querySelectorAll("[data-bind]").forEach((el) => {
@@ -508,450 +410,121 @@
 
       const copyrightEl = document.getElementById("footer-copyright");
       if (copyrightEl) {
-        copyrightEl.textContent = `© ${new Date().getFullYear()} ${cfg.businessName}. All rights reserved.`;
+        copyrightEl.textContent = `© ${new Date().getFullYear()} ${cfg.businessName}`;
       }
 
-      /* 4. Render Hero Bullets */
-      const bulletsEl = document.getElementById("hero-bullets");
-      if (bulletsEl && Array.isArray(cfg.hero.bullets)) {
-        bulletsEl.innerHTML = "";
-        cfg.hero.bullets.forEach((text) => {
+      /* 4. Calm Single-Line Trust Bar */
+      const trustList = document.getElementById("trust-list");
+      if (trustList && cfg.trust && Array.isArray(cfg.trust.items)) {
+        trustList.innerHTML = "";
+        cfg.trust.items.forEach((item) => {
           const li = document.createElement("li");
-          li.innerHTML = `
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span></span>
-          `;
-          li.querySelector("span").textContent = text;
-          bulletsEl.appendChild(li);
+          li.textContent = item;
+          trustList.appendChild(li);
         });
       }
 
-      /* 5. Render Trust Strip */
-      const trustGrid = document.getElementById("trust-grid");
-      if (trustGrid && cfg.trust) {
-        const trustCards = [
-          {
-            title: `${cfg.trust.ratingValue} ★ (${cfg.trust.reviewCount} Reviews)`,
-            detail: `Top-Rated on ${cfg.trust.ratingSource}`,
-            svg: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'
-          },
-          {
-            title: cfg.trust.licenseTitle,
-            detail: cfg.trust.licenseDetail,
-            svg: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>'
-          },
-          {
-            title: cfg.trust.ownershipTitle,
-            detail: cfg.trust.ownershipDetail,
-            svg: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'
-          },
-          {
-            title: cfg.trust.responseTitle,
-            detail: cfg.trust.responseDetail,
-            svg: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'
-          }
-        ];
-
-        trustGrid.innerHTML = "";
-        trustCards.forEach((item) => {
-          const card = document.createElement("div");
-          card.className = "trust-item";
-          card.innerHTML = `
-            <div class="trust-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                ${item.svg}
-              </svg>
-            </div>
-            <div>
-              <p class="trust-title"></p>
-              <p class="trust-detail"></p>
-            </div>
-          `;
-          card.querySelector(".trust-title").textContent = item.title;
-          card.querySelector(".trust-detail").textContent = item.detail;
-          trustGrid.appendChild(card);
-        });
-      }
-
-      /* 6. Render Before/After Project Photo Grid */
-      const projectsGrid = document.getElementById("projects-grid");
-      if (projectsGrid && Array.isArray(cfg.projects)) {
-        projectsGrid.innerHTML = "";
-        cfg.projects.forEach((proj) => {
-          const article = document.createElement("article");
-          article.className = "project-card";
-
-          const makeFrame = (kind, label, imageSrc, altText, caption) => {
-            const frame = document.createElement("div");
-            frame.className = `project-frame project-frame--${kind}`;
-            if (imageSrc) {
-              const img = document.createElement("img");
-              img.src = imageSrc;
-              img.alt = altText || `${label} — ${proj.title}`;
-              img.loading = "lazy";
-              img.decoding = "async";
-              frame.appendChild(img);
-              const scrim = document.createElement("div");
-              scrim.className = "project-frame-scrim";
-              frame.appendChild(scrim);
-            }
-            const pill = document.createElement("span");
-            pill.className = `frame-pill frame-pill--${kind}`;
-            pill.textContent = label;
-            frame.appendChild(pill);
-
-            const cap = document.createElement("p");
-            cap.className = "frame-caption";
-            cap.textContent = caption;
-            frame.appendChild(cap);
-            return frame;
-          };
-
-          const compare = document.createElement("div");
-          compare.className = "project-compare";
-          compare.appendChild(
-            makeFrame("before", proj.beforeLabel || "Before", proj.beforeImage, proj.beforeAlt, proj.beforeCaption)
-          );
-          compare.appendChild(
-            makeFrame("after", proj.afterLabel || "After", proj.afterImage, proj.afterAlt, proj.afterCaption)
-          );
-
-          const body = document.createElement("div");
-          body.className = "project-body";
-          body.innerHTML = `
-            <div class="project-meta">
-              <span class="pill pill-town"></span>
-              <span class="pill pill-service"></span>
-            </div>
-            <h3 class="project-title"></h3>
-            <p class="project-outcome"></p>
-            <div class="project-footer">
-              <span class="project-timeline"></span>
-              <a href="#quote-card" class="project-quote-link">Quote similar work &rarr;</a>
-            </div>
-          `;
-          body.querySelector(".pill-town").textContent = proj.town;
-          body.querySelector(".pill-service").textContent = proj.serviceTag;
-          body.querySelector(".project-title").textContent = proj.title;
-          body.querySelector(".project-outcome").textContent = proj.outcome;
-          body.querySelector(".project-timeline").textContent = proj.timeline;
-
-          const link = body.querySelector(".project-quote-link");
-          link.style.minHeight = "44px";
-          link.style.display = "inline-flex";
-          link.style.alignItems = "center";
-          link.addEventListener("click", () => {
-            const serviceSelect = document.getElementById("lead-service");
-            if (serviceSelect) {
-              for (const opt of serviceSelect.options) {
-                if (opt.value.toLowerCase().includes(proj.serviceTag.toLowerCase().split(" ")[0])) {
-                  serviceSelect.value = opt.value;
-                  break;
-                }
-              }
-            }
-          });
-
-          article.appendChild(compare);
-          article.appendChild(body);
-          projectsGrid.appendChild(article);
-        });
-      }
-
-      /* 7. Render 6 Core Services & Populate Form Dropdowns */
-      const serviceIcons = {
-        mulcher: '<path d="M12 2L7 12h4l-3 8h8l-3-8h4L12 2z"/>',
-        grading: '<path d="M3 18h18"/><path d="M5 14l4-6 5 4 5-6"/>',
-        driveway: '<path d="M8 3L5 21"/><path d="M16 3l3 18"/><path d="M12 6v3"/><path d="M12 13v4"/>',
-        clearing: '<path d="M12 3l6 9h-4l4 6H6l4-6H6l6-9z"/><path d="M12 18v4"/>',
-        drainage: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
-        demo: '<rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 10V6l5-3 5 3v4"/>'
-      };
-
+      /* 5. Clean 6-Service Grid */
       const servicesGrid = document.getElementById("services-grid");
-      const serviceSelect = document.getElementById("lead-service");
       if (servicesGrid && Array.isArray(cfg.services)) {
         servicesGrid.innerHTML = "";
         cfg.services.forEach((svc) => {
-          if (serviceSelect) {
-            const opt = document.createElement("option");
-            opt.value = svc.title;
-            opt.textContent = svc.title;
-            serviceSelect.appendChild(opt);
-          }
-
-          const card = document.createElement("article");
-          card.className = "service-card";
-          card.innerHTML = `
-            <div class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                ${serviceIcons[svc.icon] || serviceIcons.grading}
-              </svg>
-            </div>
-            <h3 class="service-title"></h3>
-            <p class="service-summary"></p>
-            <p class="service-highlight"></p>
-            <div class="service-cta">
-              <button type="button" class="btn btn-outline-dark btn-sm btn-block">Quote This Service</button>
-            </div>
-          `;
-          card.querySelector(".service-title").textContent = svc.title;
-          card.querySelector(".service-summary").textContent = svc.summary;
-          card.querySelector(".service-highlight").textContent = svc.highlight;
-
-          card.querySelector("button").addEventListener("click", () => {
-            if (serviceSelect) {
-              serviceSelect.value = svc.title;
-            }
-            const quoteCard = document.getElementById("quote-card");
-            if (quoteCard) {
-              quoteCard.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-            const nameInput = document.getElementById("lead-name");
-            if (nameInput) {
-              setTimeout(() => nameInput.focus({ preventScroll: true }), 350);
-            }
-          });
-
-          servicesGrid.appendChild(card);
+          const item = document.createElement("article");
+          item.className = "service-item";
+          const h3 = document.createElement("h3");
+          h3.className = "service-title";
+          h3.textContent = svc.title;
+          const p = document.createElement("p");
+          p.className = "service-summary";
+          p.textContent = svc.summary;
+          item.appendChild(h3);
+          item.appendChild(p);
+          servicesGrid.appendChild(item);
         });
-
-        if (serviceSelect) {
-          const otherOpt = document.createElement("option");
-          otherOpt.value = "Other / Multiple Services";
-          otherOpt.textContent = "Other / Multiple Services";
-          serviceSelect.appendChild(otherOpt);
-        }
       }
 
-      /* 8. Render Service Area Towns & Populate Town Dropdown */
-      const townList = document.getElementById("town-list");
-      const townSelect = document.getElementById("lead-town");
-      if (Array.isArray(cfg.serviceTowns)) {
-        if (townList) townList.innerHTML = "";
-        cfg.serviceTowns.forEach((town) => {
-          if (townList) {
-            const li = document.createElement("li");
-            li.className = "town-chip";
-            li.textContent = `${town}, ${cfg.address.state}`;
-            townList.appendChild(li);
-          }
-          if (townSelect) {
-            const opt = document.createElement("option");
-            opt.value = `${town}, ${cfg.address.state}`;
-            opt.textContent = `${town}, ${cfg.address.state}`;
-            townSelect.appendChild(opt);
-          }
-        });
-        if (townSelect) {
-          const otherTown = document.createElement("option");
-          otherTown.value = "Nearby Upstate SC Town";
-          otherTown.textContent = "Nearby Upstate SC Town";
-          townSelect.appendChild(otherTown);
-        }
-      }
+      /* 6. Airy Recent Work Gallery */
+      const workGrid = document.getElementById("work-grid");
+      if (workGrid && Array.isArray(cfg.projects)) {
+        workGrid.innerHTML = "";
+        cfg.projects.forEach((proj) => {
+          const fig = document.createElement("figure");
+          fig.className = "work-item";
 
-      /* 8b. Render Dynamic Hub-and-Spoke SVG Service-Area Map (4–8 Towns) */
-      (function renderServiceAreaMap() {
-        const svgEl = document.getElementById("service-area-map");
-        const spokesGroup = document.getElementById("map-spokes");
-        const pinsGroup = document.getElementById("map-pins");
-        const labelsGroup = document.getElementById("map-labels");
-        const hubGroup = document.getElementById("map-hub");
-        if (!svgEl || !spokesGroup || !pinsGroup || !labelsGroup || !hubGroup) return;
+          const frame = document.createElement("div");
+          frame.className = "work-photo";
 
-        const SVG_NS = "http://www.w3.org/2000/svg";
-        const createSvg = (tag, attrs) => {
-          const node = document.createElementNS(SVG_NS, tag);
-          Object.keys(attrs).forEach((k) => node.setAttribute(k, String(attrs[k])));
-          return node;
-        };
-
-        const colors = cfg.brandColors || {};
-        const bgColor = colors.primary || "#173325";
-        const darkColor = colors.primaryDark || "#11261c";
-        const accentColor = colors.accent || "#a84a07";
-        const goldColor = colors.goldHighlight || "#f5b731";
-
-        const bgRect = document.getElementById("map-bg");
-        if (bgRect) bgRect.setAttribute("fill", bgColor);
-
-        const primaryLabel = cfg.primaryCity || `${cfg.address.city}, ${cfg.address.state}`;
-        const primaryBare = primaryLabel.split(",")[0].trim().toLowerCase();
-
-        const rawTowns = Array.isArray(cfg.serviceTowns) ? cfg.serviceTowns : [];
-        const outerTowns = rawTowns
-          .map((t) => String(t).trim())
-          .filter((t) => t && t.split(",")[0].trim().toLowerCase() !== primaryBare)
-          .slice(0, 8);
-
-        const titleEl = document.getElementById("map-svg-title");
-        const descEl = document.getElementById("map-svg-desc");
-        if (titleEl) {
-          titleEl.textContent = `${primaryLabel} Service Coverage Map`;
-        }
-        if (descEl) {
-          descEl.textContent = `Hub-and-spoke local service area centered on ${primaryLabel} reaching ${outerTowns.join(", ")}.`;
-        }
-
-        spokesGroup.innerHTML = "";
-        pinsGroup.innerHTML = "";
-        labelsGroup.innerHTML = "";
-        hubGroup.innerHTML = "";
-
-        const cx = 240;
-        const cy = 172;
-        const rx = 104;
-        const ry = 104;
-        const count = outerTowns.length;
-
-        outerTowns.forEach((town, index) => {
-          const angle = -Math.PI / 2 + (index * 2 * Math.PI) / Math.max(1, count);
-          const cos = Math.cos(angle);
-          const sin = Math.sin(angle);
-          const px = Math.round(cx + rx * cos);
-          const py = Math.round(cy + ry * sin);
-
-          spokesGroup.appendChild(
-            createSvg("line", {
-              x1: cx,
-              y1: cy,
-              x2: px,
-              y2: py,
-              stroke: "rgba(255, 255, 255, 0.24)",
-              "stroke-width": "2"
-            })
-          );
-
-          pinsGroup.appendChild(
-            createSvg("circle", {
-              cx: px,
-              cy: py,
-              r: "6",
-              fill: goldColor,
-              stroke: darkColor,
-              "stroke-width": "2"
-            })
-          );
-
-          const labelWidth = Math.max(68, Math.min(136, Math.round(town.length * 7.2 + 20)));
-          const labelHeight = 22;
-          let rectX;
-          let rectY;
-
-          if (Math.abs(cos) < 0.28) {
-            rectX = Math.round(px - labelWidth / 2);
-            rectY = sin < 0 ? py - 32 : py + 11;
-          } else if (cos >= 0.28) {
-            rectX = px + 11;
-            rectY = Math.round(py - labelHeight / 2);
+          if (proj.image) {
+            const img = document.createElement("img");
+            img.src = proj.image;
+            img.alt = proj.alt || `${proj.town} — ${proj.caption}`;
+            img.width = 800;
+            img.height = 600;
+            img.loading = "lazy";
+            img.decoding = "async";
+            frame.appendChild(img);
           } else {
-            rectX = px - 11 - labelWidth;
-            rectY = Math.round(py - labelHeight / 2);
+            const tag = document.createElement("span");
+            tag.className = "work-placeholder-tag";
+            tag.textContent = `Project photo · ${proj.town}`;
+            const title = document.createElement("span");
+            title.className = "work-placeholder-title";
+            title.textContent = proj.placeholderTitle || proj.town;
+            frame.appendChild(tag);
+            frame.appendChild(title);
           }
 
-          rectX = Math.max(10, Math.min(470 - labelWidth, rectX));
-          rectY = Math.max(10, Math.min(334 - labelHeight, rectY));
+          const cap = document.createElement("figcaption");
+          cap.className = "work-caption";
+          const strong = document.createElement("strong");
+          strong.textContent = proj.town;
+          cap.appendChild(strong);
+          cap.appendChild(document.createTextNode(` — ${proj.caption}`));
 
-          labelsGroup.appendChild(
-            createSvg("rect", {
-              x: rectX,
-              y: rectY,
-              width: labelWidth,
-              height: labelHeight,
-              rx: "5",
-              fill: darkColor,
-              "fill-opacity": "0.92",
-              stroke: "rgba(245, 183, 49, 0.42)",
-              "stroke-width": "1"
-            })
-          );
-
-          const textNode = createSvg("text", {
-            x: Math.round(rectX + labelWidth / 2),
-            y: rectY + 15,
-            "text-anchor": "middle",
-            fill: "#ffffff",
-            "font-family": "system-ui, -apple-system, sans-serif",
-            "font-size": "11.5",
-            "font-weight": "700"
-          });
-          textNode.textContent = town;
-          labelsGroup.appendChild(textNode);
+          fig.appendChild(frame);
+          fig.appendChild(cap);
+          workGrid.appendChild(fig);
         });
+      }
 
-        /* Center Hub Pin & Auto-Sized Primary City Pill */
-        hubGroup.appendChild(
-          createSvg("circle", {
-            cx: cx,
-            cy: cy,
-            r: "10",
-            fill: accentColor,
-            stroke: "#ffffff",
-            "stroke-width": "3"
-          })
-        );
-
-        const hubWidth = Math.max(118, Math.min(210, Math.round(primaryLabel.length * 7.8 + 26)));
-        const hubX = Math.round(cx - hubWidth / 2);
-        const hubY = cy + 16;
-
-        hubGroup.appendChild(
-          createSvg("rect", {
-            x: hubX,
-            y: hubY,
-            width: hubWidth,
-            height: "24",
-            rx: "5",
-            fill: darkColor,
-            stroke: goldColor,
-            "stroke-width": "1.3"
-          })
-        );
-
-        const hubText = createSvg("text", {
-          x: cx,
-          y: hubY + 16,
-          "text-anchor": "middle",
-          fill: "#ffffff",
-          "font-family": "system-ui, -apple-system, sans-serif",
-          "font-size": "12",
-          "font-weight": "800"
+      /* 7. Plain-Text "Towns We Serve" */
+      const townsList = document.getElementById("towns-list");
+      if (townsList && Array.isArray(cfg.serviceTowns)) {
+        townsList.innerHTML = "";
+        cfg.serviceTowns.forEach((town) => {
+          const li = document.createElement("li");
+          li.textContent = town.includes(",") ? town : `${town}, ${cfg.address.state}`;
+          townsList.appendChild(li);
         });
-        hubText.textContent = primaryLabel;
-        hubGroup.appendChild(hubText);
-      })();
+      }
 
-      /* 9. Render Customer Reviews */
+      /* 8. Neighbor Customer Quotes */
       const reviewsGrid = document.getElementById("reviews-grid");
       if (reviewsGrid && Array.isArray(cfg.reviews)) {
         reviewsGrid.innerHTML = "";
         cfg.reviews.forEach((rev) => {
-          const card = document.createElement("article");
-          card.className = "review-card";
-          const stars = "★".repeat(Math.max(1, Math.min(5, rev.rating || 5)));
-          card.innerHTML = `
-            <div class="review-stars" aria-label="${rev.rating || 5} out of 5 stars">${stars}</div>
-            <blockquote class="review-quote"></blockquote>
-            <div class="review-meta">
-              <div>
-                <div class="review-author"></div>
-                <div class="review-town"></div>
-              </div>
-              <span class="pill pill-service"></span>
-            </div>
-          `;
-          card.querySelector(".review-quote").textContent = `“${rev.quote}”`;
-          card.querySelector(".review-author").textContent = rev.author;
-          card.querySelector(".review-town").textContent = rev.town;
-          card.querySelector(".pill-service").textContent = rev.service;
-          reviewsGrid.appendChild(card);
+          const fig = document.createElement("figure");
+          fig.className = "review-item";
+          const bq = document.createElement("blockquote");
+          bq.className = "review-quote";
+          bq.textContent = `“${rev.quote}”`;
+          const cite = document.createElement("figcaption");
+          cite.className = "review-cite";
+          const authorStrong = document.createElement("strong");
+          authorStrong.textContent = rev.author;
+          cite.appendChild(authorStrong);
+          cite.appendChild(
+            document.createTextNode(
+              `, ${rev.town}${rev.service ? ` · ${rev.service}` : ""}`
+            )
+          );
+          fig.appendChild(bq);
+          fig.appendChild(cite);
+          reviewsGrid.appendChild(fig);
         });
       }
 
-      /* 10. Configure Instant Quote Form (Formspree/Resend Ready + Safe Demo Mode) */
+      /* 9. 3-Field Quote Form Handler (Formspree-Ready + Safe Preview Mode) */
       const form = document.getElementById("quote-form");
       const statusBox = document.getElementById("form-status");
       const subjectInput = document.getElementById("form-subject");
@@ -959,7 +532,7 @@
         form.setAttribute("action", cfg.form.endpoint || "");
         form.setAttribute("method", cfg.form.method || "POST");
         if (subjectInput) {
-          subjectInput.value = `${cfg.form.subjectPrefix || "New Quote Request"} — ${cfg.businessName}`;
+          subjectInput.value = `${cfg.form.subjectPrefix || "New Estimate Request"} — ${cfg.businessName}`;
         }
 
         const isPlaceholderEndpoint =
@@ -972,16 +545,21 @@
           statusBox.className = "form-status";
           statusBox.textContent = "";
 
-          const name = form.elements.name.value.trim();
-          const phone = form.elements.phone.value.trim();
-          const town = form.elements.town.value.trim();
-          const service = form.elements.service.value.trim();
-          const details = form.elements.details.value.trim();
+          const nameInput = form.elements.name;
+          const phoneInput = form.elements.phone;
+          const noteInput = form.elements.project_note;
 
-          if (!name || !phone || !town || !service) {
+          const name = nameInput.value.trim();
+          const phone = phoneInput.value.trim();
+          const note = noteInput.value.trim();
+
+          if (!name || !phone || !note) {
             statusBox.className = "form-status is-visible is-error";
             statusBox.textContent =
-              "Please fill in your name, phone number, town, and service needed so we can reach back out.";
+              "Please enter your name, phone number, and a quick note on your town and project so we can call you back.";
+            if (!name) nameInput.focus();
+            else if (!phone) phoneInput.focus();
+            else noteInput.focus();
             return;
           }
 
@@ -991,36 +569,32 @@
           if (isPlaceholderEndpoint) {
             statusBox.className = "form-status is-visible is-success";
             statusBox.innerHTML =
-              `<strong>Preview Demo Received:</strong> Thanks, ${escapeHtml(name)}! Your ${escapeHtml(service)} inquiry for ${escapeHtml(town)} is formatted and ready. ` +
-              `Need a faster answer? Call <a href="${phoneHref}">${escapeHtml(cfg.phoneDisplay)}</a> or <a href="${smsHref}">text us directly</a>.`;
+              `<strong>Estimate Request Saved (Preview Mode):</strong> Thanks, ${escapeHtml(name)}. Your note is formatted and ready for our crew. ` +
+              `Need us right away? Call <a href="${phoneHref}">${escapeHtml(cfg.phoneDisplay)}</a> or <a href="${smsHref}">send a text</a>.`;
             form.reset();
             if (submitBtn) submitBtn.disabled = false;
             return;
           }
 
           try {
-            const payload = {
-              _subject: subjectInput ? subjectInput.value : "New Quote Request",
-              name,
-              phone,
-              town,
-              service,
-              details
-            };
             const response = await fetch(cfg.form.endpoint, {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
                 Accept: "application/json"
               },
-              body: JSON.stringify(payload)
+              body: JSON.stringify({
+                _subject: subjectInput ? subjectInput.value : "New Estimate Request",
+                name,
+                phone,
+                project_note: note
+              })
             });
 
             if (response.ok) {
               statusBox.className = "form-status is-visible is-success";
               statusBox.innerHTML =
-                `<strong>Quote Request Sent!</strong> Thanks, ${escapeHtml(name)}. Our crew will call or text you back at ${escapeHtml(phone)} today. ` +
-                `For urgent jobs, call <a href="${phoneHref}">${escapeHtml(cfg.phoneDisplay)}</a>.`;
+                `<strong>Estimate Request Sent:</strong> Thanks, ${escapeHtml(name)}. We will call or text ${escapeHtml(phone)} today.`;
               form.reset();
             } else {
               throw new Error("Non-200 form endpoint response");
@@ -1028,7 +602,7 @@
           } catch (err) {
             statusBox.className = "form-status is-visible is-error";
             statusBox.innerHTML =
-              `We could not send your form automatically. Please call <a href="${phoneHref}">${escapeHtml(cfg.phoneDisplay)}</a> or <a href="${smsHref}">text us directly</a>.`;
+              `Could not send your message automatically. Please call <a href="${phoneHref}">${escapeHtml(cfg.phoneDisplay)}</a> or <a href="${smsHref}">text us directly</a>.`;
           } finally {
             if (submitBtn) submitBtn.disabled = false;
           }
@@ -1044,7 +618,7 @@
           .replace(/'/g, "&#39;");
       }
 
-      /* 11. Inject Valid schema.org/LocalBusiness JSON-LD into <head> */
+      /* 10. Valid schema.org/LocalBusiness JSON-LD Injection */
       const schemaEl = document.getElementById("local-business-schema");
       if (schemaEl) {
         const schema = {
@@ -1066,7 +640,7 @@
           },
           areaServed: (cfg.serviceTowns || []).map((town) => ({
             "@type": "City",
-            name: `${town}, ${cfg.address.state}`
+            name: town.includes(",") ? town : `${town}, ${cfg.address.state}`
           })),
           openingHoursSpecification: [
             {

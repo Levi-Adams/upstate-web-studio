@@ -8,7 +8,13 @@
     name="description"
     content="Mobile-first websites and free 48-hour live previews for local contractors, trades, and Main Street businesses from Greenwood County to Greenville Metro, SC."
   >
-  <meta name="theme-color" content="#0F1F2E">
+  <meta name="theme-color" content="#F5F7F8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  >
   <link rel="stylesheet" href="./studio-styles.css">
   <script type="application/ld+json" id="studio-schema">{}</script>
   <script src="./studio-config.js"></script>
@@ -17,72 +23,55 @@
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- =======================================================================
-       TOP HEADER
+       CALM EDITORIAL HEADER
        ======================================================================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-link" href="#top" aria-label="Upstate Web Studio Home">
-        <span class="brand-mark" data-bind="brandInitials" aria-hidden="true">UW</span>
-        <span class="brand-text">
-          <span class="brand-name" data-bind="studioName">Upstate Web Studio</span>
-          <span class="brand-corridor" data-bind="corridor">Greenwood County to Greenville Metro, SC</span>
-        </span>
+      <a class="brand-link" href="#top">
+        <span class="brand-name" data-bind="studioName">Upstate Web Studio</span>
+        <span class="brand-corridor" data-bind="corridor">Greenwood County to Greenville Metro, SC</span>
       </a>
 
       <nav class="header-nav" aria-label="Primary navigation">
-        <a href="#demo">Live Demo</a>
+        <a href="#demo">Live Sample</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#pricing">Pricing</a>
-        <a href="#preview-request">Free Preview</a>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-accent btn-sm header-cta-mobile" href="#preview-request">48-Hr Preview</a>
-        <a class="btn btn-accent btn-sm header-cta-desktop" href="#preview-request">
-          Request Free Preview
-        </a>
+        <a class="btn btn-secondary btn-sm" href="#preview">Free Preview</a>
       </div>
     </div>
   </header>
 
   <!-- =======================================================================
-       STICKY MOBILE ACTION BAR
+       STICKY MOBILE BAR
        ======================================================================= -->
-  <nav class="mobile-sticky-bar" aria-label="Quick studio contact actions">
-    <a class="btn btn-accent" href="#preview-request">
-      <span>Free 48-Hr Preview</span>
-    </a>
-    <a class="btn btn-sms" href="sms:+18645550140" data-bind-href="smsHref">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-      </svg>
-      <span>Text Us</span>
-    </a>
+  <nav class="mobile-sticky-bar" aria-label="Quick preview and text actions">
+    <a class="btn btn-primary" href="#preview">Free 48-Hr Preview</a>
+    <a class="btn btn-sms-dark" href="sms:+18645550140" data-bind-href="smsHref">Text Us</a>
   </nav>
 
   <main id="main-content">
     <!-- =====================================================================
-         HERO SECTION
+         5-SECOND EDITORIAL HERO
          ===================================================================== -->
     <section class="hero" id="top" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-eyebrow" data-bind="heroEyebrow">
-            Serving Greenwood County to Greenville Metro, SC
-          </div>
+      <div class="container">
+        <div class="hero-inner">
           <h1 class="hero-title" id="hero-heading" data-bind="heroHeadline">
-            Get More Calls &amp; Booked Jobs—Live Custom Preview in 48 Hours, Zero DIY Headaches
+            Get More Calls &amp; Booked Jobs—Live Custom Preview in 48 Hours
           </h1>
-          <p class="hero-subheadline" data-bind="heroSubheadline">
-            We build plainspoken, fast-loading websites for Upstate SC contractors and Main Street businesses. See your own business name, towns, and reviews live on your phone before you spend a dollar.
+          <p class="hero-lead" data-bind="heroSubheadline">
+            We build fast, plainspoken websites for Upstate SC contractors and Main Street shops—and text you a working preview with your real name, towns, and reviews before you spend a dollar.
           </p>
 
-          <div class="hero-cta-row">
-            <a class="btn btn-accent" href="#preview-request" data-bind="heroPrimaryCta">
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#preview" data-bind="heroPrimaryCta">
               Request Free 48-Hour Preview
             </a>
             <a
-              class="btn btn-outline-light"
+              class="btn btn-secondary"
               href="./templates/trades/"
               data-bind-href="demoHref"
               data-bind="heroSecondaryCta"
@@ -91,117 +80,56 @@
             </a>
           </div>
 
-          <ul class="hero-bullets" id="hero-bullets" aria-label="Studio guarantees">
-            <!-- Populated from studio-config.js -->
-          </ul>
+          <p class="hero-trust-line" data-bind="heroTrustLine">
+            Built in Upstate SC · You keep your .com domain · Zero DIY headaches
+          </p>
         </div>
-
-        <aside class="hero-summary-card" aria-label="Studio performance highlights">
-          <h2 class="hero-summary-title" data-bind="summaryCardTitle">
-            Built to Win Local Google Maps Clicks
-          </h2>
-          <div class="hero-metrics" id="hero-metrics">
-            <!-- Populated from studio-config.js -->
-          </div>
-        </aside>
       </div>
     </section>
 
     <!-- =====================================================================
-         LIVE DEMO SHOWCASE
+         LIVE CONTRACTOR SAMPLE SHOWCASE
          ===================================================================== -->
-    <section class="section" id="demo" aria-labelledby="demo-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-eyebrow" data-bind="demosEyebrow">See What Your Customers Will Experience</p>
-          <h2 class="section-title" id="demo-heading" data-bind="demosHeadline">
-            Test-Drive a Live Upstate SC Contractor Site
+    <section class="section section-alt" id="demo" aria-labelledby="demo-heading">
+      <div class="container demo-layout">
+        <div>
+          <h2 class="section-title" id="demo-heading" data-bind="demoHeadline">
+            See a Live Upstate Contractor Sample
           </h2>
-          <p class="section-subcopy" data-bind="demosSubcopy">
-            Every preview is built on our proven 5-block local conversion layout—tested at 375px mobile width so homeowners can call, text photos, or request an estimate in seconds.
+          <p class="demo-sample-name" data-bind="demoTitle">
+            Lakelands Grading &amp; Land Clearing (Greenwood County Sample)
+          </p>
+          <p class="section-subcopy" data-bind="demoSummary">
+            Built for a homeowner standing in their yard on a phone: clear 5-second headline, thumb-reach Call and Text buttons, local towns served, neighbor reviews, and an effortless 3-field estimate form.
           </p>
         </div>
 
-        <article class="demo-showcase-card">
-          <div class="demo-visual" aria-hidden="true">
-            <div class="phone-mockup">
-              <div class="phone-topbar">
-                <span>Lakelands Grading</span>
-                <span class="phone-pill">Free Quote</span>
-              </div>
-              <div class="phone-hero">
-                <p class="phone-hero-eyebrow">Greenwood • Hodges • Ninety Six</p>
-                <p class="phone-hero-title">Land Clearing, Grading &amp; Forestry Mulching</p>
-                <div class="phone-hero-badge-row">
-                  <span class="phone-mini-chip">4.9 ★ Local</span>
-                  <span class="phone-mini-chip">Sub-1s Load</span>
-                </div>
-              </div>
-              <div class="phone-body">
-                <div class="phone-trust-row">
-                  <span>SC Licensed &amp; Insured</span>
-                  <span>Same-Day Quotes</span>
-                </div>
-                <div class="phone-trust-row">
-                  <span>4 Before / After Cards</span>
-                  <span>Service-Area Map</span>
-                </div>
-              </div>
-              <div class="phone-sticky-preview">
-                <span class="phone-sticky-btn phone-sticky-btn--call">Call Now</span>
-                <span class="phone-sticky-btn phone-sticky-btn--sms">Text for Quote</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="demo-content">
-            <span class="demo-badge" data-bind="demoBadge">
-              Live Interactive Demo — Trades &amp; Home Services
-            </span>
-            <h3 class="demo-title" data-bind="demoTitle">Lakelands Grading &amp; Land Clearing</h3>
-            <p class="demo-location" data-bind="demoLocation">Greenwood County, SC</p>
-            <p class="demo-summary" data-bind="demoSummary">
-              Realistic demo for a Greenwood County grading, land-clearing, and forestry mulching crew serving Hodges, Ninety Six, Abbeville, and Laurens.
-            </p>
-
-            <ul class="demo-highlights" id="demo-highlights">
-              <!-- Populated from studio-config.js -->
-            </ul>
-
-            <div class="demo-actions">
-              <a
-                class="btn btn-accent"
-                href="./templates/trades/"
-                data-bind-href="demoHref"
-                id="open-demo-link"
-              >
-                <span data-bind="demoCtaLabel">Open Live Contractor Demo</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                  <path d="M5 12h14"/>
-                  <polyline points="12 5 19 12 12 19"/>
-                </svg>
-              </a>
-              <a class="btn btn-outline-dark" href="#preview-request">
-                Build One for My Business
-              </a>
-            </div>
-          </div>
-        </article>
+        <div>
+          <ul class="demo-points" id="demo-points">
+            <!-- Populated from studio-config.js -->
+          </ul>
+          <a
+            class="btn btn-secondary"
+            href="./templates/trades/"
+            data-bind-href="demoHref"
+            id="open-demo-link"
+            data-bind="demoCtaLabel"
+          >
+            Open Live Contractor Demo
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         HOW IT WORKS (3-STEP STRIP)
+         HOW IT WORKS (3-STEP EXPLANATION)
          ===================================================================== -->
-    <section class="section section-alt" id="how-it-works" aria-labelledby="process-heading">
+    <section class="section" id="how-it-works" aria-labelledby="process-heading">
       <div class="container">
-        <div class="section-header">
-          <p class="section-eyebrow" data-bind="processEyebrow">Simple 3-Step Process</p>
-          <h2 class="section-title" id="process-heading" data-bind="processHeadline">
-            From First Text to Live Website Without Lifting a Finger
-          </h2>
+        <div class="section-intro">
+          <h2 class="section-title" id="process-heading" data-bind="processHeadline">How It Works</h2>
           <p class="section-subcopy" data-bind="processSubcopy">
-            No long questionnaires, no confusing logins, and no DIY drag-and-drop editors to fight after a 10-hour workday.
+            No long questionnaires, no logins to remember, and no drag-and-drop builders to fight.
           </p>
         </div>
 
@@ -212,82 +140,68 @@
     </section>
 
     <!-- =====================================================================
-         TRANSPARENT 3-TIER PRICING + FOUNDING GREENWOOD OFFER
+         STRAIGHTFORWARD 3-TIER PRICING + CALM FOUNDING NOTE
          ===================================================================== -->
-    <section class="section section-white" id="pricing" aria-labelledby="pricing-heading">
+    <section class="section section-alt" id="pricing" aria-labelledby="pricing-heading">
       <div class="container">
-        <div class="section-header">
-          <p class="section-eyebrow" data-bind="pricingEyebrow">Straightforward Local Pricing</p>
+        <div class="section-intro">
           <h2 class="section-title" id="pricing-heading" data-bind="pricingHeadline">
-            Pick the Plan That Fits Your Shop—No Surprise Agency Retainers
+            Straightforward Local Pricing
           </h2>
           <p class="section-subcopy" data-bind="pricingSubcopy">
-            You always keep full ownership of your .com domain. Start with a free 48-hour live preview before choosing a plan.
+            Start with a free 48-hour live preview before choosing a plan. You always keep full ownership of your .com domain.
           </p>
         </div>
 
-        <aside class="founding-banner" aria-label="Founding Greenwood County Case-Study Offer">
-          <div>
-            <span class="founding-badge" data-bind="foundingBadge">
-              Founding Greenwood County Case-Study Offer • 2 Spots Available
-            </span>
-            <h3 class="founding-price" data-bind="foundingPrice">$450 Setup + $99/mo</h3>
-            <p class="founding-summary" data-bind="foundingSummary">
-              Reserved for our first 2 Greenwood County businesses in exchange for a short honest testimonial and portfolio showcase rights. Full Local Presence build included.
-            </p>
-          </div>
-          <div>
-            <button
-              type="button"
-              class="btn btn-accent btn-block"
-              id="founding-cta-btn"
-              data-bind="foundingCtaLabel"
-            >
-              Claim a Founding Greenwood Spot
-            </button>
-          </div>
-        </aside>
-
         <div class="pricing-grid" id="pricing-grid">
           <!-- Populated from studio-config.js -->
+        </div>
+
+        <div class="founding-note">
+          <p style="margin: 0;">
+            <strong data-bind="foundingLead">Founding Greenwood County Case-Study Spots:</strong>
+            <span data-bind="foundingDetail">
+              2 spots open at $450 setup + $99/mo for local Greenwood businesses in exchange for an honest testimonial and portfolio showcase rights.
+            </span>
+          </p>
+          <button
+            type="button"
+            class="founding-link"
+            id="founding-cta-btn"
+            data-bind="foundingCtaLabel"
+          >
+            Ask about a Founding spot
+          </button>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         REQUEST YOUR FREE LIVE PREVIEW FORM
+         SUPER SIMPLE 3-FIELD PREVIEW REQUEST FORM
          ===================================================================== -->
-    <section class="section section-alt" id="preview-request" aria-labelledby="intake-heading">
-      <div class="container intake-grid">
-        <div>
-          <p class="section-eyebrow" data-bind="formEyebrow">Zero Risk • Zero Obligation</p>
-          <h2 class="section-title" id="intake-heading" data-bind="formTitle">
-            Request Your Free Live Preview
+    <section class="section" id="preview" aria-labelledby="preview-heading">
+      <div class="container">
+        <div class="preview-wrap">
+          <h2 class="section-title" id="preview-heading" data-bind="formHeadline">
+            Request Your Free 48-Hour Preview
           </h2>
-          <p class="section-subcopy" data-bind="formSubtitle">
-            Tell us your business name, town, and trade. We will build a real mobile preview and text you the link within 48 hours.
+          <p class="section-subcopy" data-bind="formSubcopy">
+            Leave your business name, phone number, and town. We will build a working mobile preview and text you the link within 48 hours.
+          </p>
+          <p class="preview-direct">
+            Prefer to text right now? Reach us at
+            <a href="tel:+18645550140" data-bind-href="phoneHref" data-bind="phoneDisplay">(864) 555-0140</a>.
           </p>
 
-          <div class="intake-promise-box">
-            <p><strong>1. Real Working Link:</strong> Not a generic PDF mockup—tap real buttons and test it on your phone.</p>
-            <p><strong>2. Local Corridor Focus:</strong> Built specifically for Greenwood, Hodges, Ninety Six, Abbeville, Laurens, Simpsonville, Greer &amp; Greenville.</p>
-            <p>
-              <strong>3. Prefer to Text Directly?</strong> Reach us at
-              <a href="tel:+18645550140" data-bind-href="phoneHref"><strong data-bind="phoneDisplay">(864) 555-0140</strong></a>.
-            </p>
-          </div>
-        </div>
-
-        <div class="intake-card">
           <form
-            class="intake-form"
+            class="preview-form"
             id="preview-form"
             action="https://formspree.io/f/YOUR_STUDIO_FORM_ID"
             method="POST"
             novalidate
           >
             <input type="hidden" name="_subject" id="studio-form-subject" value="Free 48-Hour Preview Request">
-            <input type="hidden" name="selected_plan" id="lead-plan" value="Not chosen yet (Free 48-Hour Preview)">
+            <input type="hidden" name="selected_plan" id="lead-plan" value="Free 48-Hour Preview">
             <input
               type="text"
               name="_gotcha"
@@ -297,66 +211,49 @@
               aria-hidden="true"
             >
 
-            <div class="form-row-2">
-              <div class="form-field">
-                <label for="biz-name">Business Name *</label>
-                <input
-                  id="biz-name"
-                  name="business_name"
-                  type="text"
-                  autocomplete="organization"
-                  placeholder="e.g., Palmetto Grading & Tree"
-                  required
-                >
-              </div>
-              <div class="form-field">
-                <label for="biz-town">Primary Town *</label>
-                <input
-                  id="biz-town"
-                  name="town"
-                  type="text"
-                  autocomplete="address-level2"
-                  placeholder="e.g., Greenwood, SC or Simpsonville, SC"
-                  required
-                >
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="form-field">
-                <label for="biz-phone">Phone / SMS Number *</label>
-                <input
-                  id="biz-phone"
-                  name="phone"
-                  type="tel"
-                  inputmode="tel"
-                  autocomplete="tel"
-                  placeholder="(864) 555-0192"
-                  required
-                >
-              </div>
-              <div class="form-field">
-                <label for="biz-industry">Trade / Industry *</label>
-                <select id="biz-industry" name="industry" required>
-                  <option value="">Select your trade or industry…</option>
-                </select>
-              </div>
+            <div class="form-field">
+              <label for="biz-name">Business Name</label>
+              <input
+                id="biz-name"
+                name="business_name"
+                type="text"
+                autocomplete="organization"
+                placeholder="Palmetto Grading &amp; Tree…"
+                required
+              >
             </div>
 
             <div class="form-field">
-              <label for="biz-notes">Current Website, Google Maps Name, or Notes (Optional)</label>
-              <textarea
-                id="biz-notes"
-                name="notes"
-                placeholder="Share your top 3 services, current web link (if any), or plan you're interested in…"
-              ></textarea>
+              <label for="biz-phone">Phone / SMS Number</label>
+              <input
+                id="biz-phone"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                autocomplete="tel"
+                placeholder="(864) 555-0192…"
+                required
+              >
             </div>
 
-            <button class="btn btn-accent btn-block" type="submit" id="preview-submit">
-              <span data-bind="formSubmitLabel">Request My Free 48-Hour Preview</span>
+            <div class="form-field">
+              <label for="biz-context">Town &amp; Trade</label>
+              <input
+                id="biz-context"
+                name="town_and_trade"
+                type="text"
+                autocomplete="off"
+                placeholder="Greenwood — Land Clearing &amp; Grading…"
+                required
+              >
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" id="preview-submit">
+              <span data-bind="formSubmitLabel">Send My Free Preview Request</span>
             </button>
+
             <p class="form-privacy" data-bind="formPrivacyNote">
-              No spam, no credit card, and no obligation. Goes straight to Levi in Upstate SC.
+              No credit card, no spam, and zero obligation.
             </p>
           </form>
 
@@ -367,85 +264,85 @@
   </main>
 
   <!-- =======================================================================
-       FOOTER
+       QUIET FOOTER
        ======================================================================= -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <h2 class="footer-heading" data-bind="studioName">Upstate Web Studio</h2>
-          <p data-bind="tagline">Fast Local Websites That Ring Your Phone — Built in 48 Hours</p>
-          <p><strong data-bind="corridor">Greenwood County to Greenville Metro, SC</strong></p>
+          <p class="footer-title" data-bind="studioName">Upstate Web Studio</p>
+          <p class="footer-copy" data-bind="tagline">
+            Plainspoken, fast-loading local websites built from Greenwood to Greenville, SC.
+          </p>
+          <p class="footer-copy" data-bind="hours">Mon–Sat, 8:00 AM – 6:00 PM</p>
         </div>
 
         <div>
-          <h3 class="footer-heading">Direct Contact</h3>
-          <ul class="footer-list">
+          <p class="footer-title">Contact</p>
+          <ul class="footer-links">
             <li>
               <a href="tel:+18645550140" data-bind-href="phoneHref">
                 Phone: <span data-bind="phoneDisplay">(864) 555-0140</span>
               </a>
             </li>
             <li>
-              <a href="sms:+18645550140" data-bind-href="smsHref">Text Us for a 48-Hr Preview</a>
+              <a href="sms:+18645550140" data-bind-href="smsHref">Text for a 48-Hour Preview</a>
             </li>
             <li>
               <a href="mailto:hello@upstatewebstudio.example" data-bind-href="emailHref">
                 <span data-bind="email">hello@upstatewebstudio.example</span>
               </a>
             </li>
-            <li data-bind="hours">Mon–Sat: 8:00 AM – 6:00 PM</li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">Explore</h3>
-          <ul class="footer-list">
+          <p class="footer-title">Explore</p>
+          <ul class="footer-links">
             <li><a href="./templates/trades/" data-bind-href="demoHref">Live Contractor Demo</a></li>
-            <li><a href="#how-it-works">How the 48-Hour Preview Works</a></li>
-            <li><a href="#pricing">Transparent Pricing &amp; Founding Offer</a></li>
-            <li><a href="#preview-request">Request a Free Preview</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#preview">Request Free Preview</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span id="studio-copyright">&copy; 2026 Upstate Web Studio. All rights reserved.</span>
-        <span data-bind="baseLocation">Greenwood &amp; Greenville Corridor, SC</span>
+        <span id="studio-copyright">&copy; 2026 Upstate Web Studio</span>
+        <span data-bind="corridor">Greenwood County to Greenville Metro, SC</span>
       </div>
     </div>
   </footer>
 
   <!-- =======================================================================
-       ZERO-DEPENDENCY HYDRATION, FORM HANDLER & JSON-LD
+       ZERO-DEPENDENCY CONFIG HYDRATION & JSON-LD
        ======================================================================= -->
   <script>
     (function () {
       const cfg = window.STUDIO_CONFIG;
       if (!cfg) return;
 
-      /* 1. Brand CSS Custom Properties */
+      /* 1. Brand Palette Tokens */
       const root = document.documentElement;
       if (cfg.brandColors) {
-        const map = {
-          primary: "--color-primary",
-          primaryDark: "--color-primary-dark",
-          accent: "--color-accent",
-          accentHover: "--color-accent-hover",
-          goldHighlight: "--color-gold",
+        const tokenMap = {
           surface: "--color-surface",
           surfaceAlt: "--color-surface-alt",
           ink: "--color-ink",
-          inkMuted: "--color-ink-muted"
+          inkMuted: "--color-ink-muted",
+          structuralDark: "--color-structural-dark",
+          accent: "--color-accent",
+          accentHover: "--color-accent-hover",
+          border: "--color-border"
         };
-        Object.keys(map).forEach((key) => {
+        Object.keys(tokenMap).forEach((key) => {
           if (cfg.brandColors[key]) {
-            root.style.setProperty(map[key], cfg.brandColors[key]);
+            root.style.setProperty(tokenMap[key], cfg.brandColors[key]);
           }
         });
         const themeMeta = document.querySelector('meta[name="theme-color"]');
-        if (themeMeta && cfg.brandColors.primaryDark) {
-          themeMeta.setAttribute("content", cfg.brandColors.primaryDark);
+        if (themeMeta && cfg.brandColors.surface) {
+          themeMeta.setAttribute("content", cfg.brandColors.surface);
         }
       }
 
@@ -456,53 +353,37 @@
         metaDesc.setAttribute("content", cfg.description);
       }
 
-      /* 3. Derived Values & Bindings */
+      /* 3. Derived Links & Text Bindings */
       const phoneHref = `tel:${cfg.phoneE164}`;
       const smsHref = `sms:${cfg.phoneE164}?&body=${encodeURIComponent(cfg.smsPrefill || "")}`;
       const emailHref = `mailto:${cfg.email}`;
       const demoHref = cfg.featuredDemo ? cfg.featuredDemo.url : "./templates/trades/";
-      const initials = (cfg.shortName || cfg.studioName)
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((w) => w.charAt(0).toUpperCase())
-        .join("");
 
       const textBindings = {
-        brandInitials: initials,
         studioName: cfg.studioName,
         tagline: cfg.tagline,
         corridor: cfg.corridor,
         phoneDisplay: cfg.phoneDisplay,
         email: cfg.email,
         hours: cfg.hours,
-        baseLocation: cfg.baseLocation,
-        heroEyebrow: cfg.hero.eyebrow,
         heroHeadline: cfg.hero.headline,
         heroSubheadline: cfg.hero.subheadline,
         heroPrimaryCta: cfg.hero.primaryCtaLabel,
         heroSecondaryCta: cfg.hero.secondaryCtaLabel,
-        summaryCardTitle: cfg.hero.summaryCardTitle,
-        demosEyebrow: cfg.demosSection.eyebrow,
-        demosHeadline: cfg.demosSection.headline,
-        demosSubcopy: cfg.demosSection.subcopy,
-        demoBadge: cfg.featuredDemo.badge,
+        heroTrustLine: cfg.hero.trustLine,
+        demoHeadline: cfg.featuredDemo.headline,
         demoTitle: cfg.featuredDemo.title,
-        demoLocation: cfg.featuredDemo.location,
         demoSummary: cfg.featuredDemo.summary,
         demoCtaLabel: cfg.featuredDemo.ctaLabel,
-        processEyebrow: cfg.processSection.eyebrow,
         processHeadline: cfg.processSection.headline,
         processSubcopy: cfg.processSection.subcopy,
-        pricingEyebrow: cfg.pricingSection.eyebrow,
         pricingHeadline: cfg.pricingSection.headline,
         pricingSubcopy: cfg.pricingSection.subcopy,
-        foundingBadge: cfg.foundingOffer.badge,
-        foundingPrice: cfg.foundingOffer.price,
-        foundingSummary: cfg.foundingOffer.summary,
+        foundingLead: cfg.foundingOffer.lead,
+        foundingDetail: ` ${cfg.foundingOffer.detail}`,
         foundingCtaLabel: cfg.foundingOffer.ctaLabel,
-        formEyebrow: cfg.form.eyebrow,
-        formTitle: cfg.form.title,
-        formSubtitle: cfg.form.subtitle,
+        formHeadline: cfg.form.headline,
+        formSubcopy: cfg.form.subcopy,
         formSubmitLabel: cfg.form.submitLabel,
         formPrivacyNote: cfg.form.privacyNote
       };
@@ -524,87 +405,44 @@
 
       const copyrightEl = document.getElementById("studio-copyright");
       if (copyrightEl) {
-        copyrightEl.textContent = `© ${new Date().getFullYear()} ${cfg.studioName}. All rights reserved.`;
+        copyrightEl.textContent = `© ${new Date().getFullYear()} ${cfg.studioName}`;
       }
 
-      /* 4. Hero Bullets & Summary Metrics */
-      const bulletsEl = document.getElementById("hero-bullets");
-      if (bulletsEl && Array.isArray(cfg.hero.bullets)) {
-        bulletsEl.innerHTML = "";
-        cfg.hero.bullets.forEach((item) => {
+      /* 4. Live Contractor Demo Highlights */
+      const demoPoints = document.getElementById("demo-points");
+      if (demoPoints && cfg.featuredDemo && Array.isArray(cfg.featuredDemo.points)) {
+        demoPoints.innerHTML = "";
+        cfg.featuredDemo.points.forEach((pt) => {
           const li = document.createElement("li");
-          li.innerHTML = `
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span></span>
-          `;
-          li.querySelector("span").textContent = item;
-          bulletsEl.appendChild(li);
+          li.textContent = pt;
+          demoPoints.appendChild(li);
         });
       }
 
-      const metricsEl = document.getElementById("hero-metrics");
-      if (metricsEl && Array.isArray(cfg.hero.summaryMetrics)) {
-        metricsEl.innerHTML = "";
-        cfg.hero.summaryMetrics.forEach((m) => {
-          const div = document.createElement("div");
-          div.className = "hero-metric";
-          div.innerHTML = `
-            <span class="hero-metric-value"></span>
-            <span class="hero-metric-label"></span>
-          `;
-          div.querySelector(".hero-metric-value").textContent = m.value;
-          div.querySelector(".hero-metric-label").textContent = m.label;
-          metricsEl.appendChild(div);
-        });
-      }
-
-      /* 5. Featured Demo Highlights */
-      const demoHighlightsEl = document.getElementById("demo-highlights");
-      if (demoHighlightsEl && cfg.featuredDemo && Array.isArray(cfg.featuredDemo.highlights)) {
-        demoHighlightsEl.innerHTML = "";
-        cfg.featuredDemo.highlights.forEach((item) => {
-          const li = document.createElement("li");
-          li.innerHTML = `
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span></span>
-          `;
-          li.querySelector("span").textContent = item;
-          demoHighlightsEl.appendChild(li);
-        });
-      }
-
-      /* 6. How It Works 3-Step Strip */
+      /* 5. How It Works 3-Step Strip */
       const stepsGrid = document.getElementById("steps-grid");
       if (stepsGrid && Array.isArray(cfg.howItWorks)) {
         stepsGrid.innerHTML = "";
         cfg.howItWorks.forEach((st) => {
-          const card = document.createElement("article");
-          card.className = "step-card";
-          card.innerHTML = `
-            <span class="step-number"></span>
-            <h3 class="step-title"></h3>
-            <p class="step-desc"></p>
-          `;
-          card.querySelector(".step-number").textContent = st.step;
-          card.querySelector(".step-title").textContent = st.title;
-          card.querySelector(".step-desc").textContent = st.description;
-          stepsGrid.appendChild(card);
+          const item = document.createElement("article");
+          item.className = "step-item";
+          const h3 = document.createElement("h3");
+          h3.className = "step-title";
+          h3.textContent = `${st.step} ${st.title}`;
+          const p = document.createElement("p");
+          p.className = "step-desc";
+          p.textContent = st.description;
+          item.appendChild(h3);
+          item.appendChild(p);
+          stepsGrid.appendChild(item);
         });
       }
 
-      /* 7. Pricing Grid & Plan Pre-Selection Helper */
-      function selectPlanAndScroll(planLabel) {
+      /* 6. Pricing Grid & Plan Selection */
+      function selectPlanAndScroll(planNote) {
         const planInput = document.getElementById("lead-plan");
-        const notesInput = document.getElementById("biz-notes");
-        if (planInput) planInput.value = planLabel;
-        if (notesInput && !notesInput.value.trim()) {
-          notesInput.value = `Interested in: ${planLabel}`;
-        }
-        const section = document.getElementById("preview-request");
+        if (planInput) planInput.value = planNote;
+        const section = document.getElementById("preview");
         if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
         const bizInput = document.getElementById("biz-name");
         if (bizInput) setTimeout(() => bizInput.focus({ preventScroll: true }), 350);
@@ -613,7 +451,7 @@
       const foundingBtn = document.getElementById("founding-cta-btn");
       if (foundingBtn && cfg.foundingOffer) {
         foundingBtn.addEventListener("click", () => {
-          selectPlanAndScroll(cfg.foundingOffer.planValue);
+          selectPlanAndScroll(cfg.foundingOffer.planNote);
         });
       }
 
@@ -622,73 +460,65 @@
         pricingGrid.innerHTML = "";
         cfg.pricingTiers.forEach((tier) => {
           const card = document.createElement("article");
-          card.className = `pricing-card${tier.recommended ? " pricing-card--recommended" : ""}`;
+          card.className = `pricing-card${tier.recommended ? " pricing-card--featured" : ""}`;
 
-          let badgeHtml = "";
-          if (tier.badge) {
-            badgeHtml = `<span class="pricing-badge"></span>`;
+          const head = document.createElement("div");
+          head.className = "pricing-head";
+          const nameEl = document.createElement("h3");
+          nameEl.className = "pricing-name";
+          nameEl.textContent = tier.name;
+          head.appendChild(nameEl);
+
+          if (tier.label) {
+            const flag = document.createElement("span");
+            flag.className = "pricing-flag";
+            flag.textContent = tier.label;
+            head.appendChild(flag);
           }
 
-          card.innerHTML = `
-            ${badgeHtml}
-            <h3 class="pricing-name"></h3>
-            <div class="pricing-price-block">
-              <p class="pricing-main-price">
-                <span class="tier-setup"></span>
-                <span class="pricing-monthly"></span>
-              </p>
-              ${tier.altOption ? '<p class="pricing-alt"></p>' : ""}
-            </div>
-            <p class="pricing-summary"></p>
-            <ul class="pricing-features"></ul>
-            <div class="pricing-cta">
-              <button type="button" class="btn ${tier.recommended ? "btn-accent" : "btn-outline-dark"} btn-block"></button>
-            </div>
-          `;
+          const priceEl = document.createElement("p");
+          priceEl.className = "pricing-price";
+          priceEl.textContent = tier.priceLine;
 
-          if (tier.badge) {
-            card.querySelector(".pricing-badge").textContent = tier.badge;
-          }
-          card.querySelector(".pricing-name").textContent = tier.name;
-          card.querySelector(".tier-setup").textContent = tier.setupPrice;
-          card.querySelector(".pricing-monthly").textContent = ` ${tier.monthlyPrice}`;
+          card.appendChild(head);
+          card.appendChild(priceEl);
+
           if (tier.altOption) {
-            card.querySelector(".pricing-alt").textContent = tier.altOption;
+            const altEl = document.createElement("p");
+            altEl.className = "pricing-alt";
+            altEl.textContent = tier.altOption;
+            card.appendChild(altEl);
           }
-          card.querySelector(".pricing-summary").textContent = tier.summary;
 
-          const featList = card.querySelector(".pricing-features");
+          const sumEl = document.createElement("p");
+          sumEl.className = "pricing-summary";
+          sumEl.textContent = tier.summary;
+          card.appendChild(sumEl);
+
+          const featList = document.createElement("ul");
+          featList.className = "pricing-features";
           (tier.features || []).forEach((feat) => {
             const li = document.createElement("li");
-            li.innerHTML = `
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                <polyline points="20 6 9 17 4 12"/>
-              </svg>
-              <span></span>
-            `;
-            li.querySelector("span").textContent = feat;
+            li.textContent = feat;
             featList.appendChild(li);
           });
+          card.appendChild(featList);
 
-          const btn = card.querySelector("button");
+          const ctaWrap = document.createElement("div");
+          ctaWrap.className = "pricing-cta";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `btn ${tier.recommended ? "btn-primary" : "btn-secondary"} btn-block`;
           btn.textContent = tier.ctaLabel;
-          btn.addEventListener("click", () => selectPlanAndScroll(tier.planValue));
+          btn.addEventListener("click", () => selectPlanAndScroll(tier.planNote));
+          ctaWrap.appendChild(btn);
+          card.appendChild(ctaWrap);
 
           pricingGrid.appendChild(card);
         });
       }
 
-      /* 8. Populate Industry Dropdown & Configure Form */
-      const industrySelect = document.getElementById("biz-industry");
-      if (industrySelect && cfg.form && Array.isArray(cfg.form.industries)) {
-        cfg.form.industries.forEach((ind) => {
-          const opt = document.createElement("option");
-          opt.value = ind;
-          opt.textContent = ind;
-          industrySelect.appendChild(opt);
-        });
-      }
-
+      /* 7. 3-Field Preview Request Form Handler */
       const form = document.getElementById("preview-form");
       const statusBox = document.getElementById("studio-form-status");
       const subjectInput = document.getElementById("studio-form-subject");
@@ -709,17 +539,23 @@
           statusBox.className = "form-status";
           statusBox.textContent = "";
 
-          const businessName = form.elements.business_name.value.trim();
-          const town = form.elements.town.value.trim();
-          const phone = form.elements.phone.value.trim();
-          const industry = form.elements.industry.value.trim();
-          const notes = form.elements.notes.value.trim();
-          const selectedPlan = form.elements.selected_plan.value.trim();
+          const bizInput = form.elements.business_name;
+          const phoneInput = form.elements.phone;
+          const contextInput = form.elements.town_and_trade;
+          const planInput = form.elements.selected_plan;
 
-          if (!businessName || !town || !phone || !industry) {
+          const businessName = bizInput.value.trim();
+          const phone = phoneInput.value.trim();
+          const townAndTrade = contextInput.value.trim();
+          const selectedPlan = planInput ? planInput.value.trim() : "";
+
+          if (!businessName || !phone || !townAndTrade) {
             statusBox.className = "form-status is-visible is-error";
             statusBox.textContent =
-              "Please fill in your business name, primary town, phone/SMS number, and trade so we can build your 48-hour preview.";
+              "Please enter your business name, phone number, and town/trade so we can build your 48-hour preview.";
+            if (!businessName) bizInput.focus();
+            else if (!phone) phoneInput.focus();
+            else contextInput.focus();
             return;
           }
 
@@ -729,8 +565,8 @@
           if (isPlaceholder) {
             statusBox.className = "form-status is-visible is-success";
             statusBox.innerHTML =
-              `<strong>Preview Request Ready (Demo Mode):</strong> Thanks! We queued a 48-hour live preview for <strong>${escapeHtml(businessName)}</strong> (${escapeHtml(town)} — ${escapeHtml(industry)}). ` +
-              `Want to send photos now? Text <a href="${smsHref}">${escapeHtml(cfg.phoneDisplay)}</a> or <a href="${phoneHref}">call directly</a>.`;
+              `<strong>Preview Request Queued (Demo Mode):</strong> Thanks! Your 48-hour preview request for <strong>${escapeHtml(businessName)}</strong> (${escapeHtml(townAndTrade)}) is ready. ` +
+              `Want to text job photos now? Message <a href="${smsHref}">${escapeHtml(cfg.phoneDisplay)}</a> or <a href="${phoneHref}">call directly</a>.`;
             form.reset();
             if (submitBtn) submitBtn.disabled = false;
             return;
@@ -746,18 +582,16 @@
               body: JSON.stringify({
                 _subject: subjectInput ? subjectInput.value : "Free 48-Hour Preview Request",
                 business_name: businessName,
-                town,
                 phone,
-                industry,
-                selected_plan: selectedPlan,
-                notes
+                town_and_trade: townAndTrade,
+                selected_plan: selectedPlan
               })
             });
 
             if (response.ok) {
               statusBox.className = "form-status is-visible is-success";
               statusBox.innerHTML =
-                `<strong>Preview Request Received!</strong> We are building the 48-hour live preview for <strong>${escapeHtml(businessName)}</strong> and will text the link to ${escapeHtml(phone)}.`;
+                `<strong>Preview Request Received:</strong> We are building the 48-hour preview for <strong>${escapeHtml(businessName)}</strong> and will text the link to ${escapeHtml(phone)}.`;
               form.reset();
             } else {
               throw new Error("Non-200 form response");
@@ -781,7 +615,7 @@
           .replace(/'/g, "&#39;");
       }
 
-      /* 9. Dynamic ProfessionalService / LocalBusiness JSON-LD */
+      /* 8. Dynamic ProfessionalService JSON-LD */
       const schemaEl = document.getElementById("studio-schema");
       if (schemaEl) {
         const schema = {
