@@ -1,0 +1,13 @@
+# macOS & OS files
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+.env.*
+
+# Dependencies & build caches
+node_modules/
+
+# Private client notes, contracts & billing records
+private/
