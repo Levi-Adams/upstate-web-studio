@@ -1,7 +1,7 @@
 # Greenwood Site Co. — Project Status & Handoff (`STATUS.md`)
 
 Last Updated: 2026-12-27
-Stage: Phase 1 — Official Brand Rollout (`Greenwood Site Co.` · *Emerald & Ivory*) Verified
+Stage: Phase 1 — Production Storefront Live (`Greenwood Site Co.` · `(864) 485-9479` · Formspree Wired)
 
 ## 1. Current File Tree
 ```text
@@ -48,6 +48,7 @@ upstate-web-studio/
 ```
 
 ## 2. What Was Just Built / Changed
+- **Production Phone & Live Formspree Lead Capture (`studio-config.js`, `index.html`, `.agents/skills/spec-site/SKILL.md`):** Replaced all remaining root storefront contact and form placeholders with live production endpoints (`phoneDisplay: "(864) 485-9479"`, `phoneE164: "+18644859479"`, `form.endpoint: "https://formspree.io/f/xoewygwl"`), switched `#preview-form` to live JSON `POST` (`Accept: application/json`) with accessible `tel:+18644859479` / `hello@greenwoodsiteco.com` error recovery (keeping `templates/trades/` isolated in safe demo mode), and updated `/spec-site` SMS & walk-in outreach scripts with `Levi · Greenwood Site Co.` and `(864) 485-9479`.
 - **Official Studio Brand Rollout (`Greenwood Site Co.` · *Emerald & Ivory*):** Replaced placeholder studio branding across `studio-config.js`, `index.html`, `studio-styles.css`, `studio-motion.js`, `favicon.svg`, `templates/trades/*`, `.agents/skills/spec-site/SKILL.md`, and `GEMINI.md`, and deleted the temporary `brand-lab.html` evaluation utility:
   - **Identity, Domain & Founder Handles (`studio-config.js`, `index.html`):** Configured `studioName: "Greenwood Site Co."`, `siteUrl: "https://greenwoodsiteco.com/"`, `email: "hello@greenwoodsiteco.com"`, `founderName: "Levi Adams"`, and `founderEmail: "levi@greenwoodsiteco.com"`, wired into the header, footer contact block, and `ProfessionalService` JSON-LD schema.
   - **Architectural `G`-Arch Vector Mark (`favicon.svg`, `index.html`, `studio-styles.css`):** Added standalone squircle `favicon.svg` (`#0D2018` + `#F7F6F1` `G`-arch) plus inline `24×24` header and `22×22` footer `currentColor` `<svg viewBox="0 0 32 32">` lockups with zero layout shift.
@@ -55,13 +56,13 @@ upstate-web-studio/
 - **Trades Template & `/spec-site` Preview Factory Alignment (`templates/trades/site-config.js`, `.agents/skills/spec-site/SKILL.md`):** Updated preview URLs and SMS outreach scripts to `https://greenwoodsiteco.com/previews/<business-slug>/` (`Levi with Greenwood Site Co.`) while preserving *Lakelands Grading & Land Clearing*'s distinct Piedmont Limestone + Red-Clay contractor palette.
 
 ## 3. Known Visual or Code Gaps
-- **Live Business Phone & Formspree Webhook (`studio-config.js`):** Storefront email handles (`hello@greenwoodsiteco.com` and `levi@greenwoodsiteco.com`) and domain (`https://greenwoodsiteco.com/`) are live-ready, while `phoneDisplay` (`(864) 555-0140`) and `form.endpoint` (`https://formspree.io/f/YOUR_STUDIO_FORM_ID`) remain in safe demo mode until swapped with your live 864 business number and Formspree/Resend endpoint.
-- **Trades Template Demo Placeholders (`templates/trades/site-config.js`):** The 3 Recent Work items leave `image: ""` (rendering calm editorial photo placeholders with `scale(1.05) -> scale(1)` framing until `.webp` job photos are added under `./assets/`), and `phoneE164` / `form.endpoint` use demo placeholders until cloned for a real prospect or client.
+- **Root Storefront Production Status (`studio-config.js`, `index.html`):** Zero contact or form placeholders remain on the root **Greenwood Site Co.** storefront—brand identity, SVG mark, `(864) 485-9479` (`+18644859479`) Call/SMS links, `hello@greenwoodsiteco.com` / `levi@greenwoodsiteco.com` emails, and `https://formspree.io/f/xoewygwl` live JSON `POST` submission are fully wired.
+- **Trades Template Demo Placeholders (`templates/trades/site-config.js`):** Intentionally kept in safe preview demo mode (`phoneDisplay: "(864) 555-0192"`, `form.endpoint: "https://formspree.io/f/YOUR_FORM_ID"`, and 3 Recent Work editorial photo placeholders) so contractor prospects can test-submit sample forms freely until cloned into `previews/<slug>/` or `clients/<slug>/`.
 - **Remaining Niche Templates:** `templates/retail-dining/` and `templates/professional/` are scaffolded (`.gitkeep`) and ready to be built using the 4-step 5-Second Local Clarity + fluid motion pipeline.
 
 ## 4. Top 3 Next Priorities (Antigravity Queue)
-1. **Connect `greenwoodsiteco.com` to Cloudflare Pages or GitHub Pages & Swap Live Phone/Formspree ID:** Publish the repository on `https://greenwoodsiteco.com/`, connect `levi@greenwoodsiteco.com` and `hello@greenwoodsiteco.com` email routing, and plug your live 864 phone number + Formspree endpoint into `studio-config.js`.
-2. **Generate First 2–3 Greenwood County Spec Previews via `/spec-site`:** Pick local Greenwood, Hodges, or Ninety Six contractors with 15+ Google reviews and a missing/broken mobile site, run `/spec-site` to clone `templates/trades/`, and pitch the 2 Founding Case-Study spots (`$450 + $99/mo`).
+1. **Publish Repository & Connect `greenwoodsiteco.com` DNS + Email Routing:** Push to GitHub and connect Cloudflare Pages or GitHub Pages to `https://greenwoodsiteco.com/` alongside `levi@greenwoodsiteco.com` and `hello@greenwoodsiteco.com` email routing.
+2. **Generate First 2–3 Greenwood County Spec Previews via `/spec-site`:** Pick local Greenwood, Hodges, or Ninety Six contractors with 15+ Google reviews and a missing/broken mobile site, run `/spec-site` to clone `templates/trades/`, and text/walk in using the `(864) 485-9479` outreach scripts to pitch the 2 Founding Case-Study spots (`$450 + $99/mo`).
 3. **Build `templates/retail-dining/` & `templates/professional/`:** Apply the 4-step pipeline (`frontend-design` -> `impeccable` -> `web-design-guidelines` -> `apple-design` + `gsap-scrolltrigger`) to create zero-build starter templates for Uptown Greenwood Main Street retail/dining and local professional services.
 
 ## 5. Phase 1 Greenwood-to-Greenville Roadmap (30-Day Checklist)
@@ -73,8 +74,9 @@ upstate-web-studio/
 - [x] Install `frontend-design`, `impeccable`, `web-design-guidelines`, `apple-design`, and `gsap-scrolltrigger` skills
 - [x] Complete, distill, animate, and mobile-test `templates/trades/` at 375px viewport width
 - [x] Build, distill, and animate root agency storefront (`index.html`, `studio-styles.css`, `studio-config.js`, `studio-motion.js`) and `/spec-site` preview-factory skill
+- [x] Roll out official **Greenwood Site Co.** (*Emerald & Ivory*) brand identity, `(864) 485-9479` direct line, and live Formspree endpoint (`https://formspree.io/f/xoewygwl`)
 - [ ] Complete `templates/retail-dining/` and `templates/professional/`
-- [ ] Connect GitHub repository to Cloudflare Pages or GitHub Pages for instant preview URLs
+- [ ] Connect GitHub repository to Cloudflare Pages or GitHub Pages on `greenwoodsiteco.com` for instant preview URLs
 
 ### Days 8–14: Greenwood & Lakelands Beachhead (Proof & First Cash)
 - [ ] Audit 25 local businesses on Google Maps across Greenwood, Hodges, Ninety Six, Ware Shoals, and Abbeville (15+ reviews, missing or broken mobile site)

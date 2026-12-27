@@ -93,10 +93,10 @@ Default `<Offer>` to `Founding ($450 + $99/mo)` for Greenwood County prospects (
 Finish your response with two short, plainspoken, zero-pressure outreach scripts tailored to the owner:
 
 1. **SMS / Text Script (under 45 words)**:
-   > Hi [Owner/Team] — I'm Levi with Greenwood Site Co., local here in [Greenwood / the Upstate]. Saw [Business Name]'s great Google reviews and put together a clean mobile site preview for you with click-to-call and a quick estimate form: https://greenwoodsiteco.com/previews/<business-slug>/ — No strings attached, just wanted to share it.
+   > Hi [Owner/Team] — I'm Levi with Greenwood Site Co. here in [Greenwood / the Upstate]. Saw [Business Name]'s great Google reviews and built a clean mobile site preview for you: https://greenwoodsiteco.com/previews/<business-slug>/ — Zero obligation, call or text me at (864) 485-9479 anytime. — Levi · Greenwood Site Co.
 
 2. **20-Second Walk-In / Call Script**:
-   - Introduce yourself as local (Greenwood / Upstate SC).
+   - Introduce yourself as local (`Levi · Greenwood Site Co.`, `(864) 485-9479`, Greenwood / Upstate SC).
    - Compliment their real Google reputation.
-   - Pull up the live preview link on your phone so they see their name, towns, and thumb-reach Call/Text bar in 5 seconds.
-   - Ask one simple question: *"If I dropped in three of your real job photos and pointed this at your phone, would that help you pick up a couple extra calls a month?"*
+   - Pull up the live preview link (`https://greenwoodsiteco.com/previews/<business-slug>/`) on your phone so they see their name, towns, and thumb-reach Call/Text bar in 5 seconds.
+   - Leave your direct contact line (`Levi · Greenwood Site Co. · (864) 485-9479 · levi@greenwoodsiteco.com`) and ask one simple question: *"If I dropped in three of your real job photos and pointed this at your phone, would that help you pick up a couple extra calls a month?"*

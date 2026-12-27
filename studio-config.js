@@ -26,9 +26,9 @@ window.STUDIO_CONFIG = {
   logoSvg:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 27V15a10 10 0 0 1 18.66-5l-3.64 2.1A5.8 5.8 0 0 0 10.2 15v7.8h11.6v-3.6H16v-3.7h10V27H6Z" fill="currentColor"/></svg>',
 
-  // Replace phoneDisplay & phoneE164 with live business phone before outreach
-  phoneDisplay: "(864) 555-0140",
-  phoneE164: "+18645550140",
+  // Official Greenwood Site Co. direct phone & SMS line
+  phoneDisplay: "(864) 485-9479",
+  phoneE164: "+18644859479",
   smsPrefill:
     "Hi Levi, I'd like a free 48-hour live website preview for my Upstate SC business.",
   hours: "Mon–Sat, 8:00 AM – 6:00 PM",
@@ -189,8 +189,8 @@ window.STUDIO_CONFIG = {
     headline: "Request Your Free 48-Hour Preview",
     subcopy:
       "Leave your business name, phone number, and town. We will build a working mobile preview and text you the link within 48 hours.",
-    // Swap with your real Formspree or Resend webhook URL when going live
-    endpoint: "https://formspree.io/f/YOUR_STUDIO_FORM_ID",
+    // Live Greenwood Site Co. Formspree production endpoint
+    endpoint: "https://formspree.io/f/xoewygwl",
     method: "POST",
     subjectPrefix: "Free 48-Hour Preview Request",
     submitLabel: "Send My Free Preview Request",

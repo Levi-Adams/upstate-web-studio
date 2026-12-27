@@ -17,7 +17,30 @@
     rel="stylesheet"
   >
   <link rel="stylesheet" href="./studio-styles.css">
-  <script type="application/ld+json" id="studio-schema">{}</script>
+  <script type="application/ld+json" id="studio-schema">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Greenwood Site Co.",
+    "description": "Mobile-first websites and free 48-hour live previews for local contractors, trades, and Main Street businesses from Greenwood County to Greenville Metro, SC.",
+    "url": "https://greenwoodsiteco.com/",
+    "logo": "https://greenwoodsiteco.com/favicon.svg",
+    "telephone": "+18644859479",
+    "email": "hello@greenwoodsiteco.com",
+    "founder": {
+      "@type": "Person",
+      "name": "Levi Adams",
+      "email": "levi@greenwoodsiteco.com"
+    },
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Greenwood County, SC" },
+      { "@type": "City", "name": "Greenwood, SC" },
+      { "@type": "City", "name": "Greenville, SC" },
+      { "@type": "City", "name": "Simpsonville, SC" },
+      { "@type": "City", "name": "Greer, SC" }
+    ]
+  }
+  </script>
   <script src="./studio-config.js"></script>
 </head>
 <body>
@@ -55,7 +78,7 @@
        ======================================================================= -->
   <nav class="mobile-sticky-bar" aria-label="Quick preview and text actions">
     <a class="btn btn-primary" href="#preview">Free 48-Hr Preview</a>
-    <a class="btn btn-sms-dark" href="sms:+18645550140" data-bind-href="smsHref">Text Us</a>
+    <a class="btn btn-sms-dark" href="sms:+18644859479" data-bind-href="smsHref">Text Us</a>
   </nav>
 
   <main id="main-content">
@@ -205,13 +228,13 @@
           </p>
           <p class="preview-direct">
             Prefer to text right now? Reach us at
-            <a href="tel:+18645550140" data-bind-href="phoneHref" data-bind="phoneDisplay">(864) 555-0140</a>.
+            <a href="tel:+18644859479" data-bind-href="phoneHref" data-bind="phoneDisplay">(864) 485-9479</a>.
           </p>
 
           <form
             class="preview-form"
             id="preview-form"
-            action="https://formspree.io/f/YOUR_STUDIO_FORM_ID"
+            action="https://formspree.io/f/xoewygwl"
             method="POST"
             novalidate
           >
@@ -301,12 +324,12 @@
           <p class="footer-title">Contact</p>
           <ul class="footer-links">
             <li>
-              <a href="tel:+18645550140" data-bind-href="phoneHref">
-                Phone: <span data-bind="phoneDisplay">(864) 555-0140</span>
+              <a href="tel:+18644859479" data-bind-href="phoneHref">
+                Phone: <span data-bind="phoneDisplay">(864) 485-9479</span>
               </a>
             </li>
             <li>
-              <a href="sms:+18645550140" data-bind-href="smsHref">Text for a 48-Hour Preview</a>
+              <a href="sms:+18644859479" data-bind-href="smsHref">Text for a 48-Hour Preview</a>
             </li>
             <li>
               <a href="mailto:hello@greenwoodsiteco.com" data-bind-href="emailHref">
@@ -315,7 +338,8 @@
             </li>
             <li id="founder-email-item">
               <a href="mailto:levi@greenwoodsiteco.com" data-bind-href="founderEmailHref">
-                <span data-bind="founderName">Levi Adams</span>: <span data-bind="founderEmail" translate="no">levi@greenwoodsiteco.com</span>
+                <span><span data-bind="founderName">Levi Adams</span>:</span>
+                <span data-bind="founderEmail" translate="no">levi@greenwoodsiteco.com</span>
               </a>
             </li>
           </ul>
@@ -590,26 +614,27 @@
         });
       }
 
-      /* 7. 3-Field Preview Request Form Handler */
+      /* 7. 3-Field Preview Request Form Handler (Live Formspree JSON POST) */
       const form = document.getElementById("preview-form");
       const statusBox = document.getElementById("studio-form-status");
       const subjectInput = document.getElementById("studio-form-subject");
       if (form && cfg.form) {
-        form.setAttribute("action", cfg.form.endpoint || "");
+        const endpoint = (cfg.form.endpoint || "").trim();
+        form.setAttribute("action", endpoint);
         form.setAttribute("method", cfg.form.method || "POST");
         if (subjectInput) {
           subjectInput.value = `${cfg.form.subjectPrefix || "Free 48-Hour Preview Request"} — ${cfg.studioName}`;
         }
 
-        const isPlaceholder =
-          !cfg.form.endpoint ||
-          cfg.form.endpoint.includes("YOUR_STUDIO_FORM_ID") ||
-          cfg.form.endpoint.trim() === "#";
-
         form.addEventListener("submit", async (event) => {
           event.preventDefault();
           statusBox.className = "form-status";
           statusBox.textContent = "";
+
+          const gotchaInput = form.elements._gotcha;
+          if (gotchaInput && gotchaInput.value.trim() !== "") {
+            return;
+          }
 
           const bizInput = form.elements.business_name;
           const phoneInput = form.elements.phone;
@@ -631,21 +656,27 @@
             return;
           }
 
-          const submitBtn = document.getElementById("preview-submit");
-          if (submitBtn) submitBtn.disabled = true;
-
-          if (isPlaceholder) {
-            statusBox.className = "form-status is-visible is-success";
+          if (!endpoint || endpoint === "#") {
+            statusBox.className = "form-status is-visible is-error";
             statusBox.innerHTML =
-              `<strong>Preview Request Queued (Demo Mode):</strong> Thanks! Your 48-hour preview request for <strong>${escapeHtml(businessName)}</strong> (${escapeHtml(townAndTrade)}) is ready. ` +
-              `Want to text job photos now? Message <a href="${smsHref}">${escapeHtml(cfg.phoneDisplay)}</a> or <a href="${phoneHref}">call directly</a>.`;
-            form.reset();
-            if (submitBtn) submitBtn.disabled = false;
+              `Could not send your request right now. Call or text <a href="${phoneHref}">${escapeHtml(cfg.phoneDisplay)}</a> or email <a href="${emailHref}">${escapeHtml(cfg.email)}</a>.`;
             return;
           }
 
+          const submitBtn = document.getElementById("preview-submit");
+          const submitLabelEl = submitBtn
+            ? submitBtn.querySelector('[data-bind="formSubmitLabel"]')
+            : null;
+          const idleLabel = submitLabelEl
+            ? submitLabelEl.textContent
+            : cfg.form.submitLabel || "Send My Free Preview Request";
+
+          if (submitBtn) submitBtn.disabled = true;
+          if (submitLabelEl) submitLabelEl.textContent = "Sending Request…";
+          form.setAttribute("aria-busy", "true");
+
           try {
-            const response = await fetch(cfg.form.endpoint, {
+            const response = await fetch(endpoint, {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
@@ -671,8 +702,10 @@
           } catch (err) {
             statusBox.className = "form-status is-visible is-error";
             statusBox.innerHTML =
-              `Could not submit automatically. Text your business name to <a href="${smsHref}">${escapeHtml(cfg.phoneDisplay)}</a> or email <a href="${emailHref}">${escapeHtml(cfg.email)}</a>.`;
+              `Could not send your request right now. Call or text <a href="${phoneHref}">${escapeHtml(cfg.phoneDisplay)}</a> or email <a href="${emailHref}">${escapeHtml(cfg.email)}</a>.`;
           } finally {
+            form.removeAttribute("aria-busy");
+            if (submitLabelEl) submitLabelEl.textContent = idleLabel;
             if (submitBtn) submitBtn.disabled = false;
           }
         });
