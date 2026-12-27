@@ -1,44 +1,54 @@
 /**
- * UPSTATE WEB STUDIO — AGENCY STOREFRONT CONFIG (5-SECOND LOCAL CLARITY)
+ * GREENWOOD SITE CO. — AGENCY STOREFRONT CONFIG (5-SECOND LOCAL CLARITY)
  * ======================================================================
- * Edit ONLY this file to rename the studio, update contact numbers/email,
- * swap Formspree endpoints, adjust pricing, or update the featured live sample.
- * Zero build step required — works directly on GitHub Pages & Cloudflare Pages.
+ * Edit ONLY this file to update contact numbers/email, swap Formspree
+ * endpoints, adjust pricing, or update the featured live contractor sample.
+ * Zero build step required — works directly on Cloudflare Pages & GitHub Pages.
  */
 
 window.STUDIO_CONFIG = {
   /* -------------------------------------------------------------------------
-   * 1. STUDIO IDENTITY & CONTACT
+   * 1. STUDIO IDENTITY, LOGO MARK & CONTACT
    * ------------------------------------------------------------------------- */
-  studioName: "Upstate Web Studio",
+  studioName: "Greenwood Site Co.",
+  founderName: "Levi Adams",
+  founderEmail: "levi@greenwoodsiteco.com",
+  email: "hello@greenwoodsiteco.com",
+  themeName: "Emerald & Ivory",
   tagline: "Plainspoken, fast-loading local websites built from Greenwood to Greenville, SC.",
   description:
     "Mobile-first websites and free 48-hour live previews for local contractors, trades, and Main Street businesses from Greenwood County to Greenville Metro, SC.",
   corridor: "Greenwood County to Greenville Metro, SC",
-  siteUrl: "https://levi-adams.github.io/upstate-web-studio/",
-  githubPagesBaseUrl: "https://levi-adams.github.io/upstate-web-studio",
+  siteUrl: "https://greenwoodsiteco.com/",
+  previewBaseUrl: "https://greenwoodsiteco.com",
+  githubPagesBaseUrl: "https://greenwoodsiteco.com",
 
-  // Replace with your live business phone & email before public outreach
+  logoSvg:
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 27V15a10 10 0 0 1 18.66-5l-3.64 2.1A5.8 5.8 0 0 0 10.2 15v7.8h11.6v-3.6H16v-3.7h10V27H6Z" fill="currentColor"/></svg>',
+
+  // Replace phoneDisplay & phoneE164 with live business phone before outreach
   phoneDisplay: "(864) 555-0140",
   phoneE164: "+18645550140",
   smsPrefill:
-    "Hi, I'd like a free 48-hour live website preview for my Upstate SC business.",
-  email: "hello@upstatewebstudio.example",
+    "Hi Levi, I'd like a free 48-hour live website preview for my Upstate SC business.",
   hours: "Mon–Sat, 8:00 AM – 6:00 PM",
 
   /* -------------------------------------------------------------------------
-   * 2. BRAND PALETTE (Cool Blue-Ridge Paper + Reserved Brick-Copper CTA)
+   * 2. BRAND PALETTE (Emerald & Ivory — WCAG AAA Body + Reserved Emerald CTA)
    *    Primary accent is reserved STRICTLY for primary CTAs.
    * ------------------------------------------------------------------------- */
   brandColors: {
-    surface: "#F5F7F8",        // Cool Blue-Ridge paper background
-    surfaceAlt: "#EAEFF2",     // Soft harbor mist alternating section surface
-    ink: "#121A22",            // Deep slate primary text (17.1:1)
-    inkMuted: "#414E5B",       // Slate-tinted secondary text (7.8:1 on surface)
-    structuralDark: "#121C26", // Deep slate footer & mobile sticky bar
-    accent: "#A63A14",         // Deep brick-copper CTA (6.35:1 with white text)
-    accentHover: "#882E0E",    // Darker brick hover state (8.3:1 with white text)
-    border: "#CFD8DF"          // Calm hairline divider tone
+    surface: "#F7F6F1",        // Warm ivory paper background
+    surfaceAlt: "#EFECE3",     // Soft linen-stone alternating section surface
+    card: "#FFFFFF",           // Crisp white card surface
+    ink: "#111A15",            // Deep pine-charcoal primary text (16.41:1 AAA)
+    inkMuted: "#3B4840",       // Emerald-slate secondary text (8.87:1 AAA)
+    structuralDark: "#0D2018", // Deep forest-emerald dark stage, footer & mobile bar
+    accent: "#166534",         // Emerald primary CTA (7.13:1 AAA with white text)
+    accentHover: "#115029",    // Deeper emerald hover state (9.25:1 AAA)
+    accentInk: "#FFFFFF",      // Crisp white primary CTA button ink
+    interactive: "#166534",    // Interactive text-link hover accent
+    border: "#D6D3C7"          // Calm warm hairline divider tone
   },
 
   /* -------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 /**
- * UPSTATE SC WEB STUDIO — MASTER TRADES SITE CONFIG (5-SECOND LOCAL CLARITY)
- * ==========================================================================
+ * GREENWOOD SITE CO. — MASTER TRADES SITE CONFIG (5-SECOND LOCAL CLARITY)
+ * =======================================================================
  * Edit ONLY this file to spin up a new local contractor preview in <15 minutes.
  * Zero build step required — works directly on GitHub Pages or Cloudflare Pages.
  */
@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   tagline: "Honest dirt work, land clearing, and forestry mulching across Greenwood County.",
   description:
     "Local land clearing, forestry mulching, house pads, and gravel driveway grading serving Greenwood, Hodges, Ninety Six, Abbeville, and Laurens, SC. Licensed, insured, and free on-site estimates.",
-  siteUrl: "https://levi-adams.github.io/upstate-web-studio/templates/trades/",
+  siteUrl: "https://greenwoodsiteco.com/templates/trades/",
   priceRange: "$$",
 
   phoneDisplay: "(864) 555-0192",

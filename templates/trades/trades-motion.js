@@ -1,6 +1,6 @@
 /**
- * UPSTATE SC WEB STUDIO — TRADES TEMPLATE TACTILE & SCROLL MOTION
- * ===============================================================
+ * GREENWOOD SITE CO. — TRADES TEMPLATE TACTILE & SCROLL MOTION
+ * ============================================================
  * Progressive-enhancement motion layer (zero build step, GPU-composited).
  * - Gated on GSAP + ScrollTrigger availability and prefers-reduced-motion.
  * - ScrollTriggers registered strictly in top-to-bottom document order.

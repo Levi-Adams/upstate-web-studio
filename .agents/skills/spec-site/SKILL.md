@@ -48,7 +48,7 @@ Copy the entire matching `templates/<niche>/` directory (including `index.html`,
 cp -R templates/trades previews/<business-slug>
 ```
 
-Keep all asset references relative (`./styles.css`, `./site-config.js`, `./trades-motion.js`) so the folder deploys directly to `https://levi-adams.github.io/upstate-web-studio/previews/<business-slug>/` or Cloudflare Pages with zero build step.
+Keep all asset references relative (`./styles.css`, `./site-config.js`, `./trades-motion.js`) so the folder deploys directly to `https://greenwoodsiteco.com/previews/<business-slug>/` or Cloudflare Pages with zero build step.
 
 ## 3. Customize `previews/<business-slug>/site-config.js`
 
@@ -83,7 +83,7 @@ Before logging the preview:
 Append a new row to the **Active Preview & Client Pipeline** table in `STATUS.md` Section 6:
 
 ```markdown
-| `<business-slug>` | <Town>, SC | <Niche> | `previews/<business-slug>/` | `https://levi-adams.github.io/upstate-web-studio/previews/<business-slug>/` | <Offer> | Preview Ready |
+| `<business-slug>` | <Town>, SC | <Niche> | `previews/<business-slug>/` | `https://greenwoodsiteco.com/previews/<business-slug>/` | <Offer> | Preview Ready |
 ```
 
 Default `<Offer>` to `Founding ($450 + $99/mo)` for Greenwood County prospects (while Founding spots remain) or `Growth ($950 + $125/mo)` / `Zero-Down ($225/mo)` for Greenville Metro prospects.
@@ -93,7 +93,7 @@ Default `<Offer>` to `Founding ($450 + $99/mo)` for Greenwood County prospects (
 Finish your response with two short, plainspoken, zero-pressure outreach scripts tailored to the owner:
 
 1. **SMS / Text Script (under 45 words)**:
-   > Hi [Owner/Team] — I'm Levi, local here in [Greenwood / the Upstate]. Saw [Business Name]'s great Google reviews and put together a clean mobile site preview for you with click-to-call and a quick estimate form: https://levi-adams.github.io/upstate-web-studio/previews/<business-slug>/ — No strings attached, just wanted to share it.
+   > Hi [Owner/Team] — I'm Levi with Greenwood Site Co., local here in [Greenwood / the Upstate]. Saw [Business Name]'s great Google reviews and put together a clean mobile site preview for you with click-to-call and a quick estimate form: https://greenwoodsiteco.com/previews/<business-slug>/ — No strings attached, just wanted to share it.
 
 2. **20-Second Walk-In / Call Script**:
    - Introduce yourself as local (Greenwood / Upstate SC).

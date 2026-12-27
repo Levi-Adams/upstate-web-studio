@@ -1,7 +1,7 @@
-# Upstate SC Web Studio — Workspace Rules
+# Greenwood Site Co. — Workspace Rules
 
 ## Business Context
-We build high-converting, mobile-first websites and 48-hour live spec previews for local service and Main Street businesses across Greenwood County (Lakelands) and Greenville Metro, South Carolina.
+**Greenwood Site Co.** (`https://greenwoodsiteco.com/` · `levi@greenwoodsiteco.com` & `hello@greenwoodsiteco.com`, styled in our signature *Emerald & Ivory* editorial palette) builds high-converting, mobile-first websites and 48-hour live spec previews for local service and Main Street businesses across Greenwood County (Lakelands) and Greenville Metro, South Carolina.
 
 ## Directory Structure
 - `templates/` — Reusable master starter templates by niche (`trades/`, `retail-dining/`, `professional/`).

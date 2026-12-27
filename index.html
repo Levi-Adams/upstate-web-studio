@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Upstate Web Studio | Greenwood County to Greenville Metro, SC</title>
+  <title>Greenwood Site Co. | Greenwood County to Greenville Metro, SC</title>
   <meta
     name="description"
     content="Mobile-first websites and free 48-hour live previews for local contractors, trades, and Main Street businesses from Greenwood County to Greenville Metro, SC."
   >
-  <meta name="theme-color" content="#F5F7F8">
+  <meta name="theme-color" content="#F7F6F1">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -28,8 +29,13 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="#top">
-        <span class="brand-name" data-bind="studioName">Upstate Web Studio</span>
-        <span class="brand-corridor" data-bind="corridor">Greenwood County to Greenville Metro, SC</span>
+        <span class="brand-mark" data-bind-svg="logoSvg" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 27V15a10 10 0 0 1 18.66-5l-3.64 2.1A5.8 5.8 0 0 0 10.2 15v7.8h11.6v-3.6H16v-3.7h10V27H6Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-bind="studioName" translate="no">Greenwood Site Co.</span>
+          <span class="brand-corridor" data-bind="corridor">Greenwood County to Greenville Metro, SC</span>
+        </span>
       </a>
 
       <nav class="header-nav" aria-label="Primary navigation">
@@ -279,7 +285,12 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-title" data-bind="studioName">Upstate Web Studio</p>
+          <div class="footer-brand">
+            <span class="footer-brand-mark" data-bind-svg="logoSvg" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 27V15a10 10 0 0 1 18.66-5l-3.64 2.1A5.8 5.8 0 0 0 10.2 15v7.8h11.6v-3.6H16v-3.7h10V27H6Z" fill="currentColor"/></svg>
+            </span>
+            <p class="footer-title" data-bind="studioName" translate="no">Greenwood Site Co.</p>
+          </div>
           <p class="footer-copy" data-bind="tagline">
             Plainspoken, fast-loading local websites built from Greenwood to Greenville, SC.
           </p>
@@ -298,8 +309,13 @@
               <a href="sms:+18645550140" data-bind-href="smsHref">Text for a 48-Hour Preview</a>
             </li>
             <li>
-              <a href="mailto:hello@upstatewebstudio.example" data-bind-href="emailHref">
-                <span data-bind="email">hello@upstatewebstudio.example</span>
+              <a href="mailto:hello@greenwoodsiteco.com" data-bind-href="emailHref">
+                <span data-bind="email" translate="no">hello@greenwoodsiteco.com</span>
+              </a>
+            </li>
+            <li id="founder-email-item">
+              <a href="mailto:levi@greenwoodsiteco.com" data-bind-href="founderEmailHref">
+                <span data-bind="founderName">Levi Adams</span>: <span data-bind="founderEmail" translate="no">levi@greenwoodsiteco.com</span>
               </a>
             </li>
           </ul>
@@ -317,7 +333,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span id="studio-copyright">&copy; 2026 Upstate Web Studio</span>
+        <span id="studio-copyright">&copy; 2026 Greenwood Site Co.</span>
         <span data-bind="corridor">Greenwood County to Greenville Metro, SC</span>
       </div>
     </div>
@@ -332,16 +348,34 @@
       if (!cfg) return;
 
       /* 1. Brand Palette Tokens */
+      function hexToRgbTriplet(hex) {
+        const clean = String(hex || "").replace("#", "").trim();
+        if (clean.length !== 3 && clean.length !== 6) return null;
+        const full =
+          clean.length === 3
+            ? clean
+                .split("")
+                .map((ch) => ch + ch)
+                .join("")
+            : clean;
+        const num = parseInt(full, 16);
+        if (Number.isNaN(num)) return null;
+        return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+      }
+
       const root = document.documentElement;
       if (cfg.brandColors) {
         const tokenMap = {
           surface: "--color-surface",
           surfaceAlt: "--color-surface-alt",
+          card: "--color-card",
           ink: "--color-ink",
           inkMuted: "--color-ink-muted",
           structuralDark: "--color-structural-dark",
           accent: "--color-accent",
           accentHover: "--color-accent-hover",
+          accentInk: "--color-accent-ink",
+          interactive: "--color-interactive",
           border: "--color-border"
         };
         Object.keys(tokenMap).forEach((key) => {
@@ -349,10 +383,21 @@
             root.style.setProperty(tokenMap[key], cfg.brandColors[key]);
           }
         });
+        const surfaceRgb = hexToRgbTriplet(cfg.brandColors.surface);
+        if (surfaceRgb) root.style.setProperty("--color-surface-rgb", surfaceRgb);
+        const darkRgb = hexToRgbTriplet(cfg.brandColors.structuralDark);
+        if (darkRgb) root.style.setProperty("--color-structural-dark-rgb", darkRgb);
+
         const themeMeta = document.querySelector('meta[name="theme-color"]');
         if (themeMeta && cfg.brandColors.surface) {
           themeMeta.setAttribute("content", cfg.brandColors.surface);
         }
+      }
+
+      if (cfg.logoSvg) {
+        document.querySelectorAll('[data-bind-svg="logoSvg"]').forEach((el) => {
+          el.innerHTML = cfg.logoSvg;
+        });
       }
 
       /* 2. Document Title & Meta Description */
@@ -366,10 +411,18 @@
       const phoneHref = `tel:${cfg.phoneE164}`;
       const smsHref = `sms:${cfg.phoneE164}?&body=${encodeURIComponent(cfg.smsPrefill || "")}`;
       const emailHref = `mailto:${cfg.email}`;
+      const founderEmailHref = cfg.founderEmail ? `mailto:${cfg.founderEmail}` : "";
       const demoHref = cfg.featuredDemo ? cfg.featuredDemo.url : "./templates/trades/";
+
+      const founderItem = document.getElementById("founder-email-item");
+      if (founderItem && !cfg.founderEmail) {
+        founderItem.hidden = true;
+      }
 
       const textBindings = {
         studioName: cfg.studioName,
+        founderName: cfg.founderName || "Founder",
+        founderEmail: cfg.founderEmail || "",
         tagline: cfg.tagline,
         corridor: cfg.corridor,
         phoneDisplay: cfg.phoneDisplay,
@@ -404,7 +457,7 @@
         }
       });
 
-      const hrefBindings = { phoneHref, smsHref, emailHref, demoHref };
+      const hrefBindings = { phoneHref, smsHref, emailHref, founderEmailHref, demoHref };
       document.querySelectorAll("[data-bind-href]").forEach((el) => {
         const key = el.getAttribute("data-bind-href");
         if (hrefBindings[key]) {
@@ -643,8 +696,16 @@
           name: cfg.studioName,
           description: cfg.description,
           url: cfg.siteUrl,
+          logo: cfg.siteUrl ? new URL("./favicon.svg", cfg.siteUrl).href : "./favicon.svg",
           telephone: cfg.phoneE164,
           email: cfg.email,
+          founder: cfg.founderName
+            ? {
+                "@type": "Person",
+                name: cfg.founderName,
+                email: cfg.founderEmail || undefined
+              }
+            : undefined,
           areaServed: [
             { "@type": "AdministrativeArea", name: "Greenwood County, SC" },
             { "@type": "City", name: "Greenwood, SC" },

@@ -1,5 +1,5 @@
 /**
- * UPSTATE WEB STUDIO — APPLE-CALIBER SCROLL CHOREOGRAPHY & TACTILE MOTION
+ * GREENWOOD SITE CO. — APPLE-CALIBER SCROLL CHOREOGRAPHY & TACTILE MOTION
  * =======================================================================
  * Progressive-enhancement motion layer (zero build step, GPU-composited).
  * - Gated on GSAP + ScrollTrigger availability and prefers-reduced-motion.
@@ -98,10 +98,10 @@
       }
 
       /* ---------------------------------------------------------------------
-       * B. LIVE SAMPLE SHOWCASE — DARK-SLATE SURFACE MORPH (#demo)
+       * B. LIVE SAMPLE SHOWCASE — FOREST-EMERALD DARK STAGE MORPH (#demo)
        *    Coordinated surface + foreground token morph guarantees WCAG AAA
-       *    contrast at every resting scroll position, then returns to light
-       *    Blue-Ridge Paper (#F5F7F8) before the pricing section.
+       *    contrast at every resting scroll position (#0D2018), then returns
+       *    to warm Ivory Paper (#F7F6F1) before the pricing section.
        * --------------------------------------------------------------------- */
       if (demoSection) {
         ScrollTrigger.create({
