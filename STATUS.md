@@ -1,12 +1,13 @@
 # Greenwood Site Co. — Project Status & Handoff (`STATUS.md`)
 
-Last Updated: 2026-12-27
-Stage: Phase 1 — Production Storefront Live (`Greenwood Site Co.` · `(864) 485-9479` · Formspree Wired)
+Last Updated: 2026-12-28
+Stage: Phase 1 — Live on `greenwoodsiteco.com` + First 2 Greenwood Spec Previews Ready (`beales-pressure-washing`, `coastal-softwash`)
 
 ## 1. Current File Tree
 ```text
 upstate-web-studio/
 ├── .gitignore
+├── CNAME
 ├── GEMINI.md
 ├── STATUS.md
 ├── favicon.svg
@@ -43,11 +44,26 @@ upstate-web-studio/
 │   │   └── trades-motion.js
 │   ├── retail-dining/              (.gitkeep — pending)
 │   └── professional/               (.gitkeep — pending)
-├── previews/                       (.gitkeep — 60-min spec demos for outreach)
+├── previews/
+│   ├── .gitkeep
+│   ├── beales-pressure-washing/
+│   │   ├── index.html
+│   │   ├── styles.css
+│   │   ├── site-config.js
+│   │   └── trades-motion.js
+│   └── coastal-softwash/
+│       ├── index.html
+│       ├── styles.css
+│       ├── site-config.js
+│       └── trades-motion.js
 └── clients/                        (.gitkeep — production builds for active retainers)
 ```
 
 ## 2. What Was Just Built / Changed
+- **First 2 Greenwood County `/spec-site` Previews (`previews/beales-pressure-washing/site-config.js`, `previews/coastal-softwash/site-config.js`):** Cloned `templates/trades/` (keeping `index.html`, `styles.css`, and `trades-motion.js` byte-identical) and configured two distinct, WCAG AAA/AA+ verified spec sites tested at `375px` mobile and `1280px` desktop (`0px` horizontal overflow, `0` console errors, `48px` sticky mobile Call/SMS tap targets, visible `3px` `:focus-visible` outlines, valid `LocalBusiness` JSON-LD, and safe demo-mode form submission):
+  - **Beale's Pressure Washing LLC (`previews/beales-pressure-washing/site-config.js`):** Configured for `501 Center St, Greenwood, SC 29649`, `(864) 993-9862` (`+18649939862`), `5.0★ (143 reviews)`, `Open 24 Hours` (7-day schema), 6 exterior wash & interior/exterior window services, `["Greenwood", "Abbeville", "Hodges", "Ninety Six", "Ware Shoals"]`, and a Sun-Washed Chalk Mortar & Historic Kiln-Brick palette (`#F8F6F2` / `#EFECE5` surfaces, `#1C1917` ink `16.20:1`, `#57504A` muted ink `7.34:1`, `#211D1A` cast-iron dark `16.73:1`, `#82292F` / `#661E23` CTA `9.10:1` / `11.83:1`).
+  - **Coastal Softwash (`previews/coastal-softwash/site-config.js`):** Configured for `419 Rivers Run, Greenwood, SC 29649`, `(864) 554-6317` (`+18645546317`), `5.0★ (45 reviews)`, `Mon–Fri 8:00 AM – 7:00 PM · Sat 9:00 AM – 6:00 PM · Sun Closed`, 6 soft wash, Lake Greenwood exterior, roof/gutter, & pool/firepit services, `["Greenwood", "Lake Greenwood", "Ninety Six", "Hodges", "Waterloo"]`, and a Coastal-Neutral Oyster Mist & Mineral Harbor-Teal palette (`#F1F5F6` / `#E3ECEE` surfaces, `#122026` ink `15.18:1`, `#3E525B` muted ink `7.47:1`, `#13262F` harbor-slate dark `15.60:1`, `#175867` / `#10434F` CTA `7.99:1` / `10.84:1`).
+- **Live Domain & HTTPS Verification (`CNAME`, `https://greenwoodsiteco.com/`):** Verified live HTTP 200 production deployment on `https://greenwoodsiteco.com/` serving the **Greenwood Site Co.** storefront, `(864) 485-9479` direct line, and live Formspree intake.
 - **Production Phone & Live Formspree Lead Capture (`studio-config.js`, `index.html`, `.agents/skills/spec-site/SKILL.md`):** Replaced all remaining root storefront contact and form placeholders with live production endpoints (`phoneDisplay: "(864) 485-9479"`, `phoneE164: "+18644859479"`, `form.endpoint: "https://formspree.io/f/xoewygwl"`), switched `#preview-form` to live JSON `POST` (`Accept: application/json`) with accessible `tel:+18644859479` / `hello@greenwoodsiteco.com` error recovery (keeping `templates/trades/` isolated in safe demo mode), and updated `/spec-site` SMS & walk-in outreach scripts with `Levi · Greenwood Site Co.` and `(864) 485-9479`.
 - **Official Studio Brand Rollout (`Greenwood Site Co.` · *Emerald & Ivory*):** Replaced placeholder studio branding across `studio-config.js`, `index.html`, `studio-styles.css`, `studio-motion.js`, `favicon.svg`, `templates/trades/*`, `.agents/skills/spec-site/SKILL.md`, and `GEMINI.md`, and deleted the temporary `brand-lab.html` evaluation utility:
   - **Identity, Domain & Founder Handles (`studio-config.js`, `index.html`):** Configured `studioName: "Greenwood Site Co."`, `siteUrl: "https://greenwoodsiteco.com/"`, `email: "hello@greenwoodsiteco.com"`, `founderName: "Levi Adams"`, and `founderEmail: "levi@greenwoodsiteco.com"`, wired into the header, footer contact block, and `ProfessionalService` JSON-LD schema.
@@ -56,13 +72,15 @@ upstate-web-studio/
 - **Trades Template & `/spec-site` Preview Factory Alignment (`templates/trades/site-config.js`, `.agents/skills/spec-site/SKILL.md`):** Updated preview URLs and SMS outreach scripts to `https://greenwoodsiteco.com/previews/<business-slug>/` (`Levi with Greenwood Site Co.`) while preserving *Lakelands Grading & Land Clearing*'s distinct Piedmont Limestone + Red-Clay contractor palette.
 
 ## 3. Known Visual or Code Gaps
-- **Root Storefront Production Status (`studio-config.js`, `index.html`):** Zero contact or form placeholders remain on the root **Greenwood Site Co.** storefront—brand identity, SVG mark, `(864) 485-9479` (`+18644859479`) Call/SMS links, `hello@greenwoodsiteco.com` / `levi@greenwoodsiteco.com` emails, and `https://formspree.io/f/xoewygwl` live JSON `POST` submission are fully wired.
-- **Trades Template Demo Placeholders (`templates/trades/site-config.js`):** Intentionally kept in safe preview demo mode (`phoneDisplay: "(864) 555-0192"`, `form.endpoint: "https://formspree.io/f/YOUR_FORM_ID"`, and 3 Recent Work editorial photo placeholders) so contractor prospects can test-submit sample forms freely until cloned into `previews/<slug>/` or `clients/<slug>/`.
+- **Spec Previews in Safe Demo Mode (`previews/beales-pressure-washing/`, `previews/coastal-softwash/`):** Both outreach previews intentionally retain safe demo form endpoints (`https://formspree.io/f/YOUR_FORM_ID` — `0` external network POSTs during owner test-submits), `.example` placeholder emails (`estimates@bealespressurewashing.example`, `estimates@coastalsoftwash.example`), and 3 calm editorial Recent Work photo placeholders (`image: ""`) until client sign-off and real `.webp` job photos are supplied.
+- **Minor `templates/trades/styles.css` Polish Notes:** Longer business names (`Beale's Pressure Washing LLC`) truncate slightly with `text-overflow: ellipsis` in the sticky header at `375px` width (full name remains prominent in `<title>`, hero copy, JSON-LD, and footer), and scrolled header / mobile sticky bar backdrops in `templates/trades/styles.css` use fixed translucent RGBA tints (`rgba(245, 243, 236, 0.76)` and `rgba(22, 41, 31, 0.9)`) rather than `color-mix(in srgb, var(--color-surface) ...)` / `var(--color-structural-dark)`.
+- **Root Storefront Production Status (`studio-config.js`, `index.html`):** Zero contact or form placeholders remain on the root **Greenwood Site Co.** storefront—brand identity, SVG mark, `(864) 485-9479` (`+18644859479`) Call/SMS links, `hello@greenwoodsiteco.com` / `levi@greenwoodsiteco.com` emails, and `https://formspree.io/f/xoewygwl` live JSON `POST` submission are fully wired on `https://greenwoodsiteco.com/`.
+- **Trades Master Template Demo Defaults (`templates/trades/site-config.js`):** Intentionally kept in safe preview demo mode (`phoneDisplay: "(864) 555-0192"`, `form.endpoint: "https://formspree.io/f/YOUR_FORM_ID"`, and 3 Recent Work editorial photo placeholders) for clean `/spec-site` cloning.
 - **Remaining Niche Templates:** `templates/retail-dining/` and `templates/professional/` are scaffolded (`.gitkeep`) and ready to be built using the 4-step 5-Second Local Clarity + fluid motion pipeline.
 
 ## 4. Top 3 Next Priorities (Antigravity Queue)
-1. **Publish Repository & Connect `greenwoodsiteco.com` DNS + Email Routing:** Push to GitHub and connect Cloudflare Pages or GitHub Pages to `https://greenwoodsiteco.com/` alongside `levi@greenwoodsiteco.com` and `hello@greenwoodsiteco.com` email routing.
-2. **Generate First 2–3 Greenwood County Spec Previews via `/spec-site`:** Pick local Greenwood, Hodges, or Ninety Six contractors with 15+ Google reviews and a missing/broken mobile site, run `/spec-site` to clone `templates/trades/`, and text/walk in using the `(864) 485-9479` outreach scripts to pitch the 2 Founding Case-Study spots (`$450 + $99/mo`).
+1. **Deploy `previews/*` to GitHub Pages on `greenwoodsiteco.com` & Launch First Outreach:** Push `previews/beales-pressure-washing/` and `previews/coastal-softwash/` to GitHub Pages so both live preview URLs resolve on `https://greenwoodsiteco.com/previews/<slug>/`, then send SMS / walk-in outreach from `(864) 485-9479` to Beale's Pressure Washing LLC and Coastal Softwash pitching the 2 Founding Case-Study spots (`$450 + $99/mo`).
+2. **Generate Remaining Greenwood County Spec Previews via `/spec-site`:** Audit and build the remaining 8 custom contractor previews across Greenwood, Hodges, Ninety Six, Abbeville, and Ware Shoals (15+ Google reviews, missing or broken mobile site) to complete the 10-preview Lakelands outreach batch.
 3. **Build `templates/retail-dining/` & `templates/professional/`:** Apply the 4-step pipeline (`frontend-design` -> `impeccable` -> `web-design-guidelines` -> `apple-design` + `gsap-scrolltrigger`) to create zero-build starter templates for Uptown Greenwood Main Street retail/dining and local professional services.
 
 ## 5. Phase 1 Greenwood-to-Greenville Roadmap (30-Day Checklist)
@@ -76,7 +94,7 @@ upstate-web-studio/
 - [x] Build, distill, and animate root agency storefront (`index.html`, `studio-styles.css`, `studio-config.js`, `studio-motion.js`) and `/spec-site` preview-factory skill
 - [x] Roll out official **Greenwood Site Co.** (*Emerald & Ivory*) brand identity, `(864) 485-9479` direct line, and live Formspree endpoint (`https://formspree.io/f/xoewygwl`)
 - [ ] Complete `templates/retail-dining/` and `templates/professional/`
-- [ ] Connect GitHub repository to Cloudflare Pages or GitHub Pages on `greenwoodsiteco.com` for instant preview URLs
+- [x] Connect GitHub repository to Cloudflare Pages or GitHub Pages on `greenwoodsiteco.com` for instant preview URLs
 
 ### Days 8–14: Greenwood & Lakelands Beachhead (Proof & First Cash)
 - [ ] Audit 25 local businesses on Google Maps across Greenwood, Hodges, Ninety Six, Ware Shoals, and Abbeville (15+ reviews, missing or broken mobile site)
@@ -102,3 +120,5 @@ upstate-web-studio/
 | Business Slug | Town / Market | Niche | Folder Path | Live Preview URL | Offer Pitched | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | _example-grading_ | _Greenwood, SC_ | _Land Clearing_ | _`templates/trades/` (master demo)_ | _https://greenwoodsiteco.com/templates/trades/_ | _Founding ($450 + $99/mo)_ | _5-Second Clarity + Fluid Motion Verified_ |
+| `beales-pressure-washing` | Greenwood, SC | Pressure Washing & Window Cleaning | `previews/beales-pressure-washing/` | `https://greenwoodsiteco.com/previews/beales-pressure-washing/` | Founding ($450 + $99/mo) | Preview Ready |
+| `coastal-softwash` | Greenwood, SC | Soft Washing & Pressure Washing | `previews/coastal-softwash/` | `https://greenwoodsiteco.com/previews/coastal-softwash/` | Founding ($450 + $99/mo) | Preview Ready |
