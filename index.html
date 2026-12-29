@@ -12,6 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
     rel="stylesheet"
@@ -62,8 +63,8 @@
       </a>
 
       <nav class="header-nav" aria-label="Primary navigation">
-        <a href="#demo">Live Sample</a>
-        <a href="#how-it-works">How It Works</a>
+        <a href="#craft">Our Craft</a>
+        <a href="#proof">Live Work</a>
         <a href="#pricing">Pricing</a>
       </nav>
 
@@ -81,7 +82,28 @@
     <a class="btn btn-sms-dark" href="sms:+18644859479" data-bind-href="smsHref">Text Us</a>
   </nav>
 
-  <main id="main-content">
+  <main id="main-content" class="story-main">
+    <!-- =====================================================================
+         DOCUMENT-SPACE MOTION PATH, ARTICULATED DRAFTSMAN & CALLOUT LAYER
+         ===================================================================== -->
+    <svg
+      id="story-track-svg"
+      class="story-track-svg"
+      aria-hidden="true"
+      focusable="false"
+      preserveAspectRatio="none"
+    >
+      <path id="story-motion-path" class="story-motion-path" d="" fill="none" />
+      <path id="act4-zipline-track" class="act4-zipline-track" d="" fill="none" />
+      <path id="act4-zipline-active" class="act4-zipline-active" d="" fill="none" />
+    </svg>
+
+    <div id="stickman-actor" class="stickman-actor"></div>
+
+    <div id="story-callout" class="story-callout" aria-hidden="true">
+      <p id="story-callout-text" class="story-callout-text"></p>
+    </div>
+
     <!-- =====================================================================
          5-SECOND EDITORIAL HERO
          ===================================================================== -->
@@ -113,72 +135,252 @@
             Built in Upstate SC · You keep your .com domain · Zero DIY headaches
           </p>
         </div>
-      </div>
-    </section>
 
-    <!-- =====================================================================
-         LIVE CONTRACTOR SAMPLE SHOWCASE
-         ===================================================================== -->
-    <section class="section section-alt" id="demo" aria-labelledby="demo-heading">
-      <div class="container demo-layout">
-        <div>
-          <h2 class="section-title" id="demo-heading" data-bind="demoHeadline">
-            See a Live Upstate Contractor Sample
-          </h2>
-          <p class="demo-sample-name" data-bind="demoTitle">
-            Lakelands Grading &amp; Land Clearing (Greenwood County Sample)
-          </p>
-          <p class="section-subcopy" data-bind="demoSummary">
-            Built for a homeowner standing in their yard on a phone: clear 5-second headline, thumb-reach Call and Text buttons, local towns served, neighbor reviews, and an effortless 3-field estimate form.
-          </p>
-        </div>
-
-        <div>
-          <ul class="demo-points" id="demo-points">
-            <!-- Populated from studio-config.js -->
-          </ul>
-          <a
-            class="btn btn-secondary"
-            href="./templates/trades/"
-            data-bind-href="demoHref"
-            id="open-demo-link"
-            data-bind="demoCtaLabel"
-          >
-            Open Live Contractor Demo
-          </a>
+        <div class="hero-ledge" id="hero-ledge" aria-hidden="true">
+          <span class="hero-ledge-rule"></span>
+          <span class="hero-ledge-tick">00&#8242;—00&#8243;</span>
+          <div class="static-draftsman-slot" data-static-draftsman="hero"></div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         HOW IT WORKS (3-STEP EXPLANATION + DESKTOP EDITORIAL STAGE)
+         ACT I — SWEEPING OUT THE OLD SMALL-BUSINESS WEB (#problem)
          ===================================================================== -->
-    <section class="section" id="how-it-works" aria-labelledby="process-heading">
-      <div class="container process-layout" id="process-layout">
-        <div class="process-pin-col" id="process-pin-col">
+    <section class="section section-alt act-runway act-runway--problem" id="problem" aria-labelledby="problem-heading">
+      <div class="act-sticky-viewport">
+        <div class="container problem-layout">
+          <div class="problem-copy">
+            <h2 class="section-title" id="problem-heading">
+              Outdated Websites Quietly Cost You Local Calls
+            </h2>
+            <p class="section-subcopy">
+              When a homeowner in Greenwood or Greenville searches on their phone and hits a slow, cramped site from 2012, they hit Back and call the next listing.
+            </p>
+
+            <ul class="problem-points">
+              <li>Tiny pinch-to-zoom text that hides what you actually do</li>
+              <li>5+ second load times stalling on rural cellular signal</li>
+              <li>Buried phone numbers with no thumb-reach tap-to-call</li>
+            </ul>
+          </div>
+
+          <div class="act-prop-track act-prop-track--problem">
+            <div class="act-prop-sticky">
+              <div class="act1-stage" id="act1-stage" aria-hidden="true">
+                <div class="act1-clean-reveal" id="act1-clean-reveal">
+                  <svg class="clean-check-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <p class="clean-reveal-title">Clean, Sub-Second Local Clarity</p>
+                  <p class="clean-reveal-sub">Clear service, local towns, and tap-to-call in 5 seconds.</p>
+                </div>
+
+                <div class="clutter-scrap clutter-scrap--1"></div>
+                <div class="clutter-scrap clutter-scrap--2"></div>
+                <div class="clutter-scrap clutter-scrap--3"></div>
+
+                <div class="clutter-relic" id="clutter-relic">
+                  <div class="relic-bar">
+                    <span class="relic-dots"><span></span><span></span><span></span></span>
+                    <span class="relic-url">http://local-crew-2012.net/home.php</span>
+                  </div>
+                  <div class="relic-body">
+                    <div class="relic-header-row">
+                      <span class="relic-banner">WELCOME TO OUR WEBSITE!!!</span>
+                      <span class="relic-badge">Under Construction</span>
+                    </div>
+                    <div class="relic-loader-row">
+                      <svg class="relic-spinner" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                        <path d="M12 3a9 9 0 0 1 9 9" />
+                        <path d="M21 12a9 9 0 0 1-5 8" opacity="0.35" />
+                      </svg>
+                      <span class="relic-load-text">Loading plugins… 23%</span>
+                    </div>
+                    <div class="relic-progress-track">
+                      <div class="relic-progress-fill"></div>
+                    </div>
+                    <div class="relic-tiny-lines">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ACT II — LIVE WIREFRAME ASSEMBLY & HOW IT WORKS (#craft / #how-it-works)
+         ===================================================================== -->
+    <section class="section act-runway act-runway--craft" id="craft" aria-labelledby="process-heading">
+      <div class="act-sticky-viewport">
+        <div class="container craft-layout" id="how-it-works">
+          <div class="craft-copy">
+            <div class="section-intro">
+              <h2 class="section-title" id="process-heading" data-bind="processHeadline">How It Works</h2>
+              <p class="section-subcopy" data-bind="processSubcopy">
+                No long questionnaires, no logins to remember, and no drag-and-drop builders to fight.
+              </p>
+            </div>
+
+            <div class="steps-grid" id="steps-grid">
+              <!-- Populated from studio-config.js -->
+            </div>
+          </div>
+
+          <div class="act-prop-track act-prop-track--craft">
+            <div class="act-prop-sticky">
+              <div class="act2-stage" id="act2-stage" aria-hidden="true">
+                <div class="static-draftsman-slot static-draftsman-slot--craft" data-static-draftsman="craft"></div>
+
+                <div class="wireframe-browser" id="wireframe-browser">
+                  <svg
+                    id="wireframe-svg"
+                    class="wireframe-svg"
+                    viewBox="0 0 420 296"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect class="wf-draw wf-stroke-main" x="6" y="6" width="408" height="284" rx="8" />
+                    <line class="wf-draw wf-stroke-muted" x1="6" y1="36" x2="414" y2="36" />
+                    <circle class="wf-draw wf-stroke-muted" cx="24" cy="21" r="4" />
+                    <circle class="wf-draw wf-stroke-muted" cx="38" cy="21" r="4" />
+                    <circle class="wf-draw wf-stroke-muted" cx="52" cy="21" r="4" />
+                    <line class="wf-draw wf-stroke-accent" x1="28" y1="54" x2="152" y2="54" />
+                    <line class="wf-draw wf-stroke-muted" x1="28" y1="188" x2="392" y2="188" />
+                    <rect class="wf-draw wf-stroke-muted" x="28" y="204" width="110" height="62" rx="4" />
+                    <rect class="wf-draw wf-stroke-muted" x="155" y="204" width="110" height="62" rx="4" />
+                    <rect class="wf-draw wf-stroke-muted" x="282" y="204" width="110" height="62" rx="4" />
+                  </svg>
+
+                  <div class="wireframe-overlay">
+                    <div class="wireframe-typo" id="wireframe-typo">
+                      <p class="wf-brand">Palmetto Grading &amp; Tree</p>
+                      <p class="wf-headline">Land Clearing &amp; Grading in Greenwood, SC</p>
+                      <p class="wf-sub">Same-week estimates across Greenwood, Hodges &amp; Ninety Six.</p>
+                    </div>
+                    <div class="wireframe-cta" id="wireframe-cta">Call (864) 555-0192</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ACT III — MOBILE-FIRST COMPRESSION & SPEED FLEX (#speed)
+         ===================================================================== -->
+    <section class="section section-dark-craft act-runway act-runway--speed" id="speed" aria-labelledby="speed-heading">
+      <div class="act-sticky-viewport">
+        <div class="container speed-layout">
+          <div class="speed-copy">
+            <h2 class="section-title" id="speed-heading">
+              Built Thumb-First for Rural Cell Signal
+            </h2>
+            <p class="section-subcopy">
+              Most homeowners look you up on a phone from their yard. Hand-coded static HTML, CSS, and lightweight motion mean instant loads and clean 100/100 technical fundamentals.
+            </p>
+          </div>
+
+          <div class="act-prop-track act-prop-track--speed">
+            <div class="act-prop-sticky speed-stage-bundle">
+              <div class="speed-gauges" id="speed-gauges" aria-label="Technical performance scores">
+                <div class="gauge-item">
+                  <svg class="gauge-svg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                    <circle class="gauge-ring-track" cx="32" cy="32" r="26" />
+                    <circle class="gauge-ring-fill" id="gauge-perf" cx="32" cy="32" r="26" />
+                  </svg>
+                  <span class="gauge-val">100</span>
+                  <span class="gauge-label">Performance</span>
+                </div>
+
+                <div class="gauge-item">
+                  <svg class="gauge-svg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                    <circle class="gauge-ring-track" cx="32" cy="32" r="26" />
+                    <circle class="gauge-ring-fill" id="gauge-a11y" cx="32" cy="32" r="26" />
+                  </svg>
+                  <span class="gauge-val">100</span>
+                  <span class="gauge-label">Accessibility</span>
+                </div>
+
+                <div class="gauge-item">
+                  <svg class="gauge-svg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                    <circle class="gauge-ring-track" cx="32" cy="32" r="26" />
+                    <circle class="gauge-ring-fill" id="gauge-seo" cx="32" cy="32" r="26" />
+                  </svg>
+                  <span class="gauge-val">100</span>
+                  <span class="gauge-label">Local SEO</span>
+                </div>
+              </div>
+
+              <div class="act3-stage" id="act3-stage" aria-hidden="true">
+                <div class="morph-stage" id="morph-stage">
+                  <div class="morph-frame" id="morph-frame">
+                    <div class="morph-notch" id="morph-notch"></div>
+                    <div class="morph-topbar">
+                      <span class="morph-brand">Lakelands Grading</span>
+                      <span class="morph-desktop-nav" id="morph-desktop-nav">
+                        <span>Services</span>
+                        <span>Work</span>
+                        <span>Estimate</span>
+                      </span>
+                    </div>
+                    <div class="morph-content">
+                      <div class="morph-main-col">
+                        <p class="morph-h">Grading &amp; Clearing in Greenwood, SC</p>
+                        <p class="morph-p">4.9★ on Google · Licensed &amp; Insured</p>
+                        <span class="morph-cta">Call (864) 555-0192</span>
+                      </div>
+                      <div class="morph-desktop-side" id="morph-desktop-side">
+                        <span class="morph-side-line"></span>
+                        <span class="morph-side-line morph-side-line--short"></span>
+                        <span class="morph-side-box"></span>
+                      </div>
+                    </div>
+                    <div class="morph-mobile-bar" id="morph-mobile-bar">
+                      <span class="morph-bar-call">Call Now</span>
+                      <span class="morph-bar-sms">Text Us</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ACT IV-A — LIVE UPSTATE SC SPEC PREVIEWS (#proof)
+         ===================================================================== -->
+    <section class="section act-runway act-runway--proof" id="proof" aria-labelledby="proof-heading">
+      <div class="act-sticky-viewport">
+        <div class="container">
           <div class="section-intro">
-            <h2 class="section-title" id="process-heading" data-bind="processHeadline">How It Works</h2>
-            <p class="section-subcopy" data-bind="processSubcopy">
-              No long questionnaires, no logins to remember, and no drag-and-drop builders to fight.
+            <h2 class="section-title" id="proof-heading">
+              Live Local Previews Built Across Greenwood County
+            </h2>
+            <p class="section-subcopy">
+              Open any working preview on your phone right now—each tailored with its own color palette, local towns, reviews, and 3-field estimate form.
             </p>
           </div>
 
-          <div class="process-stage-readout" aria-hidden="true">
-            <span class="process-stage-num" id="process-stage-num">01</span>
-            <p class="process-stage-takeaway" id="process-stage-takeaway">
-              See your real business live on your phone before spending a dime.
-            </p>
+          <div class="proof-grid" id="proof-grid">
+            <!-- Populated from studio-config.js -->
           </div>
-        </div>
-
-        <div class="steps-grid" id="steps-grid">
-          <!-- Populated from studio-config.js -->
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         STRAIGHTFORWARD 3-TIER PRICING + CALM FOUNDING NOTE
+         ACT IV-B — STRAIGHTFORWARD 3-TIER PRICING + FOUNDING NOTE (#pricing)
          ===================================================================== -->
     <section class="section section-alt" id="pricing" aria-labelledby="pricing-heading">
       <div class="container">
@@ -215,11 +417,11 @@
     </section>
 
     <!-- =====================================================================
-         SUPER SIMPLE 3-FIELD PREVIEW REQUEST FORM
+         ACT V — THE HANDOFF AT THE CONTACT FORM (#preview)
          ===================================================================== -->
     <section class="section" id="preview" aria-labelledby="preview-heading">
-      <div class="container">
-        <div class="preview-wrap">
+      <div class="container preview-stage-layout">
+        <div class="preview-card" id="preview-card">
           <h2 class="section-title" id="preview-heading" data-bind="formHeadline">
             Request Your Free 48-Hour Preview
           </h2>
@@ -297,6 +499,31 @@
 
           <div class="form-status" id="studio-form-status" role="status" aria-live="polite"></div>
         </div>
+
+        <div class="act5-landing" id="act5-landing" aria-hidden="true">
+          <div class="act5-flag-wrap">
+            <svg
+              id="act5-flag"
+              class="act5-flag"
+              viewBox="0 0 116 164"
+              width="116"
+              height="164"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <line x1="20" y1="12" x2="20" y2="158" stroke="#111A15" stroke-width="3.8" stroke-linecap="round" />
+              <line x1="6" y1="158" x2="34" y2="158" stroke="#111A15" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M22 18 H104 L91 45 L104 72 H22 Z" fill="#166534" />
+              <g transform="translate(39 29) scale(1.0)">
+                <path d="M6 27V15a10 10 0 0 1 18.66-5l-3.64 2.1A5.8 5.8 0 0 0 10.2 15v7.8h11.6v-3.6H16v-3.7h10V27H6Z" fill="#F7F6F1" />
+              </g>
+            </svg>
+            <div class="static-draftsman-slot" data-static-draftsman="form"></div>
+          </div>
+          <p class="act5-note">
+            Every preview is hand-built in Greenwood County and texted directly to your phone within 48 hours.
+          </p>
+        </div>
       </div>
     </section>
   </main>
@@ -348,8 +575,9 @@
         <div>
           <p class="footer-title">Explore</p>
           <ul class="footer-links">
-            <li><a href="./templates/trades/" data-bind-href="demoHref">Live Contractor Demo</a></li>
-            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="./templates/trades/" data-bind-href="demoHref">Lakelands Grading Demo</a></li>
+            <li><a href="./previews/beales-pressure-washing/">Beale&apos;s Pressure Washing Preview</a></li>
+            <li><a href="./previews/coastal-softwash/">Coastal Softwash Preview</a></li>
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="#preview">Request Free Preview</a></li>
           </ul>
@@ -457,10 +685,6 @@
         heroPrimaryCta: cfg.hero.primaryCtaLabel,
         heroSecondaryCta: cfg.hero.secondaryCtaLabel,
         heroTrustLine: cfg.hero.trustLine,
-        demoHeadline: cfg.featuredDemo.headline,
-        demoTitle: cfg.featuredDemo.title,
-        demoSummary: cfg.featuredDemo.summary,
-        demoCtaLabel: cfg.featuredDemo.ctaLabel,
         processHeadline: cfg.processSection.headline,
         processSubcopy: cfg.processSection.subcopy,
         pricingHeadline: cfg.pricingSection.headline,
@@ -494,26 +718,13 @@
         copyrightEl.textContent = `© ${new Date().getFullYear()} ${cfg.studioName}`;
       }
 
-      /* 4. Live Contractor Demo Highlights */
-      const demoPoints = document.getElementById("demo-points");
-      if (demoPoints && cfg.featuredDemo && Array.isArray(cfg.featuredDemo.points)) {
-        demoPoints.innerHTML = "";
-        cfg.featuredDemo.points.forEach((pt) => {
-          const li = document.createElement("li");
-          li.textContent = pt;
-          demoPoints.appendChild(li);
-        });
-      }
-
-      /* 5. How It Works 3-Step Strip */
+      /* 4. How It Works 3-Step Strip */
       const stepsGrid = document.getElementById("steps-grid");
       if (stepsGrid && Array.isArray(cfg.howItWorks)) {
         stepsGrid.innerHTML = "";
-        cfg.howItWorks.forEach((st, idx) => {
+        cfg.howItWorks.forEach((st) => {
           const item = document.createElement("article");
-          item.className = `step-item${idx === 0 ? " is-active" : ""}`;
-          item.dataset.stageNum = st.stageNum || `0${idx + 1}`;
-          item.dataset.takeaway = st.takeaway || st.title;
+          item.className = "step-item";
           const h3 = document.createElement("h3");
           h3.className = "step-title";
           h3.textContent = `${st.step} ${st.title}`;
@@ -524,14 +735,62 @@
           item.appendChild(p);
           stepsGrid.appendChild(item);
         });
-        const stageNumEl = document.getElementById("process-stage-num");
-        const stageTakeawayEl = document.getElementById("process-stage-takeaway");
-        if (cfg.howItWorks[0]) {
-          if (stageNumEl) stageNumEl.textContent = cfg.howItWorks[0].stageNum || "01";
-          if (stageTakeawayEl && cfg.howItWorks[0].takeaway) {
-            stageTakeawayEl.textContent = cfg.howItWorks[0].takeaway;
+      }
+
+      /* 5. Live Upstate SC Previews Grid (#proof) */
+      const proofGrid = document.getElementById("proof-grid");
+      if (proofGrid && Array.isArray(cfg.livePreviews)) {
+        proofGrid.innerHTML = "";
+        cfg.livePreviews.forEach((preview) => {
+          const card = document.createElement("article");
+          card.className = "proof-card";
+
+          const topRail = document.createElement("div");
+          topRail.className = "proof-rail";
+
+          const swatchWrap = document.createElement("span");
+          swatchWrap.className = "proof-swatches";
+          swatchWrap.setAttribute("aria-hidden", "true");
+          (preview.swatch || []).forEach((hex) => {
+            const dot = document.createElement("span");
+            dot.className = "proof-swatch-dot";
+            dot.style.backgroundColor = hex;
+            swatchWrap.appendChild(dot);
+          });
+          topRail.appendChild(swatchWrap);
+
+          if (preview.careBadge) {
+            const badge = document.createElement("span");
+            badge.className = "care-badge";
+            badge.setAttribute("data-care-badge", preview.careBadge);
+            badge.textContent = preview.careBadge;
+            topRail.appendChild(badge);
           }
-        }
+
+          const titleEl = document.createElement("h3");
+          titleEl.className = "proof-title";
+          titleEl.textContent = preview.title;
+
+          const townEl = document.createElement("p");
+          townEl.className = "proof-town";
+          townEl.textContent = preview.town;
+
+          const sumEl = document.createElement("p");
+          sumEl.className = "proof-summary";
+          sumEl.textContent = preview.summary;
+
+          const linkEl = document.createElement("a");
+          linkEl.className = "proof-link";
+          linkEl.href = preview.url;
+          linkEl.textContent = preview.ctaLabel || "Open Live Preview";
+
+          card.appendChild(topRail);
+          card.appendChild(titleEl);
+          card.appendChild(townEl);
+          card.appendChild(sumEl);
+          card.appendChild(linkEl);
+          proofGrid.appendChild(card);
+        });
       }
 
       /* 6. Pricing Grid & Plan Selection */
@@ -565,7 +824,13 @@
           nameEl.textContent = tier.name;
           head.appendChild(nameEl);
 
-          if (tier.label) {
+          if (tier.recommended) {
+            const careBadge = document.createElement("span");
+            careBadge.className = "care-badge";
+            careBadge.setAttribute("data-care-badge", "Same-Week Edits");
+            careBadge.textContent = "Same-Week Edits";
+            head.appendChild(careBadge);
+          } else if (tier.label) {
             const flag = document.createElement("span");
             flag.className = "pricing-flag";
             flag.textContent = tier.label;
@@ -753,6 +1018,8 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/MotionPathPlugin.min.js" defer></script>
+  <script src="./js/stickman-story.js" defer></script>
   <script src="./studio-motion.js" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 # Greenwood Site Co. — Project Status & Handoff (`STATUS.md`)
 
-Last Updated: 2026-12-28
-Stage: Phase 1 — Live on `greenwoodsiteco.com` + First 2 Greenwood Spec Previews Ready (`beales-pressure-washing`, `coastal-softwash`)
+Last Updated: 2026-12-29
+Stage: Phase 1 — Live on `greenwoodsiteco.com` + 5-Act Interactive Draftsman Scroll Showcase + First 2 Greenwood Spec Previews Ready (`beales-pressure-washing`, `coastal-softwash`)
 
 ## 1. Current File Tree
 ```text
@@ -15,6 +15,8 @@ upstate-web-studio/
 ├── studio-styles.css
 ├── studio-config.js
 ├── studio-motion.js
+├── js/
+│   └── stickman-story.js
 ├── .agent/
 │   └── skills/
 │       └── impeccable/
@@ -60,6 +62,12 @@ upstate-web-studio/
 ```
 
 ## 2. What Was Just Built / Changed
+- **Pacing, Sticky Scroll Runways & Scaled-Up Draftsman Showcase (`index.html`, `js/stickman-story.js`, `studio-styles.css`, `studio-motion.js`):** Upgraded the 5-act scroll-driven draftsman story for calm, weighty trackpad/wheel viewing and unmistakable visual presence while keeping zero-build static HTML/CSS/JS, Emerald & Ivory brand tokens, and all live endpoints (`(864) 485-9479`, `hello@greenwoodsiteco.com`, `levi@greenwoodsiteco.com`, `https://formspree.io/f/xoewygwl`, and all 3 `livePreviews`):
+  - **1.55× Scaled Articulated Rig & Props:** Enlarged `#stickman-actor svg` to **`148×198`** on Desktop (`>= 1024px`), **`118×158`** on Mobile (`< 1024px`), and **`96×136`** for `?motion=reduce` `.static-draftsman-slot` poses (`viewBox="-52 -122 104 139"`), with boosted `3.0` stroke weight, articulated knee/elbow joint markers, bolder emerald visor cap, enlarged Act II drafting stylus, upgraded Act IV double-sheave pulley trolley riding directly on the emerald zipline wire, and scaled `116×164` (`96×136` mobile) Greenwood `G`-arch flag.
+  - **Extended Sticky Scroll Runways + Zero-Drift Viewport Sync:** Added `html.js-motion:not(.is-story-reduced)` CSS `position: sticky` runways (`210vh–235vh` Desktop / `155vh–170vh` Mobile) on `#problem`, `#craft`, `#speed`, and `#proof` paired with a `position: fixed` viewport-space stage (`#story-track-svg`, `#stickman-actor`, `#story-callout`) sampling live batched `getBoundingClientRect()` prop anchors every frame for `0.0px` drift during pinned dwell.
+  - **3-Phase Choreography & Weighty Cinema Scrubbing:** Structured each interactive act into **Arrive (~20%) -> Dwell & Perform (~58%) -> Depart (~22%)**, driven by GSAP `ScrollTrigger` `fromTo(0 -> maxScroll)` with damped **`scrub: 1.65` (Desktop) / `1.2` (Mobile)** and ~50% calmer stride cadence (`gaitPhase` capped against high-frequency leg flutter).
+  - **Verified in Live Browser:** Passed Desktop (`1440×900` + `1120×900` post-scroll resize), Mobile (`390×844`), realistic `350px` wheel-increment sticky dwell checks across Acts I–IV, header anchor jumps (`#craft`, `#proof`, `#pricing`, `#preview`), `#stickman-hitbox` wave Easter egg, Formspree empty-submit inline validation, and `?motion=reduce` compact fallback (`5604px` vs `11022px` animated) with **`0` console errors** and **`0px` horizontal overflow**.
+- **5-Act Interactive Draftsman Scroll Showcase (`index.html`, `js/stickman-story.js`, `studio-styles.css`, `studio-config.js`, `studio-motion.js`):** Initial architecture introducing the zero-build GSAP Core (`3.12.7`) + `ScrollTrigger` + `MotionPathPlugin` 5-act draftsman story across `#problem`, `#craft`, `#speed`, `#proof`/`#pricing`, and `#preview`.
 - **First 2 Greenwood County `/spec-site` Previews (`previews/beales-pressure-washing/site-config.js`, `previews/coastal-softwash/site-config.js`):** Cloned `templates/trades/` (keeping `index.html`, `styles.css`, and `trades-motion.js` byte-identical) and configured two distinct, WCAG AAA/AA+ verified spec sites tested at `375px` mobile and `1280px` desktop (`0px` horizontal overflow, `0` console errors, `48px` sticky mobile Call/SMS tap targets, visible `3px` `:focus-visible` outlines, valid `LocalBusiness` JSON-LD, and safe demo-mode form submission):
   - **Beale's Pressure Washing LLC (`previews/beales-pressure-washing/site-config.js`):** Configured for `501 Center St, Greenwood, SC 29649`, `(864) 993-9862` (`+18649939862`), `5.0★ (143 reviews)`, `Open 24 Hours` (7-day schema), 6 exterior wash & interior/exterior window services, `["Greenwood", "Abbeville", "Hodges", "Ninety Six", "Ware Shoals"]`, and a Sun-Washed Chalk Mortar & Historic Kiln-Brick palette (`#F8F6F2` / `#EFECE5` surfaces, `#1C1917` ink `16.20:1`, `#57504A` muted ink `7.34:1`, `#211D1A` cast-iron dark `16.73:1`, `#82292F` / `#661E23` CTA `9.10:1` / `11.83:1`).
   - **Coastal Softwash (`previews/coastal-softwash/site-config.js`):** Configured for `419 Rivers Run, Greenwood, SC 29649`, `(864) 554-6317` (`+18645546317`), `5.0★ (45 reviews)`, `Mon–Fri 8:00 AM – 7:00 PM · Sat 9:00 AM – 6:00 PM · Sun Closed`, 6 soft wash, Lake Greenwood exterior, roof/gutter, & pool/firepit services, `["Greenwood", "Lake Greenwood", "Ninety Six", "Hodges", "Waterloo"]`, and a Coastal-Neutral Oyster Mist & Mineral Harbor-Teal palette (`#F1F5F6` / `#E3ECEE` surfaces, `#122026` ink `15.18:1`, `#3E525B` muted ink `7.47:1`, `#13262F` harbor-slate dark `15.60:1`, `#175867` / `#10434F` CTA `7.99:1` / `10.84:1`).

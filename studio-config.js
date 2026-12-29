@@ -82,6 +82,56 @@ window.STUDIO_CONFIG = {
   },
 
   /* -------------------------------------------------------------------------
+   * 4B. LIVE UPSTATE SC PREVIEWS & 5-ACT STORY COPY
+   * ------------------------------------------------------------------------- */
+  livePreviews: [
+    {
+      id: "lakelands-grading",
+      title: "Lakelands Grading & Land Clearing",
+      town: "Greenwood County · Master Demo",
+      url: "./templates/trades/",
+      summary:
+        "Grading, land clearing & forestry mulching with a thumb-reach Call/SMS bar and 3-field estimate form.",
+      ctaLabel: "Open Live Demo",
+      careBadge: "Fast Hosting",
+      swatch: ["#F5F3EC", "#1F2A24", "#A63A2B"]
+    },
+    {
+      id: "beales-pressure-washing",
+      title: "Beale's Pressure Washing LLC",
+      town: "Greenwood, SC · 5.0★ (143 reviews)",
+      url: "./previews/beales-pressure-washing/",
+      summary:
+        "House washing, brick patios, concrete driveways & streak-free interior/exterior window cleaning.",
+      ctaLabel: "Open Live Preview",
+      careBadge: "SSL & Backups",
+      swatch: ["#F8F6F2", "#211D1A", "#82292F"]
+    },
+    {
+      id: "coastal-softwash",
+      title: "Coastal Softwash",
+      town: "Lake Greenwood, SC · 5.0★ (45 reviews)",
+      url: "./previews/coastal-softwash/",
+      summary:
+        "Low-pressure roof soft washing, screened porches, pool surrounds & stone firepits.",
+      ctaLabel: "Open Live Preview",
+      careBadge: "Local SEO",
+      swatch: ["#F1F5F6", "#13262F", "#175867"]
+    }
+  ],
+
+  storyActs: {
+    hero: "Scroll along—watch us draft a sub-second site.",
+    act1: "Old, slow sites send local calls straight to competitors.",
+    act2: "Hand-drafted code—zero bloated drag-and-drop builders.",
+    act3: "Built thumb-first for homeowners standing in the yard.",
+    act4: "Live local previews, fast hosting, and same-week edits.",
+    act5: "Drop your shop name—preview hits your phone in 48 hours.",
+    easterEgg: "Hand-coded in Greenwood, SC—no templates, no fluff.",
+    careBadges: ["Fast Hosting", "SSL & Backups", "Same-Week Edits", "Local SEO"]
+  },
+
+  /* -------------------------------------------------------------------------
    * 5. HOW IT WORKS (3 STEPS)
    * ------------------------------------------------------------------------- */
   processSection: {
