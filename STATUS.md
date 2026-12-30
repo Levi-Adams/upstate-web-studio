@@ -10,6 +10,7 @@ upstate-web-studio/
 ├── CNAME
 ├── GEMINI.md
 ├── STATUS.md
+├── robots.txt
 ├── favicon.svg
 ├── index.html
 ├── studio-styles.css
@@ -46,6 +47,17 @@ upstate-web-studio/
 │   │   └── trades-motion.js
 │   ├── retail-dining/              (.gitkeep — pending)
 │   └── professional/               (.gitkeep — pending)
+├── demos/
+│   ├── piedmont-brick-wash/
+│   │   ├── index.html
+│   │   ├── styles.css
+│   │   ├── site-config.js
+│   │   └── trades-motion.js
+│   └── lakefront-softwash/
+│       ├── index.html
+│       ├── styles.css
+│       ├── site-config.js
+│       └── trades-motion.js
 ├── previews/
 │   ├── .gitkeep
 │   ├── beales-pressure-washing/
@@ -62,6 +74,11 @@ upstate-web-studio/
 ```
 
 ## 2. What Was Just Built / Changed
+- **Portfolio / Private-Preview Separation, Fictional Concept Demos & Consent Hardening (`robots.txt`, `demos/*`, `previews/*`, `templates/trades/*`, `index.html`, `studio-config.js`, `GEMINI.md`, `.agents/skills/spec-site/SKILL.md`):**
+  - **2 Fictional Clickable Concept Demos (`demos/piedmont-brick-wash/`, `demos/lakefront-softwash/`):** Cloned `templates/trades/` into two non-indexed public concept demos preserving the exact Sun-Washed Chalk Mortar & Historic Kiln-Brick (`#F8F6F2` / `#82292F`) and Oyster Mist & Mineral Harbor-Teal (`#F1F5F6` / `#175867`) palettes with 100% fictional names, addresses, `555` phones (`(864) 555-0148`, `(864) 555-0173`), `.example` emails, sample neighbor quotes, safe demo-mode forms, static `noindex, nofollow`, `emitSchema: false`, and a calm **Sample Concept Demo** top banner.
+  - **Clean Root Storefront (`index.html`, `studio-config.js`):** Removed all references and links to unconsented real businesses (`Beale's Pressure Washing LLC`, `Coastal Softwash`, `./previews/*`). Updated `#proof`, header nav (`Sample Demos`), and footer links to showcase the 3 clearly labeled **Sample Concept Demos** (`./templates/trades/`, `./demos/piedmont-brick-wash/`, `./demos/lakefront-softwash/`) while keeping all Act IV draftsman zipline hooks and live production endpoints (`(864) 485-9479`, `hello@greenwoodsiteco.com`, `levi@greenwoodsiteco.com`, `https://formspree.io/f/xoewygwl`) intact.
+  - **4-Layer Hardening on `/previews/*` (`robots.txt`, `previews/beales-pressure-washing/`, `previews/coastal-softwash/`, `templates/trades/`):** Added root `robots.txt` (`Disallow: /previews/`, `/demos/`, `/templates/`, `Allow: /$`), static `<meta name="robots" content="noindex, nofollow">`, strict `emitSchema: false` `LocalBusiness` JSON-LD suppression across all non-production builds, and a high-contrast **Private Website Preview** banner with direct owner removal links (`hello@greenwoodsiteco.com` · `(864) 485-9479`).
+  - **Permanent Governance (`GEMINI.md`, `.agents/skills/spec-site/SKILL.md`):** Locked portfolio separation, zero unconsented storefront listings, 4-layer preview hardening, and `clients/` production graduation rules permanently into workspace rules and the `/spec-site` skill.
 - **Pacing, Sticky Scroll Runways & Scaled-Up Draftsman Showcase (`index.html`, `js/stickman-story.js`, `studio-styles.css`, `studio-motion.js`):** Upgraded the 5-act scroll-driven draftsman story for calm, weighty trackpad/wheel viewing and unmistakable visual presence while keeping zero-build static HTML/CSS/JS, Emerald & Ivory brand tokens, and all live endpoints (`(864) 485-9479`, `hello@greenwoodsiteco.com`, `levi@greenwoodsiteco.com`, `https://formspree.io/f/xoewygwl`, and all 3 `livePreviews`):
   - **1.55× Scaled Articulated Rig & Props:** Enlarged `#stickman-actor svg` to **`148×198`** on Desktop (`>= 1024px`), **`118×158`** on Mobile (`< 1024px`), and **`96×136`** for `?motion=reduce` `.static-draftsman-slot` poses (`viewBox="-52 -122 104 139"`), with boosted `3.0` stroke weight, articulated knee/elbow joint markers, bolder emerald visor cap, enlarged Act II drafting stylus, upgraded Act IV double-sheave pulley trolley riding directly on the emerald zipline wire, and scaled `116×164` (`96×136` mobile) Greenwood `G`-arch flag.
   - **Extended Sticky Scroll Runways + Zero-Drift Viewport Sync:** Added `html.js-motion:not(.is-story-reduced)` CSS `position: sticky` runways (`210vh–235vh` Desktop / `155vh–170vh` Mobile) on `#problem`, `#craft`, `#speed`, and `#proof` paired with a `position: fixed` viewport-space stage (`#story-track-svg`, `#stickman-actor`, `#story-callout`) sampling live batched `getBoundingClientRect()` prop anchors every frame for `0.0px` drift during pinned dwell.

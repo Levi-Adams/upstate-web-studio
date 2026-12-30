@@ -4,10 +4,21 @@
 **Greenwood Site Co.** (`https://greenwoodsiteco.com/` · `levi@greenwoodsiteco.com` & `hello@greenwoodsiteco.com`, styled in our signature *Emerald & Ivory* editorial palette) builds high-converting, mobile-first websites and 48-hour live spec previews for local service and Main Street businesses across Greenwood County (Lakelands) and Greenville Metro, South Carolina.
 
 ## Directory Structure
-- `templates/` — Reusable master starter templates by niche (`trades/`, `retail-dining/`, `professional/`).
-- `previews/<business-slug>/` — Rapid 60-minute spec demos built from Google Maps listings for outreach.
-- `clients/<business-slug>/` — Production client sites ready for Cloudflare Pages or GitHub Pages deployment.
+- `templates/` — Reusable master starter templates by niche (`trades/`, `retail-dining/`, `professional/`), kept non-indexed (`noindex, nofollow`, `emitSchema: false`).
+- `demos/<concept-slug>/` — Public, clickable fictional **Sample Concept Demos** linked from the root storefront (`index.html`), using fictional names, `555` phone numbers, `.example` emails, static `noindex, nofollow`, and `emitSchema: false`.
+- `previews/<business-slug>/` — **Unlisted, private 1-on-1 spec outreach previews** built from Google Maps listings. Never linked from `index.html`, `studio-config.js`, or any public navigation; disallowed in `robots.txt`; static `noindex, nofollow`; `LocalBusiness` JSON-LD suppressed (`emitSchema: false`); and required to display the Private Website Preview banner with direct removal contact.
+- `clients/<business-slug>/` — Approved, consented production client sites ready for Cloudflare Pages or GitHub Pages deployment (the ONLY directory allowed to remove `noindex` and set `emitSchema: true` for real businesses).
 - `.agents/skills/` & `.agent/skills/` — Installed workspace design, motion & production skills (`frontend-design`, `impeccable`, `web-design-guidelines`, `apple-design`, `gsap-scrolltrigger`, `gsap-core`, `spec-site`).
+
+## Consent, Privacy & Portfolio Separation Rules (Mandatory)
+1. **Zero Unconsented Real Businesses on the Public Storefront:** Never link, list, name, or imply endorsement from any real unconsented business in `index.html`, `studio-config.js`, or any public storefront asset. Public showcase cards on `index.html` must link ONLY to clearly labeled fictional **Sample Concept Demos** (`templates/` or `demos/`) OR explicitly consented live clients (`clients/` with written portfolio permission).
+2. **Mandatory 4-Layer Hardening on All `/previews/*` Pages:** Every outreach preview in `previews/<business-slug>/` MUST enforce all four protections:
+   - Disallowed via root `robots.txt` (`Disallow: /previews/`).
+   - Static `<meta name="robots" content="noindex, nofollow">` in `<head>`.
+   - `LocalBusiness` JSON-LD suppressed (`emitSchema: false`, zero `<script type="application/ld+json">` tags emitted).
+   - Visible **Private Website Preview** banner at the top of the page (static HTML fallback + `site-config.js` `noticeBanner`) stating it is an unlisted spec concept prepared by Greenwood Site Co., not an official business website or endorsement, with direct removal contact (`hello@greenwoodsiteco.com` · `(864) 485-9479`), plus safe demo-mode form handling (`YOUR_FORM_ID`).
+3. **No Fictional `LocalBusiness` Schema:** `templates/*` and `demos/*` must also be disallowed in `robots.txt`, include static `<meta name="robots" content="noindex, nofollow">`, and keep `emitSchema: false` so search engines never index placeholder `555` sites as real local businesses.
+4. **Production Graduation (`clients/`):** Only after explicit owner approval and retainer sign-off may a build move to `clients/<business-slug>/`, remove the preview banner and `noindex` tag, set `emitSchema: true`, wire a live form endpoint, and—only with explicit portfolio permission—be featured as a real client case study on `index.html`.
 
 ## Mandatory Design Skill Pipeline
 Every page design, template build, or visual update MUST follow this 4-step pipeline:
@@ -34,7 +45,7 @@ Every page design, template build, or visual update MUST follow this 4-step pipe
   4. **Human Proof Over Tech Gimmicks ("Towns We Serve" + Customer Quotes):**
      - Plain, readable `"Towns We Serve"` text section (never complex radar or hub-and-spoke SVG diagrams) paired with 3 real-style local customer quotes.
   5. **Dedicated 3–4 Field "Get a Fast Quote" Section + Footer & Schema:**
-     - Effortless 3–4 field max quote form near the bottom (`Name`, `Phone`, `Town / Service` or short `Project Note` — Formspree/Resend-ready with safe preview demo fallback), clean footer contact details, and valid `LocalBusiness` JSON-LD schema in `<head>`.
+     - Effortless 3–4 field max quote form near the bottom (`Name`, `Phone`, `Town / Service` or short `Project Note` — Formspree/Resend-ready with safe preview demo fallback), clean footer contact details, and valid `LocalBusiness` JSON-LD schema in `<head>` (enabled strictly on approved `clients/` production builds via `emitSchema: true`; suppressed via `emitSchema: false` on `templates/`, `demos/`, and `previews/`).
 
 ## Design, Typography & Copy Guardrails
 - **Ruthless Subtraction (`distill` rules):**

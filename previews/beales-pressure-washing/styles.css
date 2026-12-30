@@ -142,6 +142,75 @@ h3 {
 }
 
 /* ==========================================================================
+   PREVIEW / CONCEPT DEMO NOTICE BANNER (NON-STICKY • HIGH CONTRAST)
+   ========================================================================== */
+
+.preview-banner {
+  background-color: var(--color-structural-dark);
+  color: #eef2ee;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  padding-block: 0.45rem;
+}
+
+.preview-banner[hidden] {
+  display: none;
+}
+
+.preview-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+}
+
+.preview-banner-copy {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.preview-banner-label {
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.preview-banner-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.9rem;
+  flex-shrink: 0;
+}
+
+.preview-banner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-white);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+.preview-banner a:hover {
+  color: #e4ede6;
+}
+
+.preview-banner :focus-visible {
+  outline-color: #f3d078;
+}
+
+@media (min-width: 768px) {
+  .preview-banner {
+    padding-block: 0.2rem;
+  }
+}
+
+/* ==========================================================================
    MINIMAL CALM HEADER
    ========================================================================== */
 

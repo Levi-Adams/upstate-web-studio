@@ -64,7 +64,7 @@
 
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="#craft">Our Craft</a>
-        <a href="#proof">Live Work</a>
+        <a href="#proof">Sample Demos</a>
         <a href="#pricing">Pricing</a>
       </nav>
 
@@ -358,17 +358,17 @@
     </section>
 
     <!-- =====================================================================
-         ACT IV-A — LIVE UPSTATE SC SPEC PREVIEWS (#proof)
+         ACT IV-A — SAMPLE CONCEPT DEMOS (#proof)
          ===================================================================== -->
     <section class="section act-runway act-runway--proof" id="proof" aria-labelledby="proof-heading">
       <div class="act-sticky-viewport">
         <div class="container">
           <div class="section-intro">
             <h2 class="section-title" id="proof-heading">
-              Live Local Previews Built Across Greenwood County
+              Sample Concept Demos Built for Upstate Trades
             </h2>
             <p class="section-subcopy">
-              Open any working preview on your phone right now—each tailored with its own color palette, local towns, reviews, and 3-field estimate form.
+              Open any working fictional trade demo on your phone right now—each tailored with its own color palette, local towns, and 3-field estimate form.
             </p>
           </div>
 
@@ -575,9 +575,9 @@
         <div>
           <p class="footer-title">Explore</p>
           <ul class="footer-links">
-            <li><a href="./templates/trades/" data-bind-href="demoHref">Lakelands Grading Demo</a></li>
-            <li><a href="./previews/beales-pressure-washing/">Beale&apos;s Pressure Washing Preview</a></li>
-            <li><a href="./previews/coastal-softwash/">Coastal Softwash Preview</a></li>
+            <li><a href="./templates/trades/" data-bind-href="demoHref">Lakelands Grading (Concept Demo)</a></li>
+            <li><a href="./demos/piedmont-brick-wash/">Piedmont Brick &amp; Wash (Concept Demo)</a></li>
+            <li><a href="./demos/lakefront-softwash/">Lakefront Softwash (Concept Demo)</a></li>
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="#preview">Request Free Preview</a></li>
           </ul>
@@ -737,7 +737,7 @@
         });
       }
 
-      /* 5. Live Upstate SC Previews Grid (#proof) */
+      /* 5. Sample Concept Demos Grid (#proof) */
       const proofGrid = document.getElementById("proof-grid");
       if (proofGrid && Array.isArray(cfg.livePreviews)) {
         proofGrid.innerHTML = "";
@@ -782,7 +782,7 @@
           const linkEl = document.createElement("a");
           linkEl.className = "proof-link";
           linkEl.href = preview.url;
-          linkEl.textContent = preview.ctaLabel || "Open Live Preview";
+          linkEl.textContent = preview.ctaLabel || "Open Concept Demo";
 
           card.appendChild(topRail);
           card.appendChild(titleEl);

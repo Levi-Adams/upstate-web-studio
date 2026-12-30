@@ -24,6 +24,14 @@ Before customizing copy, palette, or motion adjustments for any preview:
 3. **Accessibility & Markup Floor (`web-design-guidelines`):** Verify compliance with `.agents/skills/web-design-guidelines/references/command.md` (`>= 44px` tap targets, WCAG AA+ contrast, persistent form labels, `0px` overflow at `375px`).
 4. **Fluid Scroll & Tactile Motion — Subtraction First (`apple-design` + `gsap-scrolltrigger`):** Keep the template's progressive-enhancement motion layer (`trades-motion.js` / `gsap.matchMedia()`) intact: GPU-only `transform`/`opacity` animations, critically damped easing (`cubic-bezier(0.22, 1, 0.36, 1)` / `power3.out`, zero bounce), tactile `scale(0.97)` button press feedback, frosted translucent sticky top bar (`backdrop-filter: blur(18px)` with `prefers-reduced-transparency` fallback), and `100%` visibility when `prefers-reduced-motion: reduce` is enabled or CDN scripts are offline. Never add scroll-trapping pins on mobile viewports.
 
+## 0B. Mandatory Consent, Privacy & Anti-Indexing Rules
+
+Every spec preview lives in `previews/<business-slug>/` strictly as a **private, unlisted 1-on-1 outreach preview** until the business owner explicitly approves it:
+1. **Never link from the public storefront:** Do NOT add any `/previews/<business-slug>/` link, business name, or card to `index.html`, `studio-config.js`, or any public navigation. Public storefront cards may only link to clearly labeled fictional **Sample Concept Demos** (`demos/`, `templates/`) or explicitly consented `clients/` builds.
+2. **Keep `robots.txt` blocking `/previews/`:** Verify root `robots.txt` retains `Disallow: /previews/` (plus `/demos/` and `/templates/`).
+3. **Static `noindex, nofollow` & Zero JSON-LD:** Keep `<meta name="robots" content="noindex, nofollow">` statically in `previews/<business-slug>/index.html` and keep `emitSchema: false` in `site-config.js` so zero `LocalBusiness` JSON-LD is emitted until the site graduates to `clients/`.
+4. **Visible Private Website Preview Banner:** Both static HTML in `previews/<business-slug>/index.html` and `noticeBanner` in `site-config.js` MUST display a clear **Private Website Preview** notice stating it is an unlisted spec concept prepared for `[Business Name]` by Greenwood Site Co., not an official business website or endorsement, with direct removal links (`hello@greenwoodsiteco.com` and `(864) 485-9479`).
+
 ## 1. Gather Inputs & Normalize Slug
 
 Extract the following details from the user's prompt (filling realistic local placeholders only when omitted):
@@ -50,10 +58,13 @@ cp -R templates/trades previews/<business-slug>
 
 Keep all asset references relative (`./styles.css`, `./site-config.js`, `./trades-motion.js`) so the folder deploys directly to `https://greenwoodsiteco.com/previews/<business-slug>/` or Cloudflare Pages with zero build step.
 
-## 3. Customize `previews/<business-slug>/site-config.js`
+## 3. Customize `previews/<business-slug>/site-config.js` & Static Banner Fallback
 
-Edit **only** `previews/<business-slug>/site-config.js` (and drop any real client `.webp` photos into `previews/<business-slug>/assets/` if supplied):
+Customize `previews/<business-slug>/site-config.js` AND update the static `<title>`, `<meta name="description">`, and `<aside class="preview-banner">` fallback HTML in `previews/<business-slug>/index.html` (dropping any real client `.webp` photos into `previews/<business-slug>/assets/` if supplied):
 
+0. **Privacy, `emitSchema` & Private Preview Banner**:
+   - Keep `emitSchema: false` and static `<meta name="robots" content="noindex, nofollow">` in `<head>`.
+   - Set `noticeBanner` in `site-config.js` (and match the static `<aside class="preview-banner">` HTML in `index.html`) to `label: "Private Website Preview"`, naming the business and Greenwood Site Co., clarifying it is an unlisted spec concept (not an official website or endorsement), and linking `mailto:hello@greenwoodsiteco.com` and `tel:+18644859479` for changes or immediate removal.
 1. **5-Second Hero Clarity**:
    - `hero.headline`: Name the exact trade + primary town clearly in one breath.
    - `hero.subheadline`: One plain, honest sentence stating what they do and why neighbors trust them.
@@ -70,13 +81,14 @@ Edit **only** `previews/<business-slug>/site-config.js` (and drop any real clien
    - `projects`: 3 or 4 Recent Work items with 1-line `town` + job captions (using real `.webp` paths when available or calm editorial photo placeholders—never dual-box Before/After split cards).
    - `reviews`: 3 plainspoken local customer quotes grounded in real Google Maps themes.
 5. **Effortless 3–4 Field Bottom Quote Form**:
-   - Keep `form.endpoint` set to `"https://formspree.io/f/YOUR_FORM_ID"` while in `previews/` so owners can test the form safely on their phone without errors.
+   - Keep `form.endpoint` set to `"https://formspree.io/f/YOUR_FORM_ID"` while in `previews/` so owners can test the form safely on their phone without external network POSTs, and note preview-only mode in `form.privacyNote`.
 
 ## 4. Validate the Spec Preview
 
 Before logging the preview:
 1. Verify `previews/<business-slug>/site-config.js` and `trades-motion.js` load cleanly with `0` console errors.
-2. Check against `GEMINI.md` and `web-design-guidelines`: single-focus hero, zero nested cards, zero eyebrow pill badges, generous vertical spacing, `0` elements stuck at `opacity: 0` on scroll or under `prefers-reduced-motion: reduce`, `0px` horizontal overflow at `375px`, `>= 44px` tap targets, and valid `LocalBusiness` JSON-LD in `<head>`.
+2. Check against `GEMINI.md` and `web-design-guidelines`: single-focus hero, zero nested cards, zero eyebrow pill badges, generous vertical spacing, `0` elements stuck at `opacity: 0` on scroll or under `prefers-reduced-motion: reduce`, `0px` horizontal overflow at `375px`, and `>= 44px` tap targets.
+3. Verify all 4 privacy/anti-indexing protections: root `robots.txt` disallows `/previews/`, static `<meta name="robots" content="noindex, nofollow">` is present in `<head>`, `0` `<script type="application/ld+json">` tags exist in the DOM (`emitSchema: false`), the **Private Website Preview** banner is visible with Greenwood Site Co. removal links, and ZERO references to the preview exist in `index.html` or `studio-config.js`.
 
 ## 5. Log Prospect in `STATUS.md` Section 6
 

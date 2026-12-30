@@ -7,6 +7,23 @@
 
 window.SITE_CONFIG = {
   /* -------------------------------------------------------------------------
+   * 0. PRIVACY, INDEXING & PRIVATE PREVIEW BANNER
+   * ------------------------------------------------------------------------- */
+  emitSchema: false,
+  noticeBanner: {
+    enabled: true,
+    label: "Private Website Preview",
+    text: "Unlisted spec concept prepared for Beale's Pressure Washing LLC by Greenwood Site Co. Not an official website or client endorsement. Owner? Request changes or immediate removal:",
+    links: [
+      {
+        label: "hello@greenwoodsiteco.com",
+        href: "mailto:hello@greenwoodsiteco.com?subject=Preview%20Request%20%E2%80%94%20Beale%27s%20Pressure%20Washing"
+      },
+      { label: "(864) 485-9479", href: "tel:+18644859479" }
+    ]
+  },
+
+  /* -------------------------------------------------------------------------
    * 1. BUSINESS IDENTITY & CONTACT
    * ------------------------------------------------------------------------- */
   businessName: "Beale's Pressure Washing LLC",
@@ -231,6 +248,6 @@ window.SITE_CONFIG = {
     method: "POST",
     subjectPrefix: "New Estimate Request",
     submitLabel: "Send Estimate Request",
-    privacyNote: "Goes straight to Beale's Pressure Washing in Greenwood, never a call center or spam list."
+    privacyNote: "Preview mode only — no messages are sent externally until approved and launched by the business owner."
   }
 };

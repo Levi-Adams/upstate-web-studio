@@ -7,6 +7,19 @@
 
 window.SITE_CONFIG = {
   /* -------------------------------------------------------------------------
+   * 0. PRIVACY, INDEXING & NOTICE BANNER
+   *    Keep `emitSchema: false` on templates/, demos/, and previews/.
+   *    Enable `emitSchema: true` ONLY on approved production builds in clients/.
+   * ------------------------------------------------------------------------- */
+  emitSchema: false,
+  noticeBanner: {
+    enabled: true,
+    label: "Sample Concept Demo",
+    text: "Fictional Upstate SC contractor concept built by Greenwood Site Co. Contact details and reviews are sample placeholders.",
+    links: [{ label: "Back to Greenwood Site Co.", href: "../../" }]
+  },
+
+  /* -------------------------------------------------------------------------
    * 1. BUSINESS IDENTITY & CONTACT
    * ------------------------------------------------------------------------- */
   businessName: "Lakelands Grading & Land Clearing",

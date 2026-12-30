@@ -8,6 +8,7 @@
     name="description"
     content="Local land clearing, forestry mulching, house pads, and gravel driveway grading serving Greenwood, Hodges, Ninety Six, Abbeville, and Laurens, SC. Licensed, insured, and free on-site estimates."
   >
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#F5F3EC">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,11 +17,26 @@
     rel="stylesheet"
   >
   <link rel="stylesheet" href="./styles.css">
-  <script type="application/ld+json" id="local-business-schema">{}</script>
   <script src="./site-config.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =======================================================================
+       NON-STICKY SAMPLE DEMO / PRIVATE PREVIEW NOTICE BANNER
+       ======================================================================= -->
+  <aside class="preview-banner" id="preview-banner" role="note" aria-label="Site preview notice">
+    <div class="container preview-banner-inner">
+      <p class="preview-banner-copy">
+        <strong class="preview-banner-label" id="preview-banner-label">Sample Concept Demo</strong>
+        <span aria-hidden="true"> — </span>
+        <span id="preview-banner-text">Fictional Upstate SC contractor concept built by Greenwood Site Co. Contact details and reviews are sample placeholders.</span>
+      </p>
+      <div class="preview-banner-links" id="preview-banner-links">
+        <a href="../../">Back to Greenwood Site Co.</a>
+      </div>
+    </div>
+  </aside>
 
   <!-- =======================================================================
        CALM TOP HEADER
@@ -361,6 +377,32 @@
         metaDesc.setAttribute("content", cfg.description);
       }
 
+      /* 2B. Sample Concept Demo / Private Preview Notice Banner */
+      const bannerEl = document.getElementById("preview-banner");
+      if (bannerEl) {
+        const bannerCfg = cfg.noticeBanner;
+        if (!bannerCfg || bannerCfg.enabled !== true) {
+          bannerEl.hidden = true;
+        } else {
+          bannerEl.hidden = false;
+          const labelEl = document.getElementById("preview-banner-label");
+          const textEl = document.getElementById("preview-banner-text");
+          const linksEl = document.getElementById("preview-banner-links");
+          if (labelEl && bannerCfg.label) labelEl.textContent = bannerCfg.label;
+          if (textEl && bannerCfg.text) textEl.textContent = bannerCfg.text;
+          if (linksEl && Array.isArray(bannerCfg.links)) {
+            linksEl.innerHTML = "";
+            bannerCfg.links.forEach((item) => {
+              if (!item || !item.href || !item.label) return;
+              const a = document.createElement("a");
+              a.href = item.href;
+              a.textContent = item.label;
+              linksEl.appendChild(a);
+            });
+          }
+        }
+      }
+
       /* 3. Derived Links & Text Bindings */
       const phoneHref = `tel:${cfg.phoneE164}`;
       const smsHref = `sms:${cfg.phoneE164}?&body=${encodeURIComponent(cfg.smsPrefill || "")}`;
@@ -623,9 +665,8 @@
           .replace(/'/g, "&#39;");
       }
 
-      /* 10. Valid schema.org/LocalBusiness JSON-LD Injection */
-      const schemaEl = document.getElementById("local-business-schema");
-      if (schemaEl) {
+      /* 10. Valid schema.org/LocalBusiness JSON-LD (Production clients/ ONLY) */
+      if (cfg.emitSchema === true) {
         const schema = {
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
@@ -697,7 +738,11 @@
             }
           }))
         };
+        const schemaEl = document.createElement("script");
+        schemaEl.type = "application/ld+json";
+        schemaEl.id = "local-business-schema";
         schemaEl.textContent = JSON.stringify(schema, null, 2);
+        document.head.appendChild(schemaEl);
       }
     })();
   </script>
