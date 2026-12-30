@@ -27,8 +27,8 @@ window.STUDIO_CONFIG = {
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 27V15a10 10 0 0 1 18.66-5l-3.64 2.1A5.8 5.8 0 0 0 10.2 15v7.8h11.6v-3.6H16v-3.7h10V27H6Z" fill="currentColor"/></svg>',
 
   // Official Greenwood Site Co. direct phone & SMS line
-  phoneDisplay: "(864) 485-9479",
-  phoneE164: "+18644859479",
+  phoneDisplay: "(864) 508-7427",
+  phoneE164: "+18645087427",
   smsPrefill:
     "Hi Levi, I'd like a free 48-hour live website preview for my Upstate SC business.",
   hours: "Mon–Sat, 8:00 AM – 6:00 PM",

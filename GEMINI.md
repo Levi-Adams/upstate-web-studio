@@ -16,7 +16,7 @@
    - Disallowed via root `robots.txt` (`Disallow: /previews/`).
    - Static `<meta name="robots" content="noindex, nofollow">` in `<head>`.
    - `LocalBusiness` JSON-LD suppressed (`emitSchema: false`, zero `<script type="application/ld+json">` tags emitted).
-   - Visible **Private Website Preview** banner at the top of the page (static HTML fallback + `site-config.js` `noticeBanner`) stating it is an unlisted spec concept prepared by Greenwood Site Co., not an official business website or endorsement, with direct removal contact (`hello@greenwoodsiteco.com` · `(864) 485-9479`), plus safe demo-mode form handling (`YOUR_FORM_ID`).
+   - Visible **Private Website Preview** banner at the top of the page (static HTML fallback + `site-config.js` `noticeBanner`) stating it is an unlisted spec concept prepared by Greenwood Site Co., not an official business website or endorsement, with direct removal contact (`hello@greenwoodsiteco.com` · `(864) 508-7427`), plus safe demo-mode form handling (`YOUR_FORM_ID`).
 3. **No Fictional `LocalBusiness` Schema:** `templates/*` and `demos/*` must also be disallowed in `robots.txt`, include static `<meta name="robots" content="noindex, nofollow">`, and keep `emitSchema: false` so search engines never index placeholder `555` sites as real local businesses.
 4. **Production Graduation (`clients/`):** Only after explicit owner approval and retainer sign-off may a build move to `clients/<business-slug>/`, remove the preview banner and `noindex` tag, set `emitSchema: true`, wire a live form endpoint, and—only with explicit portfolio permission—be featured as a real client case study on `index.html`.
 

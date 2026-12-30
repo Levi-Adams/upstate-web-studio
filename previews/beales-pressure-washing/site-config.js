@@ -19,7 +19,7 @@ window.SITE_CONFIG = {
         label: "hello@greenwoodsiteco.com",
         href: "mailto:hello@greenwoodsiteco.com?subject=Preview%20Request%20%E2%80%94%20Beale%27s%20Pressure%20Washing"
       },
-      { label: "(864) 485-9479", href: "tel:+18644859479" }
+      { label: "(864) 508-7427", href: "tel:+18645087427" }
     ]
   },
 

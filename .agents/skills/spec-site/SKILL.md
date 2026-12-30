@@ -30,7 +30,7 @@ Every spec preview lives in `previews/<business-slug>/` strictly as a **private,
 1. **Never link from the public storefront:** Do NOT add any `/previews/<business-slug>/` link, business name, or card to `index.html`, `studio-config.js`, or any public navigation. Public storefront cards may only link to clearly labeled fictional **Sample Concept Demos** (`demos/`, `templates/`) or explicitly consented `clients/` builds.
 2. **Keep `robots.txt` blocking `/previews/`:** Verify root `robots.txt` retains `Disallow: /previews/` (plus `/demos/` and `/templates/`).
 3. **Static `noindex, nofollow` & Zero JSON-LD:** Keep `<meta name="robots" content="noindex, nofollow">` statically in `previews/<business-slug>/index.html` and keep `emitSchema: false` in `site-config.js` so zero `LocalBusiness` JSON-LD is emitted until the site graduates to `clients/`.
-4. **Visible Private Website Preview Banner:** Both static HTML in `previews/<business-slug>/index.html` and `noticeBanner` in `site-config.js` MUST display a clear **Private Website Preview** notice stating it is an unlisted spec concept prepared for `[Business Name]` by Greenwood Site Co., not an official business website or endorsement, with direct removal links (`hello@greenwoodsiteco.com` and `(864) 485-9479`).
+4. **Visible Private Website Preview Banner:** Both static HTML in `previews/<business-slug>/index.html` and `noticeBanner` in `site-config.js` MUST display a clear **Private Website Preview** notice stating it is an unlisted spec concept prepared for `[Business Name]` by Greenwood Site Co., not an official business website or endorsement, with direct removal links (`hello@greenwoodsiteco.com` and `(864) 508-7427`).
 
 ## 1. Gather Inputs & Normalize Slug
 
@@ -64,7 +64,7 @@ Customize `previews/<business-slug>/site-config.js` AND update the static `<titl
 
 0. **Privacy, `emitSchema` & Private Preview Banner**:
    - Keep `emitSchema: false` and static `<meta name="robots" content="noindex, nofollow">` in `<head>`.
-   - Set `noticeBanner` in `site-config.js` (and match the static `<aside class="preview-banner">` HTML in `index.html`) to `label: "Private Website Preview"`, naming the business and Greenwood Site Co., clarifying it is an unlisted spec concept (not an official website or endorsement), and linking `mailto:hello@greenwoodsiteco.com` and `tel:+18644859479` for changes or immediate removal.
+   - Set `noticeBanner` in `site-config.js` (and match the static `<aside class="preview-banner">` HTML in `index.html`) to `label: "Private Website Preview"`, naming the business and Greenwood Site Co., clarifying it is an unlisted spec concept (not an official website or endorsement), and linking `mailto:hello@greenwoodsiteco.com` and `tel:+18645087427` for changes or immediate removal.
 1. **5-Second Hero Clarity**:
    - `hero.headline`: Name the exact trade + primary town clearly in one breath.
    - `hero.subheadline`: One plain, honest sentence stating what they do and why neighbors trust them.
@@ -105,10 +105,10 @@ Default `<Offer>` to `Founding ($450 + $99/mo)` for Greenwood County prospects (
 Finish your response with two short, plainspoken, zero-pressure outreach scripts tailored to the owner:
 
 1. **SMS / Text Script (under 45 words)**:
-   > Hi [Owner/Team] — I'm Levi with Greenwood Site Co. here in [Greenwood / the Upstate]. Saw [Business Name]'s great Google reviews and built a clean mobile site preview for you: https://greenwoodsiteco.com/previews/<business-slug>/ — Zero obligation, call or text me at (864) 485-9479 anytime. — Levi · Greenwood Site Co.
+   > Hi [Owner/Team] — I'm Levi with Greenwood Site Co. here in [Greenwood / the Upstate]. Saw [Business Name]'s great Google reviews and built a clean mobile site preview for you: https://greenwoodsiteco.com/previews/<business-slug>/ — Zero obligation, call or text me at (864) 508-7427 anytime. — Levi · Greenwood Site Co.
 
 2. **20-Second Walk-In / Call Script**:
-   - Introduce yourself as local (`Levi · Greenwood Site Co.`, `(864) 485-9479`, Greenwood / Upstate SC).
+   - Introduce yourself as local (`Levi · Greenwood Site Co.`, `(864) 508-7427`, Greenwood / Upstate SC).
    - Compliment their real Google reputation.
    - Pull up the live preview link (`https://greenwoodsiteco.com/previews/<business-slug>/`) on your phone so they see their name, towns, and thumb-reach Call/Text bar in 5 seconds.
-   - Leave your direct contact line (`Levi · Greenwood Site Co. · (864) 485-9479 · levi@greenwoodsiteco.com`) and ask one simple question: *"If I dropped in three of your real job photos and pointed this at your phone, would that help you pick up a couple extra calls a month?"*
+   - Leave your direct contact line (`Levi · Greenwood Site Co. · (864) 508-7427 · levi@greenwoodsiteco.com`) and ask one simple question: *"If I dropped in three of your real job photos and pointed this at your phone, would that help you pick up a couple extra calls a month?"*
